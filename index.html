@@ -176,7 +176,7 @@
           <button type="button" onclick="handleGoogleLogout()" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">Change</button>
         </div>
 
-        <!-- PAYMENT SECTOR (Hides Automatically Once Payment Done) -->
+        <!-- PAYMENT SECTOR -->
         <div id="paymentSectorBox" class="p-4 rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 text-center space-y-2.5 shadow-xs">
           <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
             Lifetime Access — Sirf ₹10
@@ -203,7 +203,7 @@
           </button>
         </div>
 
-        <!-- DIRECT WHATSAPP SCREENSHOT BUTTON ONLY (No Number / No Copy Box) -->
+        <!-- DIRECT WHATSAPP SCREENSHOT BUTTON ONLY -->
         <div id="whatsappSectorBox" class="p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/30 border border-emerald-300/80 dark:border-emerald-800/70 space-y-2.5 text-center">
           <div class="text-xs font-bold text-emerald-900 dark:text-emerald-300">
             📸 Payment Screenshot WhatsApp Par Bhejein
@@ -702,6 +702,8 @@
       getAuth,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signOut,
       onAuthStateChanged,
       setPersistence,
@@ -726,6 +728,7 @@
     const STORAGE_PIN_KEY = 'meri_diary_pin_v2';
     const STORAGE_REMINDER_KEY = 'meri_diary_reminder_v2';
     const STORAGE_THEME_KEY = 'meri_diary_theme_v2';
+    const STORAGE_AUTH_CACHE_KEY = 'meri_diary_auth_user_v1';
 
     let app = null;
     let auth = null;
@@ -803,11 +806,34 @@
         db = getFirestore(app);
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
+        // Restore cached user immediately so page never hangs on reload
+        try {
+          const cached = JSON.parse(localStorage.getItem(STORAGE_AUTH_CACHE_KEY) || 'null');
+          if (cached && cached.uid && cached.email) {
+            handleAuthenticatedUser(cached);
+          }
+        } catch (e) {}
+
+        // Catch redirect login result on mobile browsers
+        try {
+          const redir = await getRedirectResult(auth);
+          if (redir?.user) {
+            await handleAuthenticatedUser(redir.user);
+          }
+        } catch (err) {
+          const dbg = document.getElementById('loginStatusDebug');
+          if (dbg && err?.message) dbg.textContent = err.message;
+        }
+
         window.addEventListener('online', () => updateSyncIndicator('syncing'));
         window.addEventListener('offline', () => updateSyncIndicator('offline'));
 
         onAuthStateChanged(auth, (user) => {
-          handleAuthenticatedUser(user);
+          if (user) {
+            handleAuthenticatedUser(user);
+          } else if (!localStorage.getItem(STORAGE_AUTH_CACHE_KEY)) {
+            handleAuthenticatedUser(null);
+          }
         });
       } catch (err) {
         const dbg = document.getElementById('loginStatusDebug');
@@ -823,6 +849,7 @@
       if (btnText) btnText.textContent = 'Continue with Google';
 
       if (!user || user.isAnonymous) {
+        localStorage.removeItem(STORAGE_AUTH_CACHE_KEY);
         document.getElementById('accessPaywallGate')?.classList.remove('hidden');
         document.getElementById('gateStepLogin')?.classList.remove('hidden');
         document.getElementById('gateStepPay')?.classList.add('hidden');
@@ -831,25 +858,15 @@
         return;
       }
 
-      const email = (user.email || '').toLowerCase();
-      const isAdmin = email === ADMIN_EMAIL.toLowerCase();
-
-      // Write user profile to Firestore so Admin sees it immediately
-      const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', user.uid);
-      const profileUpdate = {
+      // Persist minimal user info locally so mobile browsers never lose session
+      localStorage.setItem(STORAGE_AUTH_CACHE_KEY, JSON.stringify({
         uid: user.uid,
         email: user.email || '',
-        name: user.displayName || 'Diary User',
-        lastSeen: new Date().toISOString()
-      };
-      if (isAdmin) profileUpdate.isPaid = true;
+        displayName: user.displayName || 'Diary User'
+      }));
 
-      try {
-        await setDoc(userProfileRef, profileUpdate, { merge: true });
-      } catch (err) {
-        const fsDbg = document.getElementById('firestoreSyncDebug');
-        if (fsDbg) fsDbg.textContent = `Database Permission Error: Firebase Console me Firestore Rules ko Publish karein (${err.code || err.message})`;
-      }
+      const email = (user.email || '').toLowerCase();
+      const isAdmin = email === ADMIN_EMAIL.toLowerCase();
 
       if (isAdmin) {
         document.getElementById('accessPaywallGate')?.classList.add('hidden');
@@ -865,13 +882,27 @@
         watchUserApprovalStatus(user.uid);
         safeCreateIcons();
       }
+
+      const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', user.uid);
+      const profileUpdate = {
+        uid: user.uid,
+        email: user.email || '',
+        name: user.displayName || 'Diary User',
+        lastSeen: new Date().toISOString()
+      };
+      if (isAdmin) profileUpdate.isPaid = true;
+
+      setDoc(userProfileRef, profileUpdate, { merge: true }).catch((err) => {
+        const fsDbg = document.getElementById('firestoreSyncDebug');
+        if (fsDbg) fsDbg.textContent = `Database Permission Error: Firebase Console me Firestore Rules ko Publish karein (${err.code || err.message})`;
+      });
     }
 
     window.handleGoogleLogin = async () => {
       if (!auth) return;
       const btnText = document.getElementById('googleLoginBtnText');
       const dbg = document.getElementById('loginStatusDebug');
-      if (btnText) btnText.textContent = 'Connecting...';
+      if (btnText) btnText.textContent = 'Opening Google Login...';
       if (dbg) dbg.textContent = '';
 
       const provider = new GoogleAuthProvider();
@@ -882,14 +913,26 @@
         if (result?.user) await handleAuthenticatedUser(result.user);
         closeModal('authModal');
       } catch (err) {
+        if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request') {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (redirErr) {
+            if (dbg) dbg.textContent = redirErr?.message || 'Redirect login failed.';
+          }
+        } else {
+          if (dbg) dbg.textContent = err?.code === 'auth/unauthorized-domain'
+            ? 'Firebase me motikr888-oss.github.io ko Authorized Domains me add karein.'
+            : (err?.message || 'Login cancel ho gaya, dobara click karein.');
+        }
         if (btnText) btnText.textContent = 'Continue with Google';
-        if (dbg) dbg.textContent = err?.message || 'Login cancel ho gaya, dobara click karein.';
       }
     };
 
     window.handleGoogleLogout = async () => {
-      if (!auth) return;
-      await signOut(auth);
+      localStorage.removeItem(STORAGE_AUTH_CACHE_KEY);
+      if (auth) await signOut(auth).catch(() => {});
+      handleAuthenticatedUser(null);
       closeModal('authModal');
     };
 
