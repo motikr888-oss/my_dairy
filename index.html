@@ -143,10 +143,10 @@
 <body oncontextmenu="return false;" class="text-stone-800 dark:text-stone-100 min-h-screen transition-colors duration-200 select-none">
 
   <!-- ==================== 1. MANDATORY GOOGLE LOGIN & ₹10 FAMPAY ACCESS GATE ==================== -->
-  <div id="accessPaywallGate" class="fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-[#fffdf8] dark:bg-stone-900 border-2 border-amber-700/40 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center relative overflow-hidden">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white shadow-lg">
-        <i data-lucide="book-heart" class="w-7 h-7"></i>
+  <div id="accessPaywallGate" class="fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#fffdf8] dark:bg-stone-900 border-2 border-amber-700/40 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-3.5 text-center relative my-auto">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white shadow-lg">
+        <i data-lucide="book-heart" class="w-6 h-6"></i>
       </div>
 
       <div>
@@ -166,9 +166,9 @@
         <p id="loginStatusDebug" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 min-h-[16px]"></p>
       </div>
 
-      <!-- STEP B: ₹10 FAMPAY PAYMENT + WHATSAPP SCREENSHOT REQUEST -->
+      <!-- STEP B: PAYMENT + WHATSAPP SCREENSHOT SECTION -->
       <div id="gateStepPay" class="hidden space-y-3 text-left">
-        <div class="p-3 rounded-2xl bg-amber-50 dark:bg-stone-800 border border-amber-300/70 dark:border-stone-700 flex items-center justify-between gap-2">
+        <div class="p-2.5 rounded-2xl bg-amber-50 dark:bg-stone-800 border border-amber-300/70 dark:border-stone-700 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="text-[10px] font-bold uppercase text-stone-400">Logged in Email</div>
             <div id="gateUserEmail" class="text-xs font-bold text-stone-800 dark:text-amber-200 truncate">user@gmail.com</div>
@@ -176,7 +176,8 @@
           <button type="button" onclick="handleGoogleLogout()" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">Change</button>
         </div>
 
-        <div class="p-4 rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 text-center space-y-2.5 shadow-xs">
+        <!-- PAYMENT SECTOR (Hides Automatically Once User Marks Payment Done) -->
+        <div id="paymentSectorBox" class="p-4 rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 text-center space-y-2.5 shadow-xs">
           <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
             Lifetime Access — Sirf ₹10
           </div>
@@ -184,11 +185,11 @@
             Neeche diye gaye <strong>FamPay QR</strong> ko scan karein ya UPI ID par <strong>₹10</strong> pay karein:
           </p>
 
-          <div class="bg-white p-2.5 rounded-2xl inline-block border border-stone-200 shadow-xs">
-            <img id="fampayQrImg" src="" alt="FamPay ₹10 QR" class="w-36 h-36 mx-auto" />
+          <div class="bg-white p-2 rounded-2xl inline-block border border-stone-200 shadow-xs">
+            <img id="fampayQrImg" src="" alt="FamPay ₹10 QR" class="w-32 h-32 mx-auto" />
           </div>
 
-          <div class="flex items-center justify-center gap-2 bg-stone-100 dark:bg-stone-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700">
+          <div class="flex items-center justify-center gap-2 bg-stone-100 dark:bg-stone-900 px-3 py-1.5 rounded-xl border border-stone-200 dark:border-stone-700">
             <span class="text-xs font-bold text-stone-800 dark:text-stone-200 select-all">Vishwajeet107@fam</span>
             <button type="button" onclick="copyUpiId()" class="px-2 py-0.5 rounded-lg bg-amber-600 text-white text-[10px] font-bold">Copy</button>
           </div>
@@ -196,12 +197,42 @@
           <a id="directUpiPayLink" href="#" class="block w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition">
             📱 Pay ₹10 Directly via UPI App
           </a>
+
+          <button type="button" onclick="markPaymentSubmitted()" class="w-full py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 text-xs font-semibold transition">
+            ✓ Maine ₹10 Pay Kar Diye Hain (Next)
+          </button>
         </div>
 
-        <button type="button" onclick="sendWhatsAppProof()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Send Screenshot on WhatsApp for Access</span>
-        </button>
+        <!-- WHATSAPP SCREENSHOT VERIFICATION SECTOR (Always Visible, Main Focus After Payment) -->
+        <div id="whatsappSectorBox" class="p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/30 border border-emerald-300/80 dark:border-emerald-800/70 space-y-2.5 text-center">
+          <div class="text-xs font-bold text-emerald-900 dark:text-emerald-300">
+            📸 Step 2: Payment Screenshot WhatsApp Par Bhejein
+          </div>
+          <p class="text-[11px] text-stone-600 dark:text-stone-300">
+            Approval ke liye apne ₹10 payment ka screenshot is WhatsApp number par bhejein:
+          </p>
+
+          <!-- Visible WhatsApp Number + Copy Button -->
+          <div class="flex items-center justify-between gap-2 bg-white dark:bg-stone-900 px-3 py-2 rounded-xl border border-emerald-300 dark:border-emerald-700">
+            <span class="text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-300 select-all">+91 88733 18956</span>
+            <button type="button" onclick="copyWhatsAppNumber()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-bold">Copy Number</button>
+          </div>
+
+          <!-- Direct Anchor Link (Opens WhatsApp App Directly on Android/iOS without Popup Block) -->
+          <a id="whatsappDirectAnchor" href="#" target="_blank" rel="noopener noreferrer" onclick="recordWhatsAppRequest()" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Open WhatsApp & Send Screenshot</span>
+          </a>
+
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" onclick="copyWhatsAppMessageText()" class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-400 underline">
+              Copy Message Text
+            </button>
+            <button id="showPaymentAgainBtn" type="button" onclick="reopenPaymentSector()" class="hidden text-[11px] font-semibold text-amber-800 dark:text-amber-400 underline">
+              Show QR / Pay Again
+            </button>
+          </div>
+        </div>
 
         <div id="pendingApprovalBox" class="hidden p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-[11px] text-sky-800 dark:text-sky-300 text-center font-medium">
           ⏳ Request bhej di gayi hai! Jaise hi Vishwajeet approve karenge, aapki diary apne aap khul jayegi.
@@ -812,7 +843,6 @@
       const isAdmin = email === ADMIN_EMAIL.toLowerCase();
 
       if (isAdmin) {
-        // Admin unlocks immediately without waiting for Firestore network
         document.getElementById('accessPaywallGate')?.classList.add('hidden');
         document.getElementById('adminMenuBtn')?.classList.remove('hidden');
         subscribeToPagesCollection(user.uid);
@@ -822,12 +852,11 @@
         document.getElementById('accessPaywallGate')?.classList.remove('hidden');
         document.getElementById('gateStepLogin')?.classList.add('hidden');
         document.getElementById('gateStepPay')?.classList.remove('hidden');
-        setupPaymentQrForUser(user.email || '');
+        setupPaymentAndWhatsAppForUser(user.email || '', user.uid);
         watchUserApprovalStatus(user.uid);
         safeCreateIcons();
       }
 
-      // Save user profile in Firestore in background
       const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', user.uid);
       const profileUpdate = {
         uid: user.uid,
@@ -851,17 +880,11 @@
 
       try {
         const result = await signInWithPopup(auth, provider);
-        if (result?.user) {
-          await handleAuthenticatedUser(result.user);
-        }
+        if (result?.user) await handleAuthenticatedUser(result.user);
         closeModal('authModal');
       } catch (err) {
         if (btnText) btnText.textContent = 'Continue with Google';
-        if (dbg) {
-          dbg.textContent = err?.code === 'auth/unauthorized-domain'
-            ? 'Firebase me motikr888-oss.github.io ko Authorized Domains me add karein.'
-            : (err?.message || 'Login cancel ho gaya, dobara click karein.');
-        }
+        if (dbg) dbg.textContent = err?.message || 'Login cancel ho gaya, dobara click karein.';
       }
     };
 
@@ -871,13 +894,65 @@
       closeModal('authModal');
     };
 
-    function setupPaymentQrForUser(userEmail) {
+    function getWhatsAppMessage(userEmail) {
+      return `Hi Vishwajeet, maine Meri Diary ke liye ₹10 FamPay (${FAMPAY_UPI_ID}) par pay kar diye hain.\nMera Gmail: ${userEmail}\nScreenshot attach kar raha hoon, kripya access approve kar dein.`;
+    }
+
+    function setupPaymentAndWhatsAppForUser(userEmail, uid) {
       document.getElementById('gateUserEmail').textContent = userEmail;
       const upiNote = encodeURIComponent(`Meri Diary - ${userEmail}`);
       const upiUri = `upi://pay?pa=${encodeURIComponent(FAMPAY_UPI_ID)}&pn=${encodeURIComponent('Vishwajeet Kumar')}&am=${ENTRY_FEE_INR}&cu=INR&tn=${upiNote}`;
       document.getElementById('directUpiPayLink').href = upiUri;
       document.getElementById('fampayQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+
+      // Set Direct WhatsApp Anchor Link (api.whatsapp.com works reliably inside all mobile browsers & WebViews)
+      const waText = encodeURIComponent(getWhatsAppMessage(userEmail));
+      const waAnchor = document.getElementById('whatsappDirectAnchor');
+      if (waAnchor) {
+        waAnchor.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${waText}`;
+      }
+
+      // Check local storage if user already submitted payment on this device
+      if (localStorage.getItem(`meri_diary_paid_submitted_${uid}`) === 'true') {
+        hidePaymentSectorShowWhatsAppOnly();
+      } else {
+        reopenPaymentSector();
+      }
     }
+
+    function hidePaymentSectorShowWhatsAppOnly() {
+      document.getElementById('paymentSectorBox')?.classList.add('hidden');
+      document.getElementById('showPaymentAgainBtn')?.classList.remove('hidden');
+      document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
+    }
+
+    window.reopenPaymentSector = () => {
+      document.getElementById('paymentSectorBox')?.classList.remove('hidden');
+      document.getElementById('showPaymentAgainBtn')?.classList.add('hidden');
+    };
+
+    window.markPaymentSubmitted = async () => {
+      if (!currentUser) return;
+      localStorage.setItem(`meri_diary_paid_submitted_${currentUser.uid}`, 'true');
+      hidePaymentSectorShowWhatsAppOnly();
+      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
+      await setDoc(userRef, {
+        paymentSubmitted: true,
+        requestedAt: new Date().toISOString()
+      }, { merge: true }).catch(() => {});
+      showToast('Ab neeche WhatsApp par payment screenshot bhej dein!', 'success');
+    };
+
+    window.recordWhatsAppRequest = async () => {
+      if (!currentUser) return;
+      localStorage.setItem(`meri_diary_paid_submitted_${currentUser.uid}`, 'true');
+      hidePaymentSectorShowWhatsAppOnly();
+      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
+      await setDoc(userRef, {
+        paymentSubmitted: true,
+        requestedAt: new Date().toISOString()
+      }, { merge: true }).catch(() => {});
+    };
 
     function watchUserApprovalStatus(uid) {
       if (unsubscribeAccess) unsubscribeAccess();
@@ -891,7 +966,9 @@
           document.getElementById('accessPaywallGate')?.classList.remove('hidden');
           document.getElementById('gateStepLogin')?.classList.add('hidden');
           document.getElementById('gateStepPay')?.classList.remove('hidden');
-          if (data.requestedAt) document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
+          if (data.paymentSubmitted || data.requestedAt || localStorage.getItem(`meri_diary_paid_submitted_${uid}`) === 'true') {
+            hidePaymentSectorShowWhatsAppOnly();
+          }
           safeCreateIcons();
         }
       });
@@ -902,15 +979,15 @@
       showToast(`UPI ID "${FAMPAY_UPI_ID}" copy ho gaya!`, 'success');
     };
 
-    window.sendWhatsAppProof = async () => {
-      if (!currentUser) return;
-      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
-      await setDoc(userRef, { requestedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
-      document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
-      const msg = encodeURIComponent(
-        `Hi Vishwajeet, maine Meri Diary ke liye ₹10 FamPay (${FAMPAY_UPI_ID}) par pay kar diye hain.\nMera Gmail: ${currentUser.email}\nScreenshot attach kar raha hoon, kripya access approve kar dein.`
-      );
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    window.copyWhatsAppNumber = () => {
+      navigator.clipboard?.writeText('+91 88733 18956');
+      showToast('WhatsApp number +91 88733 18956 copy ho gaya!', 'success');
+    };
+
+    window.copyWhatsAppMessageText = () => {
+      const msg = getWhatsAppMessage(currentUser?.email || '');
+      navigator.clipboard?.writeText(msg);
+      showToast('Message text copy ho gaya! WhatsApp par paste karein.', 'success');
     };
 
     function subscribeToAdminUsersList() {
