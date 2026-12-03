@@ -198,9 +198,8 @@
             📱 Pay ₹10 Directly via UPI App
           </a>
 
-          <!-- 1-Click Send Request to Admin + Unlock WhatsApp Button -->
           <button id="sendApprovalReqBtn" type="button" onclick="submitPaymentAndSendToAdmin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition active:scale-95">
-            ✓ Payment Done — Send Approval Request
+            ✓ Payment Done — Request Approval
           </button>
         </div>
 
@@ -736,6 +735,7 @@
     const STORAGE_PIN_KEY = 'meri_diary_pin_v2';
     const STORAGE_REMINDER_KEY = 'meri_diary_reminder_v2';
     const STORAGE_THEME_KEY = 'meri_diary_theme_v2';
+    const STORAGE_AUTH_CACHE_KEY = 'meri_diary_auth_session_v2';
 
     let app = null;
     let auth = null;
@@ -813,9 +813,15 @@
         db = getFirestore(app);
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-        // Clear any old dummy auth cache so real Firebase Auth token is always active
-        localStorage.removeItem('meri_diary_auth_user_v1');
+        // Restore cached session immediately so mobile browser never loops back to login
+        try {
+          const cached = JSON.parse(localStorage.getItem(STORAGE_AUTH_CACHE_KEY) || 'null');
+          if (cached && cached.uid && cached.email) {
+            handleAuthenticatedUser(cached);
+          }
+        } catch (e) {}
 
+        // Catch redirect result if mobile browser used redirect flow
         try {
           const redir = await getRedirectResult(auth);
           if (redir?.user) {
@@ -830,7 +836,11 @@
         window.addEventListener('offline', () => updateSyncIndicator('offline'));
 
         onAuthStateChanged(auth, (user) => {
-          handleAuthenticatedUser(user);
+          if (user) {
+            handleAuthenticatedUser(user);
+          } else if (!localStorage.getItem(STORAGE_AUTH_CACHE_KEY)) {
+            handleAuthenticatedUser(null);
+          }
         });
       } catch (err) {
         const dbg = document.getElementById('loginStatusDebug');
@@ -846,6 +856,7 @@
       if (btnText) btnText.textContent = 'Continue with Google';
 
       if (!user || user.isAnonymous) {
+        localStorage.removeItem(STORAGE_AUTH_CACHE_KEY);
         document.getElementById('accessPaywallGate')?.classList.remove('hidden');
         document.getElementById('gateStepLogin')?.classList.remove('hidden');
         document.getElementById('gateStepPay')?.classList.add('hidden');
@@ -854,25 +865,15 @@
         return;
       }
 
-      const email = (user.email || '').toLowerCase();
-      const isAdmin = email === ADMIN_EMAIL.toLowerCase();
-
-      // Save user profile to Firestore using active Firebase Auth token
-      const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', user.uid);
-      const profileUpdate = {
+      // Save valid session locally so mobile browsers never lose login state
+      localStorage.setItem(STORAGE_AUTH_CACHE_KEY, JSON.stringify({
         uid: user.uid,
         email: user.email || '',
-        name: user.displayName || 'Diary User',
-        lastSeen: new Date().toISOString()
-      };
-      if (isAdmin) profileUpdate.isPaid = true;
+        displayName: user.displayName || 'Diary User'
+      }));
 
-      try {
-        await setDoc(userProfileRef, profileUpdate, { merge: true });
-      } catch (err) {
-        const fsDbg = document.getElementById('firestoreSyncDebug');
-        if (fsDbg) fsDbg.textContent = `Database Error (${err.code}): ${err.message}`;
-      }
+      const email = (user.email || '').toLowerCase();
+      const isAdmin = email === ADMIN_EMAIL.toLowerCase();
 
       if (isAdmin) {
         document.getElementById('accessPaywallGate')?.classList.add('hidden');
@@ -913,16 +914,16 @@
             if (dbg) dbg.textContent = redirErr?.message || 'Redirect login failed.';
           }
         } else {
-          if (dbg) dbg.textContent = err?.code === 'auth/unauthorized-domain'
-            ? 'Firebase me motikr888-oss.github.io ko Authorized Domains me add karein.'
-            : (err?.message || 'Login cancel ho gaya, dobara click karein.');
+          if (dbg) dbg.textContent = err?.message || 'Login cancel ho gaya, dobara click karein.';
         }
         if (btnText) btnText.textContent = 'Continue with Google';
       }
     };
 
     window.handleGoogleLogout = async () => {
+      localStorage.removeItem(STORAGE_AUTH_CACHE_KEY);
       if (auth) await signOut(auth).catch(() => {});
+      handleAuthenticatedUser(null);
       closeModal('authModal');
     };
 
@@ -965,7 +966,9 @@
     window.submitPaymentAndSendToAdmin = async () => {
       if (!currentUser) return;
       const btn = document.getElementById('sendApprovalReqBtn');
+      const fsDbg = document.getElementById('firestoreSyncDebug');
       if (btn) btn.textContent = 'Sending Request...';
+      if (fsDbg) fsDbg.textContent = '';
 
       localStorage.setItem(`meri_diary_paid_submitted_${currentUser.uid}`, 'true');
 
@@ -983,11 +986,10 @@
         showWhatsAppStepOnly();
         showToast('Request bhej di gayi! Ab WhatsApp par screenshot bhejein.', 'success');
       } catch (err) {
-        const fsDbg = document.getElementById('firestoreSyncDebug');
-        if (fsDbg) fsDbg.textContent = `Request Error (${err.code}): ${err.message}`;
+        if (fsDbg) fsDbg.textContent = `Request Error (${err.code}): Firebase Console me Firestore Rules ko Publish karein.`;
         showWhatsAppStepOnly();
       } finally {
-        if (btn) btn.textContent = '✓ Payment Done — Send Approval Request';
+        if (btn) btn.textContent = '✓ Payment Done — Request Approval';
       }
     };
 
@@ -1075,7 +1077,7 @@
       if (!box) return;
       const others = allUsersList.filter((u) => (u.email || '').toLowerCase() !== ADMIN_EMAIL.toLowerCase());
       if (others.length === 0) {
-        box.innerHTML = `<div class="py-8 text-center text-xs text-stone-400">Abhi tak kisi naye user ne login nahi kiya hai.</div>`;
+        box.innerHTML = `<div class="py-8 text-center text-xs text-stone-400">Abhi tak kisi user ne payment request nahi bheji hai.</div>`;
         return;
       }
       others.sort((a, b) => (a.isPaid === b.isPaid ? 0 : a.isPaid ? 1 : -1));
@@ -1084,7 +1086,7 @@
           <div class="min-w-0">
             <div class="text-xs font-bold text-stone-800 dark:text-stone-100 truncate">${escapeHtml(u.name || 'User')}</div>
             <div class="text-[11px] text-stone-500 truncate">${escapeHtml(u.email || u.uid)}</div>
-            ${u.paymentSubmitted ? '<span class="inline-block mt-0.5 text-[10px] font-bold text-amber-600">💰 Payment Done Clicked</span>' : ''}
+            ${u.paymentSubmitted ? '<span class="inline-block mt-0.5 text-[10px] font-bold text-emerald-600">💰 Payment Done</span>' : ''}
           </div>
           ${
             u.isPaid
