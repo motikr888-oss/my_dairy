@@ -204,7 +204,7 @@
     ::-webkit-scrollbar-thumb { background: rgba(168, 138, 95, 0.35); border-radius: 999px; }
   </style>
 </head>
-<body class="text-stone-800 dark:text-stone-100 min-h-screen transition-colors duration-200">
+<body oncontextmenu="return false;" class="text-stone-800 dark:text-stone-100 min-h-screen transition-colors duration-200 select-none">
 
   <!-- ==================== 1. MANDATORY GOOGLE LOGIN & ₹10 FAMPAY ACCESS GATE ==================== -->
   <div id="accessPaywallGate" class="fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-md flex items-center justify-center p-4">
@@ -440,7 +440,6 @@
 
   <!-- ==================== MAIN OPEN-BOOK DIARY WORKSPACE ==================== -->
   <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16">
-    <!-- Floating Page Navigation Pill Bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white/85 dark:bg-stone-900/85 backdrop-blur-md border border-amber-900/15 dark:border-stone-800 rounded-2xl p-2 sm:px-4 shadow-sm">
       <button type="button" onclick="flipPage(-1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100/90 dark:bg-stone-800 hover:bg-amber-100/80 dark:hover:bg-stone-700 text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200 transition active:scale-95">
         <i data-lucide="chevron-left" class="w-4 h-4 text-amber-800 dark:text-amber-400"></i>
@@ -462,7 +461,6 @@
       </button>
     </div>
 
-    <!-- ==================== HARDCOVER LEATHER DIARY OPEN SPREAD ==================== -->
     <div class="book-stage">
       <div class="leather-cover p-2 sm:p-3.5 md:p-4 rounded-[26px] sm:rounded-[32px] relative">
         <div class="hidden sm:block pointer-events-none absolute top-2 left-2 w-8 h-8 border-t-2 border-l-2 border-amber-400/50 rounded-tl-[24px]"></div>
@@ -584,7 +582,7 @@
                   </div>
 
                   <div class="flex-1 flex flex-col">
-                    <textarea id="pageBodyInput" oninput="scheduleAutoSave()" rows="13" placeholder="Priya Diary,&#10;Aaj din bhar kya hua, kaisa mehsoos kiya—yahan likhna shuru karein..." class="ruled-paper font-serif flex-1 w-full bg-transparent text-base sm:text-[17px] text-stone-800 dark:text-stone-100 placeholder:text-stone-400/70 focus:outline-none resize-y min-h-[360px]"></textarea>
+                    <textarea id="pageBodyInput" oninput="scheduleAutoSave()" rows="13" placeholder="Priya Diary,&#10;Aaj din bhar kya hua, kaisa mehsoos kiya—yahan likhna shuru karein..." class="ruled-paper font-serif flex-1 w-full bg-transparent text-base sm:text-[17px] text-stone-800 dark:text-stone-100 placeholder:text-stone-400/70 focus:outline-none resize-y min-h-[360px] select-text"></textarea>
                   </div>
 
                   <div class="pt-3 border-t border-amber-900/15 dark:border-stone-800 flex items-center justify-between gap-2">
@@ -836,6 +834,20 @@
     <img id="lightboxImg" src="" alt="Diary photo" class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl" />
   </div>
 
+  <!-- ==================== ANTI-COPY & SOURCE PROTECTION SCRIPT ==================== -->
+  <script>
+    document.addEventListener('keydown', function (e) {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
+        (e.ctrlKey && ['U', 'S'].includes(e.key.toUpperCase()))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+
   <!-- ==================== CORE JAVASCRIPT & FIREBASE ENGINE ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -857,7 +869,6 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ==================== OWNER & PAYMENT CONFIG ====================
     const ADMIN_EMAIL = "vishwajeetkr888@gmail.com";
     const FAMPAY_UPI_ID = "Vishwajeet107@fam";
     const WHATSAPP_NUMBER = "918873318956";
@@ -944,7 +955,6 @@
       deferredInstallEvent = null;
     };
 
-    // ==================== 1. FIREBASE SYNC + ₹10 ACCESS GATE ====================
     async function initFirebaseSync() {
       try {
         const firebaseConfig = {
@@ -978,7 +988,6 @@
           updateAuthHeaderUI(user);
 
           if (!user || user.isAnonymous) {
-            // Require Google Login First
             document.getElementById('accessPaywallGate')?.classList.remove('hidden');
             document.getElementById('gateStepLogin')?.classList.remove('hidden');
             document.getElementById('gateStepPay')?.classList.add('hidden');
@@ -990,7 +999,6 @@
           const email = (user.email || '').toLowerCase();
           const isAdmin = email === ADMIN_EMAIL.toLowerCase();
 
-          // Register/Update user profile in Firestore so Admin sees them in 1-Click Approval list
           const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', user.uid);
           await setDoc(userProfileRef, {
             uid: user.uid,
@@ -1001,7 +1009,6 @@
           }, { merge: true }).catch(() => {});
 
           if (isAdmin) {
-            // Owner gets instant free access + Admin 1-Click Approval panel
             document.getElementById('accessPaywallGate')?.classList.add('hidden');
             document.getElementById('adminMenuBtn')?.classList.remove('hidden');
             subscribeToPagesCollection(user.uid);
@@ -1013,7 +1020,6 @@
           }
         });
       } catch (err) {
-        console.error('Firebase init:', err);
         updateSyncIndicator('offline');
       }
     }
@@ -1038,9 +1044,7 @@
           document.getElementById('accessPaywallGate')?.classList.remove('hidden');
           document.getElementById('gateStepLogin')?.classList.add('hidden');
           document.getElementById('gateStepPay')?.classList.remove('hidden');
-          if (data.requestedAt) {
-            document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
-          }
+          if (data.requestedAt) document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
           safeCreateIcons();
         }
       });
@@ -1054,10 +1058,7 @@
     window.sendWhatsAppProof = async () => {
       if (!currentUser) return;
       const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
-      await setDoc(userRef, {
-        requestedAt: new Date().toISOString()
-      }, { merge: true }).catch(() => {});
-
+      await setDoc(userRef, { requestedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
       document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
       const msg = encodeURIComponent(
         `Hi Vishwajeet, maine Meri Diary ke liye ₹10 FamPay (${FAMPAY_UPI_ID}) par pay kar diye hain.\nMera Gmail: ${currentUser.email}\nScreenshot attach kar raha hoon, kripya access approve kar dein.`
@@ -1065,7 +1066,6 @@
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
     };
 
-    // ==================== ADMIN 1-CLICK APPROVAL ENGINE ====================
     function subscribeToAdminUsersList() {
       if (unsubscribeAllUsers) unsubscribeAllUsers();
       const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'diary_users');
@@ -1142,9 +1142,7 @@
           });
 
           pagesMap.forEach((p) => {
-            if (p.folder && !customFolders.includes(p.folder)) {
-              customFolders.push(p.folder);
-            }
+            if (p.folder && !customFolders.includes(p.folder)) customFolders.push(p.folder);
           });
 
           persistOfflineData();
@@ -1155,19 +1153,14 @@
             loadPageIntoEditor(activePageKey);
           }
 
-          if (!navigator.onLine) {
-            updateSyncIndicator('offline');
-          } else if (snapshot.metadata.hasPendingWrites) {
-            updateSyncIndicator('syncing');
-          } else {
-            updateSyncIndicator('synced');
-          }
+          if (!navigator.onLine) updateSyncIndicator('offline');
+          else if (snapshot.metadata.hasPendingWrites) updateSyncIndicator('syncing');
+          else updateSyncIndicator('synced');
         },
         () => updateSyncIndicator('offline')
       );
     }
 
-    // ==================== 2. LOCAL OFFLINE CACHE ====================
     function loadOfflineData() {
       try {
         const rawPages = localStorage.getItem(STORAGE_PAGES_KEY);
@@ -1189,7 +1182,6 @@
       } catch (e) {}
     }
 
-    // ==================== 3. BOOK PAGE NAVIGATION ====================
     function getTodayDateString() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1282,7 +1274,6 @@
 
     window.dismissReminderBanner = () => document.getElementById('todayReminderBanner')?.classList.add('hidden');
 
-    // ==================== 4. THREE-DOT MENUS ====================
     window.toggleThreeDotMenu = (e) => {
       if (e) e.stopPropagation();
       closePageTopAttachMenu();
@@ -1307,7 +1298,6 @@
     };
     window.closePageBottomMenu = () => document.getElementById('pageBottomDropdown')?.classList.add('hidden');
 
-    // ==================== 5. AUTO-SAVE & INFOGRAPHICS ====================
     window.scheduleAutoSave = () => {
       updateWordCount();
       document.getElementById('pageSaveStatus').textContent = '● Likh rahe hain...';
@@ -1433,7 +1423,6 @@
       }
     }
 
-    // ==================== 6. PHOTOS & ATTACHMENTS ====================
     window.handlePagePhotos = async (event) => {
       const files = Array.from(event.target.files || []);
       event.target.value = '';
@@ -1548,7 +1537,6 @@
       });
     }
 
-    // ==================== 7. FOLDERS DRAWER ====================
     window.openFoldersDrawer = () => {
       saveCurrentPageNow(false);
       document.getElementById('foldersDrawer').classList.remove('hidden');
@@ -1680,7 +1668,6 @@
       showToast(`${importedCount} purane pages "${folderName}" folder mein jud gaye!`, 'success');
     }
 
-    // ==================== 8. REMINDER, BACKUP, AUTH & PIN ====================
     function initDailyReminderScheduler() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_REMINDER_KEY) || 'null');
       if (saved && saved.enabled) {
