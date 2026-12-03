@@ -166,7 +166,7 @@
         <p id="loginStatusDebug" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 min-h-[16px]"></p>
       </div>
 
-      <!-- STEP B: PAYMENT + DIRECT WHATSAPP SCREENSHOT SECTION -->
+      <!-- STEP B: PAYMENT FIRST -> THEN WHATSAPP SCREENSHOT BUTTON -->
       <div id="gateStepPay" class="hidden space-y-3 text-left">
         <div class="p-2.5 rounded-2xl bg-amber-50 dark:bg-stone-800 border border-amber-300/70 dark:border-stone-700 flex items-center justify-between gap-2">
           <div class="min-w-0">
@@ -176,7 +176,7 @@
           <button type="button" onclick="handleGoogleLogout()" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">Change</button>
         </div>
 
-        <!-- PAYMENT SECTOR -->
+        <!-- PART 1: PAYMENT SECTOR (Visible First) -->
         <div id="paymentSectorBox" class="p-4 rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 text-center space-y-2.5 shadow-xs">
           <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
             Lifetime Access — Sirf ₹10
@@ -198,28 +198,32 @@
             📱 Pay ₹10 Directly via UPI App
           </a>
 
-          <button type="button" onclick="markPaymentSubmitted()" class="w-full py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 text-xs font-semibold transition">
-            ✓ Maine ₹10 Pay Kar Diye Hain (Next)
+          <!-- 1-Click Send Request to Admin + Unlock WhatsApp Button -->
+          <button id="sendApprovalReqBtn" type="button" onclick="submitPaymentAndSendToAdmin()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition active:scale-95">
+            ✓ Payment Done — Send Approval Request
           </button>
         </div>
 
-        <!-- DIRECT WHATSAPP SCREENSHOT BUTTON ONLY -->
-        <div id="whatsappSectorBox" class="p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/30 border border-emerald-300/80 dark:border-emerald-800/70 space-y-2.5 text-center">
+        <!-- PART 2: WHATSAPP SCREENSHOT SECTION (Appears ONLY AFTER Payment Done is Clicked) -->
+        <div id="whatsappSectorBox" class="hidden p-4 rounded-2xl bg-emerald-50/95 dark:bg-emerald-950/35 border border-emerald-300/80 dark:border-emerald-800/70 space-y-2.5 text-center">
+          <div class="inline-block px-3 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">
+            ✓ Request Admin Ko Bhej Di Gayi Hai!
+          </div>
           <div class="text-xs font-bold text-emerald-900 dark:text-emerald-300">
-            📸 Payment Screenshot WhatsApp Par Bhejein
+            📸 Ab Payment Screenshot WhatsApp Par Bhejein
           </div>
           <p class="text-[11px] text-stone-600 dark:text-stone-300">
-            Neeche button dabakar seedha WhatsApp par apna payment screenshot bhejein:
+            Neeche button dabakar seedha WhatsApp par apna screenshot bhejein:
           </p>
 
-          <a id="whatsappDirectAnchor" href="#" target="_blank" rel="noopener noreferrer" onclick="recordWhatsAppRequest()" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
+          <a id="whatsappDirectAnchor" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span>Open WhatsApp & Send Screenshot</span>
           </a>
 
-          <div class="text-center">
-            <button id="showPaymentAgainBtn" type="button" onclick="reopenPaymentSector()" class="hidden text-[11px] font-semibold text-amber-800 dark:text-amber-400 underline">
-              Show QR / Pay Again
+          <div class="pt-1">
+            <button type="button" onclick="reopenPaymentSector()" class="text-[11px] font-semibold text-amber-800 dark:text-amber-400 underline">
+              ← Back to Payment QR
             </button>
           </div>
         </div>
@@ -227,7 +231,7 @@
         <p id="firestoreSyncDebug" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 text-center empty:hidden"></p>
 
         <div id="pendingApprovalBox" class="hidden p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-[11px] text-sky-800 dark:text-sky-300 text-center font-medium">
-          ⏳ Request bhej di gayi hai! Jaise hi Vishwajeet approve karenge, aapki diary apne aap khul jayegi.
+          ⏳ Jaise hi Vishwajeet approve karenge, aapki diary apne aap khul jayegi.
         </div>
       </div>
     </div>
@@ -566,7 +570,10 @@
           <i data-lucide="user-check" class="w-5 h-5"></i>
           <span>1-Click User Access Approval</span>
         </h3>
-        <button type="button" onclick="closeModal('adminApprovalModal')" class="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="forceRefreshAdminUsers()" class="px-2.5 py-1 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-200 transition">🔄 Refresh</button>
+          <button type="button" onclick="closeModal('adminApprovalModal')" class="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
       </div>
       <p class="text-xs text-stone-500 dark:text-stone-400">Jis user ka ₹10 screenshot WhatsApp par aaye, uske email ke bagal mein <strong>Approve</strong> dabayein:</p>
       <div id="adminUsersList" class="max-h-80 overflow-y-auto space-y-2 divide-y divide-stone-100 dark:divide-stone-800"></div>
@@ -714,6 +721,7 @@
       collection,
       doc,
       setDoc,
+      getDocs,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -728,7 +736,6 @@
     const STORAGE_PIN_KEY = 'meri_diary_pin_v2';
     const STORAGE_REMINDER_KEY = 'meri_diary_reminder_v2';
     const STORAGE_THEME_KEY = 'meri_diary_theme_v2';
-    const STORAGE_AUTH_CACHE_KEY = 'meri_diary_auth_user_v1';
 
     let app = null;
     let auth = null;
@@ -806,15 +813,9 @@
         db = getFirestore(app);
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-        // Restore cached user immediately so page never hangs on reload
-        try {
-          const cached = JSON.parse(localStorage.getItem(STORAGE_AUTH_CACHE_KEY) || 'null');
-          if (cached && cached.uid && cached.email) {
-            handleAuthenticatedUser(cached);
-          }
-        } catch (e) {}
+        // Clear any old dummy auth cache so real Firebase Auth token is always active
+        localStorage.removeItem('meri_diary_auth_user_v1');
 
-        // Catch redirect login result on mobile browsers
         try {
           const redir = await getRedirectResult(auth);
           if (redir?.user) {
@@ -829,11 +830,7 @@
         window.addEventListener('offline', () => updateSyncIndicator('offline'));
 
         onAuthStateChanged(auth, (user) => {
-          if (user) {
-            handleAuthenticatedUser(user);
-          } else if (!localStorage.getItem(STORAGE_AUTH_CACHE_KEY)) {
-            handleAuthenticatedUser(null);
-          }
+          handleAuthenticatedUser(user);
         });
       } catch (err) {
         const dbg = document.getElementById('loginStatusDebug');
@@ -849,7 +846,6 @@
       if (btnText) btnText.textContent = 'Continue with Google';
 
       if (!user || user.isAnonymous) {
-        localStorage.removeItem(STORAGE_AUTH_CACHE_KEY);
         document.getElementById('accessPaywallGate')?.classList.remove('hidden');
         document.getElementById('gateStepLogin')?.classList.remove('hidden');
         document.getElementById('gateStepPay')?.classList.add('hidden');
@@ -858,15 +854,25 @@
         return;
       }
 
-      // Persist minimal user info locally so mobile browsers never lose session
-      localStorage.setItem(STORAGE_AUTH_CACHE_KEY, JSON.stringify({
-        uid: user.uid,
-        email: user.email || '',
-        displayName: user.displayName || 'Diary User'
-      }));
-
       const email = (user.email || '').toLowerCase();
       const isAdmin = email === ADMIN_EMAIL.toLowerCase();
+
+      // Save user profile to Firestore using active Firebase Auth token
+      const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', user.uid);
+      const profileUpdate = {
+        uid: user.uid,
+        email: user.email || '',
+        name: user.displayName || 'Diary User',
+        lastSeen: new Date().toISOString()
+      };
+      if (isAdmin) profileUpdate.isPaid = true;
+
+      try {
+        await setDoc(userProfileRef, profileUpdate, { merge: true });
+      } catch (err) {
+        const fsDbg = document.getElementById('firestoreSyncDebug');
+        if (fsDbg) fsDbg.textContent = `Database Error (${err.code}): ${err.message}`;
+      }
 
       if (isAdmin) {
         document.getElementById('accessPaywallGate')?.classList.add('hidden');
@@ -882,20 +888,6 @@
         watchUserApprovalStatus(user.uid);
         safeCreateIcons();
       }
-
-      const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', user.uid);
-      const profileUpdate = {
-        uid: user.uid,
-        email: user.email || '',
-        name: user.displayName || 'Diary User',
-        lastSeen: new Date().toISOString()
-      };
-      if (isAdmin) profileUpdate.isPaid = true;
-
-      setDoc(userProfileRef, profileUpdate, { merge: true }).catch((err) => {
-        const fsDbg = document.getElementById('firestoreSyncDebug');
-        if (fsDbg) fsDbg.textContent = `Database Permission Error: Firebase Console me Firestore Rules ko Publish karein (${err.code || err.message})`;
-      });
     }
 
     window.handleGoogleLogin = async () => {
@@ -930,9 +922,7 @@
     };
 
     window.handleGoogleLogout = async () => {
-      localStorage.removeItem(STORAGE_AUTH_CACHE_KEY);
       if (auth) await signOut(auth).catch(() => {});
-      handleAuthenticatedUser(null);
       closeModal('authModal');
     };
 
@@ -954,50 +944,51 @@
       }
 
       if (localStorage.getItem(`meri_diary_paid_submitted_${uid}`) === 'true') {
-        hidePaymentSectorShowWhatsAppOnly();
+        showWhatsAppStepOnly();
       } else {
         reopenPaymentSector();
       }
     }
 
-    function hidePaymentSectorShowWhatsAppOnly() {
+    function showWhatsAppStepOnly() {
       document.getElementById('paymentSectorBox')?.classList.add('hidden');
-      document.getElementById('showPaymentAgainBtn')?.classList.remove('hidden');
+      document.getElementById('whatsappSectorBox')?.classList.remove('hidden');
       document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
+      safeCreateIcons();
     }
 
     window.reopenPaymentSector = () => {
       document.getElementById('paymentSectorBox')?.classList.remove('hidden');
-      document.getElementById('showPaymentAgainBtn')?.classList.add('hidden');
+      document.getElementById('whatsappSectorBox')?.classList.add('hidden');
     };
 
-    window.markPaymentSubmitted = async () => {
+    window.submitPaymentAndSendToAdmin = async () => {
       if (!currentUser) return;
-      localStorage.setItem(`meri_diary_paid_submitted_${currentUser.uid}`, 'true');
-      hidePaymentSectorShowWhatsAppOnly();
-      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
-      await setDoc(userRef, {
-        uid: currentUser.uid,
-        email: currentUser.email || '',
-        name: currentUser.displayName || 'Diary User',
-        paymentSubmitted: true,
-        requestedAt: new Date().toISOString()
-      }, { merge: true }).catch(() => {});
-      showToast('Ab neeche WhatsApp par payment screenshot bhej dein!', 'success');
-    };
+      const btn = document.getElementById('sendApprovalReqBtn');
+      if (btn) btn.textContent = 'Sending Request...';
 
-    window.recordWhatsAppRequest = async () => {
-      if (!currentUser) return;
       localStorage.setItem(`meri_diary_paid_submitted_${currentUser.uid}`, 'true');
-      hidePaymentSectorShowWhatsAppOnly();
-      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
-      await setDoc(userRef, {
-        uid: currentUser.uid,
-        email: currentUser.email || '',
-        name: currentUser.displayName || 'Diary User',
-        paymentSubmitted: true,
-        requestedAt: new Date().toISOString()
-      }, { merge: true }).catch(() => {});
+
+      try {
+        const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
+        await setDoc(userRef, {
+          uid: currentUser.uid,
+          email: currentUser.email || '',
+          name: currentUser.displayName || 'Diary User',
+          isPaid: false,
+          paymentSubmitted: true,
+          requestedAt: new Date().toISOString()
+        }, { merge: true });
+
+        showWhatsAppStepOnly();
+        showToast('Request bhej di gayi! Ab WhatsApp par screenshot bhejein.', 'success');
+      } catch (err) {
+        const fsDbg = document.getElementById('firestoreSyncDebug');
+        if (fsDbg) fsDbg.textContent = `Request Error (${err.code}): ${err.message}`;
+        showWhatsAppStepOnly();
+      } finally {
+        if (btn) btn.textContent = '✓ Payment Done — Send Approval Request';
+      }
     };
 
     function watchUserApprovalStatus(uid) {
@@ -1013,7 +1004,9 @@
           document.getElementById('gateStepLogin')?.classList.add('hidden');
           document.getElementById('gateStepPay')?.classList.remove('hidden');
           if (data.paymentSubmitted || data.requestedAt || localStorage.getItem(`meri_diary_paid_submitted_${uid}`) === 'true') {
-            hidePaymentSectorShowWhatsAppOnly();
+            showWhatsAppStepOnly();
+          } else {
+            reopenPaymentSector();
           }
           safeCreateIcons();
         }
@@ -1044,13 +1037,36 @@
         },
         (err) => {
           const box = document.getElementById('adminUsersList');
-          if (box) box.innerHTML = `<div class="py-6 text-center text-xs text-red-600 font-semibold">Firestore Rules Error: Firebase Console me Firestore Rules ko Publish karein (${escapeHtml(err.code || err.message)})</div>`;
+          if (box) box.innerHTML = `<div class="py-6 text-center text-xs text-red-600 font-semibold">Firestore Error (${escapeHtml(err.code || err.message)})</div>`;
         }
       );
     }
 
+    window.forceRefreshAdminUsers = async () => {
+      if (!db) return;
+      const box = document.getElementById('adminUsersList');
+      if (box) box.innerHTML = `<div class="py-6 text-center text-xs text-stone-400">Loading users...</div>`;
+      try {
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'diary_users');
+        const snap = await getDocs(colRef);
+        allUsersList = [];
+        let pendingCount = 0;
+        snap.forEach((d) => {
+          const item = { id: d.id, ...d.data() };
+          allUsersList.push(item);
+          if (!item.isPaid && (item.email || '').toLowerCase() !== ADMIN_EMAIL.toLowerCase()) pendingCount++;
+        });
+        const badge = document.getElementById('pendingUsersBadge');
+        if (badge) badge.textContent = pendingCount;
+        renderAdminUsersList();
+        showToast('Users list refresh ho gayi!', 'info');
+      } catch (err) {
+        if (box) box.innerHTML = `<div class="py-6 text-center text-xs text-red-600 font-semibold">Error: ${escapeHtml(err.message)}</div>`;
+      }
+    };
+
     window.openAdminApprovalModal = () => {
-      renderAdminUsersList();
+      forceRefreshAdminUsers();
       openModal('adminApprovalModal');
     };
 
@@ -1068,6 +1084,7 @@
           <div class="min-w-0">
             <div class="text-xs font-bold text-stone-800 dark:text-stone-100 truncate">${escapeHtml(u.name || 'User')}</div>
             <div class="text-[11px] text-stone-500 truncate">${escapeHtml(u.email || u.uid)}</div>
+            ${u.paymentSubmitted ? '<span class="inline-block mt-0.5 text-[10px] font-bold text-amber-600">💰 Payment Done Clicked</span>' : ''}
           </div>
           ${
             u.isPaid
@@ -1083,6 +1100,7 @@
       const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', targetUid);
       await setDoc(userRef, { isPaid: approveBool }, { merge: true });
       showToast(approveBool ? 'User ko lifetime access mil gaya!' : 'Access revoke kar diya gaya.', 'success');
+      forceRefreshAdminUsers();
     };
 
     function subscribeToPagesCollection(uid) {
