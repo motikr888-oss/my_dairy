@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Meri Diary" />
-  <title>Meri Diary — Book </title>
+  <title>Meri Diary — Book Edition (Phone & Laptop Sync)</title>
 
   <!-- Custom App Icon (Inspired by Pink Heart Diary & Gold Pen) -->
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3ClinearGradient id='cover' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fb7185'/%3E%3Cstop offset='100%25' stop-color='%23e11d48'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde047'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23bg)'/%3E%3Crect x='26' y='20' width='64' height='84' rx='12' fill='url(%23cover)' stroke='%23ffe4e6' stroke-width='2'/%3E%3Cpath d='M36 104 L36 116 L43 111 L50 116 L50 104 Z' fill='url(%23gold)'/%3E%3Cpath d='M58 46 C53 39 42 42 42 52 C42 62 58 72 58 72 C58 72 74 62 74 52 C74 42 63 39 58 46 Z' fill='%23fecdd3'/%3E%3Crect x='76' y='54' width='20' height='14' rx='7' fill='url(%23gold)'/%3E%3Crect x='98' y='28' width='10' height='64' rx='5' transform='rotate(12 98 28)' fill='%23f43f5e' stroke='%23fde047' stroke-width='1.5'/%3E%3Cpolygon points='90,91 99,93 92,104' fill='url(%23gold)'/%3E%3C/svg%3E" />
@@ -42,7 +42,7 @@
     };
   </script>
 
-  <!-- Google Fonts: Inter, Lora, Kalam & Great Vibes (Cursive Diary Logo) -->
+  <!-- Google Fonts: Inter, Lora, Kalam & Great Vibes -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
@@ -71,21 +71,13 @@
       background-size: 100% 100%, 100% 100%, 22px 22px;
     }
 
-    .font-display {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-cursive-logo { font-family: 'Great Vibes', cursive; }
 
-    .font-cursive-logo {
-      font-family: 'Great Vibes', cursive;
-    }
-
-    /* Decorative Scalloped White Badge for Lock Screen */
     .diary-emblem-badge {
       background: #ffffff;
       border-radius: 9999px;
-      box-shadow:
-        0 14px 30px rgba(136, 14, 55, 0.35),
-        0 4px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 14px 30px rgba(136, 14, 55, 0.35), 0 4px 10px rgba(0, 0, 0, 0.12);
       position: relative;
     }
     .diary-emblem-badge::before,
@@ -100,14 +92,9 @@
       border-radius: 50%;
       z-index: 0;
     }
-    .diary-emblem-badge::before {
-      top: -9px;
-    }
-    .diary-emblem-badge::after {
-      bottom: -9px;
-    }
+    .diary-emblem-badge::before { top: -9px; }
+    .diary-emblem-badge::after { bottom: -9px; }
 
-    /* Premium Leather Book Cover Wrapper */
     .leather-cover {
       background: linear-gradient(145deg, #5c2d16 0%, #3d1c0c 55%, #2b1206 100%);
       box-shadow:
@@ -120,29 +107,21 @@
     .dark .leather-cover {
       background: linear-gradient(145deg, #2b180e 0%, #1c0f08 60%, #120904 100%);
       border-color: #4a2816;
-      box-shadow:
-        0 28px 65px -12px rgba(0, 0, 0, 0.85),
-        inset 0 1px 1px rgba(251, 191, 36, 0.15);
+      box-shadow: 0 28px 65px -12px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(251, 191, 36, 0.15);
     }
 
-    /* Inner Cream Paper Sheet with Warm Vignette */
     .paper-sheet {
       background-color: #fffdf7;
       background-image: radial-gradient(circle at 50% 30%, rgba(255, 253, 247, 1) 55%, rgba(246, 237, 218, 0.85) 100%);
-      box-shadow:
-        0 2px 10px rgba(45, 25, 10, 0.08),
-        inset 0 0 30px rgba(214, 188, 142, 0.22);
+      box-shadow: 0 2px 10px rgba(45, 25, 10, 0.08), inset 0 0 30px rgba(214, 188, 142, 0.22);
       transition: background 0.6s ease, box-shadow 0.6s ease;
     }
     .dark .paper-sheet {
       background-color: #1c1915;
       background-image: radial-gradient(circle at 50% 30%, #211d18 55%, #171410 100%);
-      box-shadow:
-        0 4px 16px rgba(0, 0, 0, 0.45),
-        inset 0 0 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 0 30px rgba(0, 0, 0, 0.35);
     }
 
-    /* Dynamic Mood / Content Adaptive Paper Themes */
     .paper-theme-happy {
       background-color: #fffbeb !important;
       background-image: radial-gradient(circle at 85% 15%, rgba(253, 224, 71, 0.32) 0%, transparent 55%), radial-gradient(circle at 15% 85%, rgba(251, 146, 60, 0.22) 0%, transparent 60%) !important;
@@ -171,7 +150,6 @@
       background-color: #1f1b18 !important;
     }
 
-    /* Realistic Notebook Ruled Paper Lines */
     .ruled-paper {
       background-image: linear-gradient(to bottom, transparent 31px, rgba(180, 140, 88, 0.24) 32px);
       background-size: 100% 32px;
@@ -182,127 +160,124 @@
       background-image: linear-gradient(to bottom, transparent 31px, rgba(217, 175, 110, 0.13) 32px);
     }
 
-    /* Red Double Margin Line on Notebook */
-    .notebook-margin {
-      border-left: 3px double rgba(215, 68, 68, 0.42);
-    }
-    .dark .notebook-margin {
-      border-left: 3px double rgba(239, 95, 95, 0.25);
-    }
+    .notebook-margin { border-left: 3px double rgba(215, 68, 68, 0.42); }
+    .dark .notebook-margin { border-left: 3px double rgba(239, 95, 95, 0.25); }
 
-    /* Center Book Spine Crease (Desktop 2-Page Spread) */
     .book-center-spine {
-      background: linear-gradient(
-        90deg,
-        rgba(120, 85, 45, 0.03) 0%,
-        rgba(90, 60, 28, 0.18) 46%,
-        rgba(45, 28, 12, 0.32) 50%,
-        rgba(90, 60, 28, 0.18) 54%,
-        rgba(120, 85, 45, 0.03) 100%
-      );
+      background: linear-gradient(90deg, rgba(120, 85, 45, 0.03) 0%, rgba(90, 60, 28, 0.18) 46%, rgba(45, 28, 12, 0.32) 50%, rgba(90, 60, 28, 0.18) 54%, rgba(120, 85, 45, 0.03) 100%);
     }
     .dark .book-center-spine {
-      background: linear-gradient(
-        90deg,
-        rgba(0, 0, 0, 0.05) 0%,
-        rgba(0, 0, 0, 0.45) 46%,
-        rgba(0, 0, 0, 0.72) 50%,
-        rgba(0, 0, 0, 0.45) 54%,
-        rgba(0, 0, 0, 0.05) 100%
-      );
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.45) 46%, rgba(0, 0, 0, 0.72) 50%, rgba(0, 0, 0, 0.45) 54%, rgba(0, 0, 0, 0.05) 100%);
     }
 
-    /* Silk Ribbon Bookmark */
     .silk-ribbon {
       background: linear-gradient(180deg, #b91c1c 0%, #991b1b 75%, #7f1d1d 100%);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
       box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.35);
     }
 
-    /* 3D Perspective & Page Flip Animations */
-    .book-stage {
-      perspective: 2400px;
-    }
-
+    .book-stage { perspective: 2400px; }
     .book-sheet {
       transform-style: preserve-3d;
       transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
-    /* Page Turn Animation Classes */
     @keyframes flipNextPage {
-      0% {
-        transform: rotateY(0deg) scale(1);
-        opacity: 1;
-      }
-      45% {
-        transform: rotateY(-24deg) translateX(-14px) scale(0.985);
-        opacity: 0.45;
-      }
-      55% {
-        transform: rotateY(20deg) translateX(14px) scale(0.985);
-        opacity: 0.45;
-      }
-      100% {
-        transform: rotateY(0deg) scale(1);
-        opacity: 1;
-      }
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+      45% { transform: rotateY(-24deg) translateX(-14px) scale(0.985); opacity: 0.45; }
+      55% { transform: rotateY(20deg) translateX(14px) scale(0.985); opacity: 0.45; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
     }
-
     @keyframes flipPrevPage {
-      0% {
-        transform: rotateY(0deg) scale(1);
-        opacity: 1;
-      }
-      45% {
-        transform: rotateY(24deg) translateX(14px) scale(0.985);
-        opacity: 0.45;
-      }
-      55% {
-        transform: rotateY(-20deg) translateX(-14px) scale(0.985);
-        opacity: 0.45;
-      }
-      100% {
-        transform: rotateY(0deg) scale(1);
-        opacity: 1;
-      }
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+      45% { transform: rotateY(24deg) translateX(14px) scale(0.985); opacity: 0.45; }
+      55% { transform: rotateY(-20deg) translateX(-14px) scale(0.985); opacity: 0.45; }
+      100% { transform: rotateY(0deg) scale(1); opacity: 1; }
     }
+    .animate-flip-next { transform-origin: center center; animation: flipNextPage 0.56s cubic-bezier(0.25, 1, 0.5, 1); }
+    .animate-flip-prev { transform-origin: center center; animation: flipPrevPage 0.56s cubic-bezier(0.25, 1, 0.5, 1); }
 
-    .animate-flip-next {
-      transform-origin: center center;
-      animation: flipNextPage 0.56s cubic-bezier(0.25, 1, 0.5, 1);
-    }
+    .polaroid-card { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .polaroid-card:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 15; }
 
-    .animate-flip-prev {
-      transform-origin: center center;
-      animation: flipPrevPage 0.56s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    /* Polaroid Photo Card */
-    .polaroid-card {
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-    }
-    .polaroid-card:hover {
-      transform: scale(1.04) rotate(0deg) !important;
-      z-index: 15;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(168, 138, 95, 0.35);
-      border-radius: 999px;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 138, 95, 0.35); border-radius: 999px; }
   </style>
 </head>
 <body class="text-stone-800 dark:text-stone-100 min-h-screen transition-colors duration-200">
 
+  <!-- ==================== 1. MANDATORY GOOGLE LOGIN & ₹10 FAMPAY ACCESS GATE ==================== -->
+  <div id="accessPaywallGate" class="fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-[#fffdf8] dark:bg-stone-900 border-2 border-amber-700/40 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center relative overflow-hidden">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center text-white shadow-lg">
+        <i data-lucide="book-heart" class="w-7 h-7"></i>
+      </div>
+
+      <div>
+        <h2 class="font-display text-2xl font-bold text-stone-900 dark:text-amber-100">Meri Diary</h2>
+        <p class="text-[11px] font-semibold text-amber-800 dark:text-amber-400">By Vishwajeet</p>
+      </div>
+
+      <!-- STEP A: GOOGLE LOGIN REQUIRED FIRST -->
+      <div id="gateStepLogin" class="space-y-3 pt-1">
+        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+          Apni personal diary shuru karne aur phone-laptop sync ke liye pehle apne <strong>Google Account (Gmail)</strong> se login karein:
+        </p>
+        <button type="button" onclick="handleGoogleLogin()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Continue with Google</span>
+        </button>
+      </div>
+
+      <!-- STEP B: ₹10 FAMPAY PAYMENT + WHATSAPP SCREENSHOT REQUEST -->
+      <div id="gateStepPay" class="hidden space-y-3 text-left">
+        <div class="p-3 rounded-2xl bg-amber-50 dark:bg-stone-800 border border-amber-300/70 dark:border-stone-700 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase text-stone-400">Logged in Email</div>
+            <div id="gateUserEmail" class="text-xs font-bold text-stone-800 dark:text-amber-200 truncate">user@gmail.com</div>
+          </div>
+          <button type="button" onclick="handleGoogleLogout()" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">Change</button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 text-center space-y-2.5 shadow-xs">
+          <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+            Lifetime Access — Sirf ₹10
+          </div>
+          <p class="text-[11px] text-stone-500 dark:text-stone-400">
+            Neeche diye gaye <strong>FamPay QR</strong> ko scan karein ya UPI ID par <strong>₹10</strong> pay karein:
+          </p>
+
+          <!-- Auto-Generated ₹10 Locked FamPay QR Code -->
+          <div class="bg-white p-2.5 rounded-2xl inline-block border border-stone-200 shadow-xs">
+            <img id="fampayQrImg" src="" alt="FamPay ₹10 QR" class="w-36 h-36 mx-auto" />
+          </div>
+
+          <div class="flex items-center justify-center gap-2 bg-stone-100 dark:bg-stone-900 px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700">
+            <span class="text-xs font-bold text-stone-800 dark:text-stone-200 select-all">Vishwajeet107@fam</span>
+            <button type="button" onclick="copyUpiId()" class="px-2 py-0.5 rounded-lg bg-amber-600 text-white text-[10px] font-bold">Copy</button>
+          </div>
+
+          <!-- Direct UPI App Button (Mobile) -->
+          <a id="directUpiPayLink" href="#" class="block w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition">
+            📱 Pay ₹10 Directly via UPI App
+          </a>
+        </div>
+
+        <!-- Send Payment Screenshot on WhatsApp -->
+        <button type="button" onclick="sendWhatsAppProof()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition active:scale-95">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Send Screenshot on WhatsApp for Access</span>
+        </button>
+
+        <div id="pendingApprovalBox" class="hidden p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-[11px] text-sky-800 dark:text-sky-300 text-center font-medium">
+          ⏳ Request bhej di gayi hai! Jaise hi Vishwajeet approve karenge, aapki diary apne aap khul jayegi.
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 4-DIGIT PIN LOCK SCREEN (CRIMSON-PINK DIARY DESIGN) ==================== -->
   <div id="pinLockScreen" class="fixed inset-0 z-50 hidden bg-gradient-to-b from-[#e11354] via-[#d40d4c] to-[#be0942] flex flex-col items-center justify-between py-12 px-6 select-none text-white">
-    <!-- Top Brand Emblem -->
     <div class="mt-4 sm:mt-8 flex flex-col items-center">
       <div class="diary-emblem-badge px-11 py-4 flex items-center justify-center">
         <span class="relative z-10 font-cursive-logo text-5xl sm:text-6xl text-[#d80e4e] tracking-wide pr-1">Diary</span>
@@ -310,7 +285,6 @@
       <p id="pinErrorMsg" class="mt-5 text-xs font-semibold text-pink-100 h-4 tracking-wide"></p>
     </div>
 
-    <!-- Center 4 PIN Indicator Dots -->
     <div id="pinDots" class="flex justify-center items-center gap-4 my-2">
       <span class="w-6 h-6 rounded-full border-2 border-white/40 bg-black/15 flex items-center justify-center transition-all">
         <i class="w-2.5 h-2.5 rounded-full bg-white opacity-0 transition-opacity"></i>
@@ -326,7 +300,6 @@
       </span>
     </div>
 
-    <!-- Bottom Numeric Keypad (7-8-9 / 4-5-6 / 1-2-3 / 0-Back) -->
     <div class="w-full max-w-xs grid grid-cols-3 gap-y-4 gap-x-6 text-center mb-2">
       <button type="button" onclick="handlePinKey('7')" class="h-14 rounded-full text-2xl font-medium text-white hover:bg-white/15 active:scale-90 transition">7</button>
       <button type="button" onclick="handlePinKey('8')" class="h-14 rounded-full text-2xl font-medium text-white hover:bg-white/15 active:scale-90 transition">8</button>
@@ -354,7 +327,7 @@
   <!-- ==================== CLEAN TOP BAR WITH THREE-DOT (⋮) MENU ==================== -->
   <header class="sticky top-0 z-30 bg-[#f6f0e6]/90 dark:bg-[#14110e]/90 backdrop-blur-md border-b border-amber-900/15 dark:border-stone-800 shadow-xs">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <!-- Left: Custom Pink Diary App Icon + Title + Sync Status -->
+      <!-- Left: Custom Pink Diary App Icon + Title + Green Dot & By Vishwajeet -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-400 via-rose-500 to-purple-500 p-0.5 shadow-md shrink-0">
           <div class="w-full h-full rounded-[14px] bg-gradient-to-br from-rose-500 to-pink-600 flex items-center justify-center relative overflow-hidden">
@@ -369,11 +342,11 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight text-stone-900 dark:text-amber-100 truncate">Meri Diary</h1 
+            <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight text-stone-900 dark:text-amber-100 truncate">Meri Diary</h1>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-medium text-stone-600 dark:text-stone-400">
-            <spam> By vishwajeet </spam>
             <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>By Vishwajeet</span>
           </div>
         </div>
       </div>
@@ -390,6 +363,15 @@
         <!-- Three-Dot Dropdown Menu -->
         <div id="threeDotDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xl py-2 z-50 origin-top-right">
           <div class="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-400">Diary Sections & Tools</div>
+
+          <!-- Admin 1-Click Approval Option (Visible ONLY to vishwajeetkr888@gmail.com) -->
+          <button id="adminMenuBtn" type="button" onclick="closeThreeDotMenu(); openAdminApprovalModal();" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/40 hover:bg-emerald-100 flex items-center justify-between transition">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="user-check" class="w-4 h-4"></i>
+              <span>Admin: Approve Users (₹10)</span>
+            </span>
+            <span id="pendingUsersBadge" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">0</span>
+          </button>
 
           <!-- 1. Purane Pages & Folders -->
           <button type="button" onclick="closeThreeDotMenu(); openFoldersDrawer();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center justify-between transition">
@@ -429,7 +411,7 @@
             <span>Password / PIN Lock & Install</span>
           </button>
 
-          <!-- 6. Lock Diary Now (if PIN is active) -->
+          <!-- 6. Lock Diary Now -->
           <button id="lockNowMenuBtn" type="button" onclick="closeThreeDotMenu(); lockDiaryImmediately();" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
             <i data-lucide="shield-alert" class="w-4 h-4"></i>
             <span>Lock Diary Now</span>
@@ -445,7 +427,7 @@
     </div>
   </header>
 
-  <!-- ==================== GENTLE DAILY REMINDER BANNER (IF TODAY IS BLANK) ==================== -->
+  <!-- ==================== GENTLE DAILY REMINDER BANNER ==================== -->
   <div id="todayReminderBanner" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3">
     <div class="bg-gradient-to-r from-amber-100 to-orange-50 dark:from-amber-950/70 dark:to-stone-900 border border-amber-400/50 dark:border-amber-800/60 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs shadow-xs">
       <div class="flex items-center gap-2.5 text-amber-950 dark:text-amber-200">
@@ -458,16 +440,13 @@
 
   <!-- ==================== MAIN OPEN-BOOK DIARY WORKSPACE ==================== -->
   <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16">
-
     <!-- Floating Page Navigation Pill Bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white/85 dark:bg-stone-900/85 backdrop-blur-md border border-amber-900/15 dark:border-stone-800 rounded-2xl p-2 sm:px-4 shadow-sm">
-      <!-- Previous Page Flip Button -->
       <button type="button" onclick="flipPage(-1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100/90 dark:bg-stone-800 hover:bg-amber-100/80 dark:hover:bg-stone-700 text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200 transition active:scale-95">
         <i data-lucide="chevron-left" class="w-4 h-4 text-amber-800 dark:text-amber-400"></i>
         <span>Pichhla Page</span>
       </button>
 
-      <!-- Center Date Picker & "Aaj Ka Page" Quick Jump -->
       <div class="flex items-center gap-2">
         <div class="relative flex items-center">
           <input type="date" id="activeDatePicker" onchange="jumpToDate(this.value)" class="px-3.5 py-1.5 rounded-xl bg-amber-50/90 dark:bg-stone-800 border border-amber-800/25 dark:border-stone-700 text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer" />
@@ -477,7 +456,6 @@
         </button>
       </div>
 
-      <!-- Next Page Flip Button -->
       <button type="button" onclick="flipPage(1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100/90 dark:bg-stone-800 hover:bg-amber-100/80 dark:hover:bg-stone-700 text-xs sm:text-sm font-semibold text-stone-800 dark:text-stone-200 transition active:scale-95">
         <span>Agla Page</span>
         <i data-lucide="chevron-right" class="w-4 h-4 text-amber-800 dark:text-amber-400"></i>
@@ -487,38 +465,28 @@
     <!-- ==================== HARDCOVER LEATHER DIARY OPEN SPREAD ==================== -->
     <div class="book-stage">
       <div class="leather-cover p-2 sm:p-3.5 md:p-4 rounded-[26px] sm:rounded-[32px] relative">
-
-        <!-- Gold Corner Metal Protectors (Visual Accent) -->
         <div class="hidden sm:block pointer-events-none absolute top-2 left-2 w-8 h-8 border-t-2 border-l-2 border-amber-400/50 rounded-tl-[24px]"></div>
         <div class="hidden sm:block pointer-events-none absolute top-2 right-2 w-8 h-8 border-t-2 border-r-2 border-amber-400/50 rounded-tr-[24px]"></div>
         <div class="hidden sm:block pointer-events-none absolute bottom-2 left-2 w-8 h-8 border-b-2 border-l-2 border-amber-400/50 rounded-bl-[24px]"></div>
         <div class="hidden sm:block pointer-events-none absolute bottom-2 right-2 w-8 h-8 border-b-2 border-r-2 border-amber-400/50 rounded-br-[24px]"></div>
 
-        <!-- Silk Red Bookmark Ribbon Hanging at Top -->
         <div class="silk-ribbon w-7 h-12 sm:h-14 absolute -top-1 right-10 sm:right-16 z-30 pointer-events-none flex items-start justify-center pt-1.5">
           <span class="text-[9px] text-amber-200/80">✦</span>
         </div>
 
-        <!-- Stacked Paper Thickness Outer Frame -->
         <div class="bg-[#e8dcc4] dark:bg-[#14110e] p-1 sm:p-1.5 rounded-[20px] sm:rounded-[24px] shadow-inner">
           <div id="bookPageCard" class="book-sheet paper-sheet rounded-[17px] sm:rounded-[20px] border border-amber-900/20 dark:border-stone-700/80 relative overflow-hidden">
-
-            <!-- Center Spine Shadow Divider on Large Screens (2-Page Spread Feel) -->
             <div class="hidden lg:block book-center-spine w-10 absolute top-0 bottom-0 left-[38%] -translate-x-1/2 z-10 pointer-events-none"></div>
 
-            <!-- 2-Column Open Book Layout: Left = Date, Mood & Polaroid Memories | Right = Ruled Diary Page -->
             <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
-
-              <!-- ==================== LEFT PAGE: DATE, MOOD & MEMORY BOARD (5 COLS) ==================== -->
+              <!-- LEFT PAGE -->
               <div class="lg:col-span-5 p-5 sm:p-7 lg:pr-8 border-b lg:border-b-0 lg:border-r border-amber-900/15 dark:border-stone-800 flex flex-col justify-between gap-5 bg-amber-50/35 dark:bg-stone-900/25">
                 <div class="space-y-5">
-                  <!-- Page Status Pill & Auto-Save -->
                   <div class="flex items-center justify-between gap-2">
                     <span id="pageBadge" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-[#6b3419] to-[#4a220e] text-amber-200 border border-amber-400/30 shadow-2xs">✨ Aaj Ka Naya Page</span>
                     <span id="pageSaveStatus" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">● Auto-Save Ready</span>
                   </div>
 
-                  <!-- Decorative Calendar Date Header -->
                   <div class="p-4 rounded-2xl bg-white/80 dark:bg-stone-900/80 border border-amber-900/15 dark:border-stone-800 shadow-2xs space-y-2">
                     <div class="text-[11px] font-bold uppercase tracking-widest text-amber-800/80 dark:text-amber-400/80">Tarikh / Date</div>
                     <h2 id="prettyDateHeading" class="font-display text-2xl sm:text-[26px] font-bold text-stone-900 dark:text-amber-50 leading-snug">
@@ -532,21 +500,15 @@
                     </div>
                   </div>
 
-                  <!-- Photo Memories & Purana File Attachment Preview (All Actions in Top-Right 3-Dot Menu) -->
                   <div id="memoriesPreviewSection" class="hidden space-y-2.5">
                     <div class="flex items-center justify-between">
                       <span class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Yaadein & Attachments</span>
                       <span class="text-[11px] text-stone-400">Max 4 Photos</span>
                     </div>
-
-                    <!-- Polaroid Photos Grid -->
                     <div id="polaroidGrid" class="grid grid-cols-2 gap-2.5 empty:hidden pt-1"></div>
-
-                    <!-- Attached Files Pills -->
                     <div id="attachedFilesList" class="flex flex-wrap gap-1.5 empty:hidden"></div>
                   </div>
 
-                  <!-- Live Page Infographic Summary Card (Auto-Adapts to Writing) -->
                   <div id="pageInfographicCard" class="p-3.5 rounded-2xl bg-white/85 dark:bg-stone-900/80 border border-amber-900/15 dark:border-stone-800 shadow-2xs space-y-2.5 transition-all">
                     <div class="flex items-center justify-between">
                       <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Page Infographic</span>
@@ -573,14 +535,12 @@
                 </div>
               </div>
 
-              <!-- ==================== RIGHT PAGE: RULED WRITING SHEET (7 COLS) ==================== -->
+              <!-- RIGHT PAGE -->
               <div class="lg:col-span-7 p-5 sm:p-7 lg:pl-10 flex flex-col justify-between gap-4 relative">
                 <div class="notebook-margin pl-4 sm:pl-5 flex-1 flex flex-col gap-3">
-                  <!-- Clean Page Title Input + Top-Right Three-Dot (⋮) Menu (Photo, File & Folder) -->
                   <div class="pt-1 flex items-center gap-2 relative z-20">
                     <input type="text" id="pageTitleInput" oninput="scheduleAutoSave()" placeholder="Aaj ki tarikh ya title..." class="flex-1 min-w-0 bg-transparent border-b-2 border-amber-900/15 dark:border-stone-700 pb-2 font-display text-lg sm:text-2xl font-bold text-stone-900 dark:text-amber-50 placeholder:text-stone-400/80 focus:outline-none focus:border-amber-700" />
 
-                    <!-- Diary Page Top-Right Three-Dot Menu (Photo, File Attach, Folder & Backup) -->
                     <div class="relative shrink-0" id="pageTopAttachWrapper">
                       <button type="button" onclick="togglePageTopAttachMenu(event)" class="w-10 h-10 flex items-center justify-center rounded-xl bg-amber-100 dark:bg-stone-800 hover:bg-amber-200 dark:hover:bg-stone-700 border-2 border-amber-800/30 dark:border-stone-700 text-amber-950 dark:text-amber-200 shadow-xs transition active:scale-95" title="Photo, File & Folder Options">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -591,21 +551,18 @@
                       <div id="pageTopAttachDropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xl py-2 z-40">
                         <div class="px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-stone-400">Page Options & Attachments</div>
 
-                        <!-- Photo Lagayein -->
                         <label class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-amber-50 dark:hover:bg-stone-800 flex items-center gap-2.5 cursor-pointer transition">
                           <i data-lucide="camera" class="w-4 h-4 text-amber-700"></i>
                           <span>Photo Lagayein (Max 4)</span>
                           <input type="file" accept="image/*" multiple class="hidden" onchange="closePageTopAttachMenu(); handlePagePhotos(event)" />
                         </label>
 
-                        <!-- File Attach -->
                         <label class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-amber-50 dark:hover:bg-stone-800 flex items-center gap-2.5 cursor-pointer transition">
                           <i data-lucide="paperclip" class="w-4 h-4 text-rose-600"></i>
                           <span>File Attach (.txt / Photo)</span>
                           <input type="file" accept=".txt,.md,.json,image/*" class="hidden" onchange="closePageTopAttachMenu(); handlePageFileAttach(event)" />
                         </label>
 
-                        <!-- Folder Selection Inside Three-Dot Menu -->
                         <div class="px-3.5 py-2 space-y-1">
                           <label class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Folder Chunein</label>
                           <select id="pageFolderSelect" onchange="updateActiveFolderBadge(); scheduleAutoSave(); closePageTopAttachMenu();" class="w-full px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-stone-800 border border-amber-800/20 dark:border-stone-700 text-xs font-semibold text-stone-800 dark:text-stone-200 focus:outline-none">
@@ -618,7 +575,6 @@
 
                         <div class="my-1 border-t border-stone-100 dark:border-stone-800"></div>
 
-                        <!-- Sync & Safe All Pages -->
                         <button type="button" onclick="closePageTopAttachMenu(); saveAllPagesSafe()" class="w-full px-3.5 py-2 text-left text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
                           <i data-lucide="shield-check" class="w-4 h-4"></i>
                           <span>Sync All Pages Now</span>
@@ -627,12 +583,10 @@
                     </div>
                   </div>
 
-                  <!-- Ruled Paper Writing Area -->
                   <div class="flex-1 flex flex-col">
                     <textarea id="pageBodyInput" oninput="scheduleAutoSave()" rows="13" placeholder="Priya Diary,&#10;Aaj din bhar kya hua, kaisa mehsoos kiya—yahan likhna shuru karein..." class="ruled-paper font-serif flex-1 w-full bg-transparent text-base sm:text-[17px] text-stone-800 dark:text-stone-100 placeholder:text-stone-400/70 focus:outline-none resize-y min-h-[360px]"></textarea>
                   </div>
 
-                  <!-- Bottom Navigation & Prompt Three-Dot (⋮) Footer (Manual Save Buttons Removed - 100% Auto-Save) -->
                   <div class="pt-3 border-t border-amber-900/15 dark:border-stone-800 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 text-xs text-stone-500">
                       <button type="button" onclick="flipPage(-1)" class="hover:text-amber-800 dark:hover:text-amber-400 font-semibold transition">← Pichhla</button>
@@ -645,7 +599,6 @@
                     <div class="flex items-center gap-2">
                       <span class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 hidden sm:inline">Auto-Saved ✓</span>
 
-                      <!-- Bottom Page Three-Dot Menu (Prompts + Font Style) -->
                       <div class="relative" id="pageBottomMenuWrapper">
                         <button type="button" onclick="togglePageBottomMenu(event)" class="w-9 h-9 flex items-center justify-center rounded-xl bg-amber-100/80 dark:bg-stone-800 hover:bg-amber-200 dark:hover:bg-stone-700 border border-amber-800/25 dark:border-stone-700 text-amber-950 dark:text-stone-200 transition active:scale-95" title="Quick Prompts & Font Options">
                           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -673,10 +626,8 @@
                       </div>
                     </div>
                   </div>
-
                 </div>
               </div>
-
             </div>
           </div>
         </div>
@@ -684,10 +635,28 @@
     </div>
   </main>
 
+  <!-- ==================== ADMIN 1-CLICK USER APPROVAL MODAL (ONLY FOR VISHWAJEET) ==================== -->
+  <div id="adminApprovalModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-lg flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+          <i data-lucide="user-check" class="w-5 h-5"></i>
+          <span>1-Click User Access Approval</span>
+        </h3>
+        <button type="button" onclick="closeModal('adminApprovalModal')" class="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-stone-500 dark:text-stone-400">
+        Jis user ka ₹10 screenshot WhatsApp par aaye, uske email ke bagal mein <strong>Approve</strong> dabayein—turant uski diary khul jayegi:
+      </p>
+      <div id="adminUsersList" class="max-h-80 overflow-y-auto space-y-2 divide-y divide-stone-100 dark:divide-stone-800"></div>
+    </div>
+  </div>
+
   <!-- ==================== DRAWER: PURANE PAGES & FOLDERS ==================== -->
   <div id="foldersDrawer" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex justify-end">
     <div class="bg-page-light dark:bg-page-dark w-full max-w-lg h-full shadow-2xl border-l border-stone-300 dark:border-stone-800 flex flex-col">
-      <!-- Drawer Header -->
       <div class="p-4 sm:p-5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
         <div>
           <h3 class="font-bold text-lg flex items-center gap-2">
@@ -701,32 +670,24 @@
         </button>
       </div>
 
-      <!-- Bulk Import Folder / Old Files Banner -->
       <div class="p-4 bg-amber-50/90 dark:bg-amber-950/40 border-b border-amber-200/80 dark:border-amber-900/50 space-y-2.5">
         <div class="text-xs font-semibold text-amber-950 dark:text-amber-200">
           📂 Pehle se likhe hue pages / folder import karein:
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <!-- Import Entire Folder -->
           <label class="px-3 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition">
             <i data-lucide="folder-up" class="w-4 h-4"></i>
             <span>Poora Folder Attach Karein</span>
             <input type="file" webkitdirectory directory multiple class="hidden" onchange="handleBulkFolderImport(event)" />
           </label>
-
-          <!-- Import Multiple Old Files (.txt, .md, photos) -->
           <label class="px-3 py-2.5 rounded-xl bg-white dark:bg-stone-800 border border-amber-300 dark:border-stone-700 hover:bg-amber-100/60 text-amber-900 dark:text-amber-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition">
             <i data-lucide="files" class="w-4 h-4"></i>
             <span>Purane Files / Photos Chunein</span>
             <input type="file" multiple accept=".txt,.md,.json,image/*" class="hidden" onchange="handleBulkFilesImport(event)" />
           </label>
         </div>
-        <p class="text-[11px] text-stone-500 dark:text-stone-400">
-          Tip: Aap apne phone ya USB ke purane notes (`.txt`, `.md`) ya purani diary ke photos ek saath select karke folder mein save kar sakte hain.
-        </p>
       </div>
 
-      <!-- Folder Filter Tabs & New Folder Creator -->
       <div class="p-4 border-b border-stone-200 dark:border-stone-800 space-y-3">
         <div class="flex items-center gap-2">
           <input type="text" id="newFolderNameInput" placeholder="Naya folder naam (e.g. 2024 Diary)..." class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
@@ -734,23 +695,18 @@
             + Folder
           </button>
         </div>
-
-        <!-- Folder Pills -->
         <div id="folderFilterPills" class="flex gap-1.5 overflow-x-auto pb-1"></div>
-
-        <!-- Search Inside Pages -->
         <div class="relative">
           <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
           <input type="text" id="drawerSearchInput" oninput="renderFoldersDrawerList()" placeholder="Kisi bhi purane page ko search karein..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
       </div>
 
-      <!-- List of All Saved & Imported Pages -->
       <div id="drawerPagesList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: DAILY REMINDER NOTIFICATION (ONLINE + OFFLINE) ==================== -->
+  <!-- ==================== MODAL: DAILY REMINDER NOTIFICATION ==================== -->
   <div id="reminderModal" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
@@ -762,17 +718,11 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-
-      <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-        Roz ek fix samay par aapko notification milega ki <strong>"Aaj ki diary likhne ka samay ho gaya hai!"</strong> — chahe phone online ho ya offline.
-      </p>
-
       <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-stone-800/80 border border-amber-200/70 dark:border-stone-700 space-y-3">
         <div class="flex items-center justify-between">
           <label class="text-xs font-bold text-stone-700 dark:text-stone-200">Daily Reminder Time:</label>
           <input type="time" id="reminderTimeInput" value="21:30" class="px-3 py-1.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm font-bold" />
         </div>
-
         <div class="flex gap-2">
           <button type="button" onclick="enableBrowserDailyReminder()" class="flex-1 py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-xs transition">
             🔔 Notification On Karein
@@ -783,16 +733,11 @@
         </div>
         <p id="reminderStatusText" class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400"></p>
       </div>
-
-      <!-- 100% Guaranteed Offline Phone Alarm/Calendar Fallback (.ics) -->
       <div class="p-3.5 rounded-2xl bg-stone-100 dark:bg-stone-800/60 space-y-2">
         <div class="text-xs font-semibold flex items-center gap-1.5">
           <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-600"></i>
           <span>100% Offline Phone Alarm / Calendar Sync</span>
         </div>
-        <p class="text-[11px] text-stone-500 dark:text-stone-400">
-          Agar phone ka browser band bhi rahe aur internet off ho, tab bhi roz alarm bajne ke liye yeh 1-click Calendar Reminder file apne phone mein add kar lein:
-        </p>
         <button type="button" onclick="downloadOfflineCalendarReminder()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
           📅 Add Daily Offline Alarm (.ICS)
         </button>
@@ -828,11 +773,6 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-
-      <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
-        Apne saare daily pages, purane imported folders, aur photos ko ek file mein download karke apne <strong>USB Hard Drive</strong> mein safe rakhein.
-      </p>
-
       <div class="space-y-2.5">
         <button type="button" onclick="exportFullUSBBackup()" class="w-full p-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-between transition">
           <span class="flex items-center gap-2.5">
@@ -841,7 +781,6 @@
           </span>
           <span>→</span>
         </button>
-
         <button type="button" onclick="exportBookHTML()" class="w-full p-3.5 rounded-2xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 text-stone-800 dark:text-stone-100 font-semibold text-xs sm:text-sm flex items-center justify-between transition">
           <span class="flex items-center gap-2.5">
             <i data-lucide="book-open-check" class="w-5 h-5 text-amber-600"></i>
@@ -849,7 +788,6 @@
           </span>
           <span>→</span>
         </button>
-
         <label class="w-full p-3.5 rounded-2xl border-2 border-dashed border-amber-400/80 hover:bg-amber-50/50 dark:hover:bg-stone-800 text-amber-800 dark:text-amber-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition">
           <i data-lucide="upload" class="w-4 h-4"></i>
           <span>USB Backup File Se Restore Karein (.JSON)</span>
@@ -871,8 +809,6 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-
-      <!-- 4-Digit PIN Lock -->
       <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/80 border border-stone-200 dark:border-stone-700 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold">4-Digit Diary Lock PIN</span>
@@ -884,8 +820,6 @@
         </div>
         <button id="deletePinBtn" type="button" onclick="clearPinLock()" class="hidden text-xs text-red-500 hover:underline">PIN Lock Hatayein</button>
       </div>
-
-      <!-- Install on Phone & Laptop Instructions -->
       <div class="p-4 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/50 space-y-2 text-xs">
         <div class="font-bold text-amber-950 dark:text-amber-300">📲 Phone aur Laptop mein App Kaise Install Karein:</div>
         <p class="text-stone-600 dark:text-stone-300">• <strong>Android Phone:</strong> Chrome mein upar <strong>3 dots (⋮)</strong> dabayein → <strong>"Add to Home screen"</strong> chunein.</p>
@@ -902,14 +836,12 @@
     <img id="lightboxImg" src="" alt="Diary photo" class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl" />
   </div>
 
-  <!-- ==================== CORE JAVASCRIPT & FIREBASE REAL-TIME ENGINE ==================== -->
+  <!-- ==================== CORE JAVASCRIPT & FIREBASE ENGINE ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import {
       getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
       GoogleAuthProvider,
       signInWithPopup,
       signOut,
@@ -922,26 +854,32 @@
       collection,
       doc,
       setDoc,
-      deleteDoc,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // App Constants & Keys
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'bishu-meri-diary-book';
+    // ==================== OWNER & PAYMENT CONFIG ====================
+    const ADMIN_EMAIL = "vishwajeetkr888@gmail.com";
+    const FAMPAY_UPI_ID = "Vishwajeet107@fam";
+    const WHATSAPP_NUMBER = "918873318956";
+    const ENTRY_FEE_INR = "10";
+
+    const appId = 'bishu-meri-diary-book';
     const STORAGE_PAGES_KEY = 'meri_diary_book_pages_v2';
     const STORAGE_FOLDERS_KEY = 'meri_diary_folders_v2';
     const STORAGE_PIN_KEY = 'meri_diary_pin_v2';
     const STORAGE_REMINDER_KEY = 'meri_diary_reminder_v2';
     const STORAGE_THEME_KEY = 'meri_diary_theme_v2';
 
-    // State Variables
     let app = null;
     let auth = null;
     let db = null;
     let currentUser = null;
     let unsubscribePages = null;
+    let unsubscribeAccess = null;
+    let unsubscribeAllUsers = null;
+    let allUsersList = [];
 
-    let pagesMap = new Map(); // key: pageId (for daily pages, key = YYYY-MM-DD; for imported pages, key = imp_xxx)
+    let pagesMap = new Map();
     let customFolders = ['Daily Diary', 'Purani Diary', 'College & Study', 'Personal Yaadein'];
     let activePageKey = getTodayDateString();
     let currentPhotos = [];
@@ -952,15 +890,12 @@
     let pinEntryBuffer = '';
     let isHandwritingFont = false;
 
-    // ==================== INITIALIZATION ====================
     function safeCreateIcons() {
       try {
         if (window.lucide && typeof window.lucide.createIcons === 'function') {
           window.lucide.createIcons();
         }
-      } catch (e) {
-        console.warn('Lucide icon fallback active:', e);
-      }
+      } catch (e) {}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -973,33 +908,19 @@
       openPageByKey(getTodayDateString(), null);
       initFirebaseSync();
 
-      // Close Three-Dot Menus when clicking outside
       document.addEventListener('click', (e) => {
-        const wrapper = document.getElementById('threeDotWrapper');
-        if (wrapper && !wrapper.contains(e.target)) {
-          closeThreeDotMenu();
-        }
-        const bottomWrapper = document.getElementById('pageBottomMenuWrapper');
-        if (bottomWrapper && !bottomWrapper.contains(e.target)) {
-          closePageBottomMenu();
-        }
-        const topAttachWrapper = document.getElementById('pageTopAttachWrapper');
-        if (topAttachWrapper && !topAttachWrapper.contains(e.target)) {
-          closePageTopAttachMenu();
-        }
+        if (!document.getElementById('threeDotWrapper')?.contains(e.target)) closeThreeDotMenu();
+        if (!document.getElementById('pageBottomMenuWrapper')?.contains(e.target)) closePageBottomMenu();
+        if (!document.getElementById('pageTopAttachWrapper')?.contains(e.target)) closePageTopAttachMenu();
       });
 
-      // Automatic Save on Back Button, Tab Switch, or App Minimize/Exit
       window.addEventListener('pagehide', () => saveCurrentPageNow(false));
       window.addEventListener('beforeunload', () => saveCurrentPageNow(false));
       window.addEventListener('popstate', () => saveCurrentPageNow(false));
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') {
-          saveCurrentPageNow(false);
-        }
+        if (document.visibilityState === 'hidden') saveCurrentPageNow(false);
       });
 
-      // Automatic Midnight Rollover Check (so a new blank page opens automatically next day)
       setInterval(() => {
         const nowToday = getTodayDateString();
         const pickerVal = document.getElementById('activeDatePicker').value;
@@ -1010,7 +931,6 @@
       }, 60000);
     });
 
-    // Listen for PWA Install
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallEvent = e;
@@ -1024,7 +944,7 @@
       deferredInstallEvent = null;
     };
 
-    // ==================== 1. FIREBASE REAL-TIME SYNC + INDEXEDDB OFFLINE ====================
+    // ==================== 1. FIREBASE SYNC + ₹10 ACCESS GATE ====================
     async function initFirebaseSync() {
       try {
         const firebaseConfig = {
@@ -1048,41 +968,167 @@
         });
 
         window.addEventListener('online', () => {
-          updateSyncIndicator('syncing', 'Back Online — Syncing...');
-          showToast('Internet wapas aa gaya! Saare pages sync ho rahe hain.', 'success');
+          updateSyncIndicator('syncing');
+          showToast('Internet wapas aa gaya! Syncing...', 'success');
         });
+        window.addEventListener('offline', () => updateSyncIndicator('offline'));
 
-        window.addEventListener('offline', () => {
-          updateSyncIndicator('offline', 'Offline (Saved on Device)');
-        });
-
-        onAuthStateChanged(auth, (user) => {
+        onAuthStateChanged(auth, async (user) => {
           currentUser = user;
           updateAuthHeaderUI(user);
-          if (user) {
+
+          if (!user || user.isAnonymous) {
+            // Require Google Login First
+            document.getElementById('accessPaywallGate')?.classList.remove('hidden');
+            document.getElementById('gateStepLogin')?.classList.remove('hidden');
+            document.getElementById('gateStepPay')?.classList.add('hidden');
+            updateSyncIndicator('offline');
+            safeCreateIcons();
+            return;
+          }
+
+          const email = (user.email || '').toLowerCase();
+          const isAdmin = email === ADMIN_EMAIL.toLowerCase();
+
+          // Register/Update user profile in Firestore so Admin sees them in 1-Click Approval list
+          const userProfileRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', user.uid);
+          await setDoc(userProfileRef, {
+            uid: user.uid,
+            email: user.email || '',
+            name: user.displayName || 'Diary User',
+            isPaid: isAdmin ? true : undefined,
+            lastSeen: new Date().toISOString()
+          }, { merge: true }).catch(() => {});
+
+          if (isAdmin) {
+            // Owner gets instant free access + Admin 1-Click Approval panel
+            document.getElementById('accessPaywallGate')?.classList.add('hidden');
+            document.getElementById('adminMenuBtn')?.classList.remove('hidden');
             subscribeToPagesCollection(user.uid);
+            subscribeToAdminUsersList();
           } else {
-            updateSyncIndicator('offline', 'Tap ⋮ → Phone & Laptop Sync');
+            document.getElementById('adminMenuBtn')?.classList.add('hidden');
+            setupPaymentQrForUser(user.email || '');
+            watchUserApprovalStatus(user.uid);
           }
         });
       } catch (err) {
-        console.error('Firebase setup notice:', err);
-        updateSyncIndicator('offline', 'Offline Ready');
+        console.error('Firebase init:', err);
+        updateSyncIndicator('offline');
       }
     }
+
+    function setupPaymentQrForUser(userEmail) {
+      document.getElementById('gateUserEmail').textContent = userEmail;
+      const upiNote = encodeURIComponent(`Meri Diary - ${userEmail}`);
+      const upiUri = `upi://pay?pa=${encodeURIComponent(FAMPAY_UPI_ID)}&pn=${encodeURIComponent('Vishwajeet Kumar')}&am=${ENTRY_FEE_INR}&cu=INR&tn=${upiNote}`;
+      document.getElementById('directUpiPayLink').href = upiUri;
+      document.getElementById('fampayQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+    }
+
+    function watchUserApprovalStatus(uid) {
+      if (unsubscribeAccess) unsubscribeAccess();
+      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', uid);
+      unsubscribeAccess = onSnapshot(userRef, (snap) => {
+        const data = snap.data() || {};
+        if (data.isPaid === true) {
+          document.getElementById('accessPaywallGate')?.classList.add('hidden');
+          subscribeToPagesCollection(uid);
+        } else {
+          document.getElementById('accessPaywallGate')?.classList.remove('hidden');
+          document.getElementById('gateStepLogin')?.classList.add('hidden');
+          document.getElementById('gateStepPay')?.classList.remove('hidden');
+          if (data.requestedAt) {
+            document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
+          }
+          safeCreateIcons();
+        }
+      });
+    }
+
+    window.copyUpiId = () => {
+      navigator.clipboard?.writeText(FAMPAY_UPI_ID);
+      showToast(`UPI ID "${FAMPAY_UPI_ID}" copy ho gaya!`, 'success');
+    };
+
+    window.sendWhatsAppProof = async () => {
+      if (!currentUser) return;
+      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
+      await setDoc(userRef, {
+        requestedAt: new Date().toISOString()
+      }, { merge: true }).catch(() => {});
+
+      document.getElementById('pendingApprovalBox')?.classList.remove('hidden');
+      const msg = encodeURIComponent(
+        `Hi Vishwajeet, maine Meri Diary ke liye ₹10 FamPay (${FAMPAY_UPI_ID}) par pay kar diye hain.\nMera Gmail: ${currentUser.email}\nScreenshot attach kar raha hoon, kripya access approve kar dein.`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    };
+
+    // ==================== ADMIN 1-CLICK APPROVAL ENGINE ====================
+    function subscribeToAdminUsersList() {
+      if (unsubscribeAllUsers) unsubscribeAllUsers();
+      const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'diary_users');
+      unsubscribeAllUsers = onSnapshot(colRef, (snap) => {
+        allUsersList = [];
+        let pendingCount = 0;
+        snap.forEach((d) => {
+          const item = { id: d.id, ...d.data() };
+          allUsersList.push(item);
+          if (!item.isPaid) pendingCount++;
+        });
+        const badge = document.getElementById('pendingUsersBadge');
+        if (badge) badge.textContent = pendingCount;
+        renderAdminUsersList();
+      });
+    }
+
+    window.openAdminApprovalModal = () => {
+      renderAdminUsersList();
+      openModal('adminApprovalModal');
+    };
+
+    function renderAdminUsersList() {
+      const box = document.getElementById('adminUsersList');
+      if (!box) return;
+      const others = allUsersList.filter((u) => (u.email || '').toLowerCase() !== ADMIN_EMAIL.toLowerCase());
+      if (others.length === 0) {
+        box.innerHTML = `<div class="py-8 text-center text-xs text-stone-400">Abhi tak kisi naye user ne login nahi kiya hai.</div>`;
+        return;
+      }
+      others.sort((a, b) => (a.isPaid === b.isPaid ? 0 : a.isPaid ? 1 : -1));
+      box.innerHTML = others.map((u) => `
+        <div class="py-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-stone-800 dark:text-stone-100 truncate">${escapeHtml(u.name || 'User')}</div>
+            <div class="text-[11px] text-stone-500 truncate">${escapeHtml(u.email || u.uid)}</div>
+          </div>
+          ${
+            u.isPaid
+              ? `<button type="button" onclick="toggleUserPaidStatus('${u.uid}', false)" class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold shrink-0">✓ Approved</button>`
+              : `<button type="button" onclick="toggleUserPaidStatus('${u.uid}', true)" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs shrink-0">Approve (1-Click)</button>`
+          }
+        </div>
+      `).join('');
+    }
+
+    window.toggleUserPaidStatus = async (targetUid, approveBool) => {
+      if (!db) return;
+      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', targetUid);
+      await setDoc(userRef, { isPaid: approveBool }, { merge: true });
+      showToast(approveBool ? 'User ko lifetime access mil gaya!' : 'Access revoke kar diya gaya.', 'success');
+    };
 
     function subscribeToPagesCollection(uid) {
       if (!db || !uid) return;
       if (unsubscribePages) unsubscribePages();
 
       const colRef = collection(db, 'artifacts', appId, 'users', uid, 'book_pages');
-
       unsubscribePages = onSnapshot(
         colRef,
         { includeMetadataChanges: true },
         (snapshot) => {
           let activePageUpdatedRemotely = false;
-
           snapshot.docChanges().forEach((change) => {
             if (change.type === 'removed') {
               pagesMap.delete(change.doc.id);
@@ -1095,7 +1141,6 @@
             }
           });
 
-          // Ensure custom folders list includes any folder used in synced pages
           pagesMap.forEach((p) => {
             if (p.folder && !customFolders.includes(p.folder)) {
               customFolders.push(p.folder);
@@ -1111,17 +1156,14 @@
           }
 
           if (!navigator.onLine) {
-            updateSyncIndicator('offline', 'Offline (Saved Locally)');
+            updateSyncIndicator('offline');
           } else if (snapshot.metadata.hasPendingWrites) {
-            updateSyncIndicator('syncing', 'Syncing to Cloud...');
+            updateSyncIndicator('syncing');
           } else {
-            updateSyncIndicator('synced', 'Synced (Phone & Laptop)');
+            updateSyncIndicator('synced');
           }
         },
-        (error) => {
-          console.error('Snapshot listener error:', error);
-          updateSyncIndicator('offline', 'Offline Local Mode');
-        }
+        () => updateSyncIndicator('offline')
       );
     }
 
@@ -1129,20 +1171,13 @@
     function loadOfflineData() {
       try {
         const rawPages = localStorage.getItem(STORAGE_PAGES_KEY);
-        if (rawPages) {
-          const parsed = JSON.parse(rawPages);
-          parsed.forEach((p) => pagesMap.set(p.id, p));
-        }
+        if (rawPages) JSON.parse(rawPages).forEach((p) => pagesMap.set(p.id, p));
         const rawFolders = localStorage.getItem(STORAGE_FOLDERS_KEY);
         if (rawFolders) {
           const parsedFolders = JSON.parse(rawFolders);
-          if (Array.isArray(parsedFolders) && parsedFolders.length > 0) {
-            customFolders = parsedFolders;
-          }
+          if (Array.isArray(parsedFolders) && parsedFolders.length > 0) customFolders = parsedFolders;
         }
-      } catch (e) {
-        console.warn('Local load error:', e);
-      }
+      } catch (e) {}
       updateFolderSelectOptions();
       updateDrawerCount();
     }
@@ -1151,49 +1186,33 @@
       try {
         localStorage.setItem(STORAGE_PAGES_KEY, JSON.stringify(Array.from(pagesMap.values())));
         localStorage.setItem(STORAGE_FOLDERS_KEY, JSON.stringify(customFolders));
-      } catch (e) {
-        console.warn('Storage limit warning:', e);
-      }
+      } catch (e) {}
     }
 
-    // ==================== 3. BOOK PAGE NAVIGATION & FLIP ANIMATION ====================
+    // ==================== 3. BOOK PAGE NAVIGATION ====================
     function getTodayDateString() {
       const d = new Date();
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function addDaysToDateStr(dateStr, daysDelta) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       dt.setDate(dt.getDate() + daysDelta);
-      const yyyy = dt.getFullYear();
-      const mm = String(dt.getMonth() + 1).padStart(2, '0');
-      const dd = String(dt.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
 
     window.flipPage = (direction) => {
-      // Save current page before flipping
       saveCurrentPageNow(false);
-
-      // Determine base date if currently viewing an imported note
       const currentEntry = pagesMap.get(activePageKey);
-      const baseDate = /^\d{4}-\d{2}-\d{2}$/.test(activePageKey)
-        ? activePageKey
-        : currentEntry?.date || getTodayDateString();
-
-      const targetDate = addDaysToDateStr(baseDate, direction);
-      openPageByKey(targetDate, direction > 0 ? 'next' : 'prev');
+      const baseDate = /^\d{4}-\d{2}-\d{2}$/.test(activePageKey) ? activePageKey : currentEntry?.date || getTodayDateString();
+      openPageByKey(addDaysToDateStr(baseDate, direction), direction > 0 ? 'next' : 'prev');
     };
 
     window.jumpToDate = (dateStr) => {
       if (!dateStr) return;
       saveCurrentPageNow(false);
-      const direction = dateStr >= activePageKey ? 'next' : 'prev';
-      openPageByKey(dateStr, direction);
+      openPageByKey(dateStr, dateStr >= activePageKey ? 'next' : 'prev');
     };
 
     window.jumpToToday = () => {
@@ -1204,13 +1223,11 @@
     window.openPageByKey = (pageKey, flipDirection = null) => {
       activePageKey = pageKey;
       const card = document.getElementById('bookPageCard');
-
       if (flipDirection) {
         card.classList.remove('animate-flip-next', 'animate-flip-prev');
-        void card.offsetWidth; // trigger reflow
+        void card.offsetWidth;
         card.classList.add(flipDirection === 'next' ? 'animate-flip-next' : 'animate-flip-prev');
       }
-
       loadPageIntoEditor(pageKey);
     };
 
@@ -1233,13 +1250,8 @@
         badge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-600 text-white';
         badge.dataset.isToday = 'true';
         jumpBtn.classList.add('hidden');
-
-        // Show gentle reminder banner if today's page is still empty
-        if (!existing || !existing.content?.trim()) {
-          banner.classList.remove('hidden');
-        } else {
-          banner.classList.add('hidden');
-        }
+        if (!existing || !existing.content?.trim()) banner.classList.remove('hidden');
+        else banner.classList.add('hidden');
       } else {
         badge.textContent = isDateKey ? 'Purana Din' : `📂 ${existing?.folder || 'Imported Page'}`;
         badge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-stone-600 text-white';
@@ -1248,9 +1260,7 @@
         banner.classList.add('hidden');
       }
 
-      // Automatically fill date at top of every new page if no custom title exists yet
-      const defaultDateHeading = `${formattedLongDate}`;
-      document.getElementById('pageTitleInput').value = existing?.title || defaultDateHeading;
+      document.getElementById('pageTitleInput').value = existing?.title || formattedLongDate;
       document.getElementById('pageBodyInput').value = existing?.content || '';
       document.getElementById('pageFolderSelect').value = existing?.folder || (isDateKey ? 'Daily Diary' : 'Purani Diary');
       updateActiveFolderBadge();
@@ -1267,50 +1277,37 @@
     window.updateActiveFolderBadge = () => {
       const sel = document.getElementById('pageFolderSelect');
       const badge = document.getElementById('activeFolderBadge');
-      if (sel && badge) {
-        badge.textContent = `📔 ${sel.value}`;
-      }
+      if (sel && badge) badge.textContent = `📔 ${sel.value}`;
     };
 
-    window.dismissReminderBanner = () => {
-      document.getElementById('todayReminderBanner')?.classList.add('hidden');
-    };
+    window.dismissReminderBanner = () => document.getElementById('todayReminderBanner')?.classList.add('hidden');
 
-    // ==================== 4. ALL THREE-DOT MENUS TOGGLE LOGIC ====================
+    // ==================== 4. THREE-DOT MENUS ====================
     window.toggleThreeDotMenu = (e) => {
       if (e) e.stopPropagation();
       closePageTopAttachMenu();
       closePageBottomMenu();
-      const dd = document.getElementById('threeDotDropdown');
-      if (dd) dd.classList.toggle('hidden');
+      document.getElementById('threeDotDropdown')?.classList.toggle('hidden');
     };
-    window.closeThreeDotMenu = () => {
-      document.getElementById('threeDotDropdown')?.classList.add('hidden');
-    };
+    window.closeThreeDotMenu = () => document.getElementById('threeDotDropdown')?.classList.add('hidden');
 
     window.togglePageTopAttachMenu = (e) => {
       if (e) e.stopPropagation();
       closeThreeDotMenu();
       closePageBottomMenu();
-      const dd = document.getElementById('pageTopAttachDropdown');
-      if (dd) dd.classList.toggle('hidden');
+      document.getElementById('pageTopAttachDropdown')?.classList.toggle('hidden');
     };
-    window.closePageTopAttachMenu = () => {
-      document.getElementById('pageTopAttachDropdown')?.classList.add('hidden');
-    };
+    window.closePageTopAttachMenu = () => document.getElementById('pageTopAttachDropdown')?.classList.add('hidden');
 
     window.togglePageBottomMenu = (e) => {
       if (e) e.stopPropagation();
       closeThreeDotMenu();
       closePageTopAttachMenu();
-      const dd = document.getElementById('pageBottomDropdown');
-      if (dd) dd.classList.toggle('hidden');
+      document.getElementById('pageBottomDropdown')?.classList.toggle('hidden');
     };
-    window.closePageBottomMenu = () => {
-      document.getElementById('pageBottomDropdown')?.classList.add('hidden');
-    };
+    window.closePageBottomMenu = () => document.getElementById('pageBottomDropdown')?.classList.add('hidden');
 
-    // ==================== 5. AUTO-SAVE, SMART INFOGRAPHIC THEME & ATTACHMENTS ====================
+    // ==================== 5. AUTO-SAVE & INFOGRAPHICS ====================
     window.scheduleAutoSave = () => {
       updateWordCount();
       document.getElementById('pageSaveStatus').textContent = '● Likh rahe hain...';
@@ -1328,9 +1325,7 @@
       const defaultDateHeading = formatLongIndianDate(dateStr);
 
       const hasCustomTitle = title && title !== defaultDateHeading;
-      if (!hasCustomTitle && !content.trim() && currentPhotos.length === 0 && currentFiles.length === 0) {
-        return;
-      }
+      if (!hasCustomTitle && !content.trim() && currentPhotos.length === 0 && currentFiles.length === 0) return;
 
       const pageObj = {
         id: activePageKey,
@@ -1356,14 +1351,9 @@
       if (db && currentUser) {
         try {
           await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', activePageKey), pageObj, { merge: true });
-        } catch (err) {
-          console.error('Cloud save error:', err);
-        }
+        } catch (err) {}
       }
-
-      if (showAlert) {
-        showToast('Page safe ho gaya hai!', 'success');
-      }
+      if (showAlert) showToast('Page safe ho gaya hai!', 'success');
     };
 
     window.saveAllPagesSafe = async () => {
@@ -1417,11 +1407,8 @@
       document.getElementById('infoWordStat').textContent = count;
       document.getElementById('infoReadStat').textContent = `${readMins}m`;
       document.getElementById('infoMediaStat').textContent = mediaCount;
+      document.getElementById('infoProgressBar').style.width = `${Math.min(100, Math.max(5, Math.round((count / 150) * 100)))}%`;
 
-      const progressPct = Math.min(100, Math.max(5, Math.round((count / 150) * 100)));
-      document.getElementById('infoProgressBar').style.width = `${progressPct}%`;
-
-      // Dynamic Smart Theme & Infographic Background Detection
       const sheet = document.getElementById('bookPageCard');
       const themeBadge = document.getElementById('detectedThemeBadge');
       sheet.classList.remove('paper-theme-happy', 'paper-theme-study', 'paper-theme-nature', 'paper-theme-love', 'paper-theme-night');
@@ -1446,27 +1433,21 @@
       }
     }
 
-    // ==================== 6. PHOTOS & FILE ATTACHMENTS ====================
+    // ==================== 6. PHOTOS & ATTACHMENTS ====================
     window.handlePagePhotos = async (event) => {
       const files = Array.from(event.target.files || []);
       event.target.value = '';
       if (!files.length) return;
-
       const slotsLeft = 4 - currentPhotos.length;
       if (slotsLeft <= 0) {
         showToast('Ek page par maximum 4 photos hi lag sakti hain.', 'error');
         return;
       }
-
       for (const file of files.slice(0, slotsLeft)) {
         try {
-          const compressed = await compressImageToDataUrl(file, 720, 0.72);
-          currentPhotos.push(compressed);
-        } catch (err) {
-          showToast('Photo process karne mein dikkat aayi.', 'error');
-        }
+          currentPhotos.push(await compressImageToDataUrl(file, 720, 0.72));
+        } catch (err) {}
       }
-
       renderPolaroidPhotos();
       updateWordCount();
       scheduleAutoSave();
@@ -1484,52 +1465,35 @@
       const grid = document.getElementById('polaroidGrid');
       const sec = document.getElementById('memoriesPreviewSection');
       if (!grid) return;
-
-      if (currentPhotos.length === 0 && currentFiles.length === 0) {
-        sec?.classList.add('hidden');
-      } else {
-        sec?.classList.remove('hidden');
-      }
+      if (currentPhotos.length === 0 && currentFiles.length === 0) sec?.classList.add('hidden');
+      else sec?.classList.remove('hidden');
 
       const tilts = ['-rotate-1', 'rotate-1', 'rotate-1', '-rotate-1'];
-      grid.innerHTML = currentPhotos
-        .map(
-          (src, idx) => `
-          <div class="polaroid-card relative group bg-white dark:bg-stone-800 p-2 pb-4 rounded-xl shadow-md border border-stone-200 dark:border-stone-700 ${tilts[idx % tilts.length]}">
-            <img src="${src}" alt="Memory ${idx + 1}" onclick="openLightbox('${src}')" class="w-full h-24 sm:h-28 object-cover rounded-lg cursor-zoom-in" />
-            <div class="mt-1.5 text-[10px] text-center font-handwriting text-stone-500 dark:text-stone-400">Yaad #${idx + 1}</div>
-            <button type="button" onclick="removePagePhoto(${idx})" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold shadow-md flex items-center justify-center opacity-95 hover:bg-red-700" title="Photo Hatayein">✕</button>
-          </div>
-        `
-        )
-        .join('');
+      grid.innerHTML = currentPhotos.map((src, idx) => `
+        <div class="polaroid-card relative group bg-white dark:bg-stone-800 p-2 pb-4 rounded-xl shadow-md border border-stone-200 dark:border-stone-700 ${tilts[idx % tilts.length]}">
+          <img src="${src}" alt="Memory ${idx + 1}" onclick="openLightbox('${src}')" class="w-full h-24 sm:h-28 object-cover rounded-lg cursor-zoom-in" />
+          <div class="mt-1.5 text-[10px] text-center font-handwriting text-stone-500 dark:text-stone-400">Yaad #${idx + 1}</div>
+          <button type="button" onclick="removePagePhoto(${idx})" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold shadow-md flex items-center justify-center opacity-95 hover:bg-red-700">✕</button>
+        </div>
+      `).join('');
     }
 
     window.handlePageFileAttach = async (event) => {
       const file = event.target.files?.[0];
       event.target.value = '';
       if (!file) return;
-
       if (file.type.startsWith('image/')) {
         await handlePagePhotos({ target: { files: [file], value: '' } });
         return;
       }
-
       try {
         const text = await file.text();
-        const snippet = text.slice(0, 12000);
-        currentFiles.push({
-          name: file.name,
-          content: snippet,
-          attachedAt: new Date().toISOString()
-        });
+        currentFiles.push({ name: file.name, content: text.slice(0, 12000), attachedAt: new Date().toISOString() });
         renderAttachedFiles();
         updateWordCount();
         scheduleAutoSave();
-        showToast(`"${file.name}" is page se attach ho gayi!`, 'success');
-      } catch (err) {
-        showToast('File attach karne mein dikkat aayi.', 'error');
-      }
+        showToast(`"${file.name}" attach ho gayi!`, 'success');
+      } catch (err) {}
     };
 
     window.removeAttachedFile = (idx) => {
@@ -1545,31 +1509,22 @@
       const box = document.getElementById('pageBodyInput');
       box.value = `${box.value}\n\n--- [${f.name}] ---\n${f.content}`;
       scheduleAutoSave();
-      showToast(`"${f.name}" ka likha hua page par aa gaya!`, 'success');
     };
 
     function renderAttachedFiles() {
       const box = document.getElementById('attachedFilesList');
       const sec = document.getElementById('memoriesPreviewSection');
       if (!box) return;
+      if (currentPhotos.length === 0 && currentFiles.length === 0) sec?.classList.add('hidden');
+      else sec?.classList.remove('hidden');
 
-      if (currentPhotos.length === 0 && currentFiles.length === 0) {
-        sec?.classList.add('hidden');
-      } else {
-        sec?.classList.remove('hidden');
-      }
-
-      box.innerHTML = currentFiles
-        .map(
-          (f, idx) => `
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-100/90 dark:bg-stone-800 border border-amber-300/80 dark:border-stone-700 text-xs">
-            <span class="font-semibold text-amber-950 dark:text-amber-200 truncate max-w-[130px]">📄 ${escapeHtml(f.name)}</span>
-            <button type="button" onclick="insertAttachedFileIntoPage(${idx})" class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-600 text-white font-semibold" title="Page par likhein">Read</button>
-            <button type="button" onclick="removeAttachedFile(${idx})" class="text-stone-500 hover:text-red-600 font-bold ml-0.5">✕</button>
-          </div>
-        `
-        )
-        .join('');
+      box.innerHTML = currentFiles.map((f, idx) => `
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-amber-100/90 dark:bg-stone-800 border border-amber-300/80 dark:border-stone-700 text-xs">
+          <span class="font-semibold text-amber-950 dark:text-amber-200 truncate max-w-[130px]">📄 ${escapeHtml(f.name)}</span>
+          <button type="button" onclick="insertAttachedFileIntoPage(${idx})" class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-600 text-white font-semibold">Read</button>
+          <button type="button" onclick="removeAttachedFile(${idx})" class="text-stone-500 hover:text-red-600 font-bold ml-0.5">✕</button>
+        </div>
+      `).join('');
     }
 
     function compressImageToDataUrl(file, maxWidth, quality) {
@@ -1579,14 +1534,9 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            canvas.width = w;
-            canvas.height = h;
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
@@ -1598,7 +1548,7 @@
       });
     }
 
-    // ==================== 7. PURANE PAGES & FOLDERS DRAWER ====================
+    // ==================== 7. FOLDERS DRAWER ====================
     window.openFoldersDrawer = () => {
       saveCurrentPageNow(false);
       document.getElementById('foldersDrawer').classList.remove('hidden');
@@ -1606,10 +1556,7 @@
       renderFoldersDrawerList();
       safeCreateIcons();
     };
-
-    window.closeFoldersDrawer = () => {
-      document.getElementById('foldersDrawer').classList.add('hidden');
-    };
+    window.closeFoldersDrawer = () => document.getElementById('foldersDrawer').classList.add('hidden');
 
     window.createCustomFolder = () => {
       const inp = document.getElementById('newFolderNameInput');
@@ -1624,19 +1571,14 @@
       selectedDrawerFolder = name;
       renderFolderFilterPills();
       renderFoldersDrawerList();
-      showToast(`Folder "${name}" ban gaya!`, 'success');
     };
 
     function updateFolderSelectOptions() {
       const sel = document.getElementById('pageFolderSelect');
       if (!sel) return;
       const currentVal = sel.value;
-      sel.innerHTML = customFolders
-        .map((f) => `<option value="${escapeHtml(f)}">📔 ${escapeHtml(f)}</option>`)
-        .join('');
-      if (customFolders.includes(currentVal)) {
-        sel.value = currentVal;
-      }
+      sel.innerHTML = customFolders.map((f) => `<option value="${escapeHtml(f)}">📔 ${escapeHtml(f)}</option>`).join('');
+      if (customFolders.includes(currentVal)) sel.value = currentVal;
     }
 
     function updateDrawerCount() {
@@ -1646,22 +1588,11 @@
 
     function renderFolderFilterPills() {
       const box = document.getElementById('folderFilterPills');
-      const allTabs = ['ALL', ...customFolders];
-      box.innerHTML = allTabs
-        .map((folder) => {
-          const active = selectedDrawerFolder === folder;
-          const label = folder === 'ALL' ? `Sabhi (${pagesMap.size})` : folder;
-          return `
-            <button type="button" onclick="selectDrawerFolder('${escapeHtml(folder)}')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${
-              active
-                ? 'bg-amber-600 text-white shadow-2xs'
-                : 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-amber-100'
-            }">
-              ${escapeHtml(label)}
-            </button>
-          `;
-        })
-        .join('');
+      box.innerHTML = ['ALL', ...customFolders].map((folder) => {
+        const active = selectedDrawerFolder === folder;
+        const label = folder === 'ALL' ? `Sabhi (${pagesMap.size})` : folder;
+        return `<button type="button" onclick="selectDrawerFolder('${escapeHtml(folder)}')" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-amber-600 text-white shadow-2xs' : 'bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 hover:bg-amber-100'}">${escapeHtml(label)}</button>`;
+      }).join('');
     }
 
     window.selectDrawerFolder = (folder) => {
@@ -1673,50 +1604,26 @@
     window.renderFoldersDrawerList = () => {
       const listEl = document.getElementById('drawerPagesList');
       const query = (document.getElementById('drawerSearchInput')?.value || '').toLowerCase().trim();
-
       let items = Array.from(pagesMap.values());
-      if (selectedDrawerFolder !== 'ALL') {
-        items = items.filter((p) => (p.folder || 'Daily Diary') === selectedDrawerFolder);
-      }
-      if (query) {
-        items = items.filter(
-          (p) =>
-            (p.title || '').toLowerCase().includes(query) ||
-            (p.content || '').toLowerCase().includes(query) ||
-            (p.date || '').includes(query)
-        );
-      }
-
+      if (selectedDrawerFolder !== 'ALL') items = items.filter((p) => (p.folder || 'Daily Diary') === selectedDrawerFolder);
+      if (query) items = items.filter((p) => (p.title || '').toLowerCase().includes(query) || (p.content || '').toLowerCase().includes(query) || (p.date || '').includes(query));
       items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       if (items.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-12 px-4 text-xs text-stone-500">
-            Is folder mein abhi koi page nahi hai. Aap upar se apna purana folder ya files attach kar sakte hain!
-          </div>
-        `;
+        listEl.innerHTML = `<div class="text-center py-12 px-4 text-xs text-stone-500">Is folder mein abhi koi page nahi hai.</div>`;
         return;
       }
 
-      listEl.innerHTML = items
-        .map((p) => {
-          const isCurrent = p.id === activePageKey;
-          return `
-            <div onclick="openPageFromDrawer('${escapeHtml(p.id)}')" class="p-3.5 rounded-2xl border cursor-pointer transition ${
-              isCurrent
-                ? 'bg-amber-100/80 dark:bg-amber-950/50 border-amber-500'
-                : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-800 hover:border-amber-400'
-            }">
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="text-[11px] font-bold text-amber-800 dark:text-amber-300">${formatLongIndianDate(p.date || getTodayDateString())}</span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 font-semibold">${escapeHtml(p.folder || 'Daily Diary')}</span>
-              </div>
-              <div class="font-bold text-sm text-stone-900 dark:text-stone-100 truncate">${escapeHtml(p.title || 'Bina Title Ka Page')}</div>
-              <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">${escapeHtml(p.content || (p.photos?.length ? '📷 Photo Memory Page' : ''))}</p>
-            </div>
-          `;
-        })
-        .join('');
+      listEl.innerHTML = items.map((p) => `
+        <div onclick="openPageFromDrawer('${escapeHtml(p.id)}')" class="p-3.5 rounded-2xl border cursor-pointer transition ${p.id === activePageKey ? 'bg-amber-100/80 dark:bg-amber-950/50 border-amber-500' : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-800 hover:border-amber-400'}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold text-amber-800 dark:text-amber-300">${formatLongIndianDate(p.date || getTodayDateString())}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 font-semibold">${escapeHtml(p.folder || 'Daily Diary')}</span>
+          </div>
+          <div class="font-bold text-sm text-stone-900 dark:text-stone-100 truncate">${escapeHtml(p.title || 'Bina Title Ka Page')}</div>
+          <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 mt-0.5">${escapeHtml(p.content || (p.photos?.length ? '📷 Photo Memory Page' : ''))}</p>
+        </div>
+      `).join('');
     };
 
     window.openPageFromDrawer = (pageKey) => {
@@ -1728,13 +1635,8 @@
       const files = Array.from(event.target.files || []);
       event.target.value = '';
       if (!files.length) return;
-
-      const firstRel = files[0].webkitRelativePath || '';
-      const folderName = firstRel.split('/')[0] || 'Imported Folder';
-      if (!customFolders.includes(folderName)) {
-        customFolders.push(folderName);
-      }
-
+      const folderName = (files[0].webkitRelativePath || '').split('/')[0] || 'Imported Folder';
+      if (!customFolders.includes(folderName)) customFolders.push(folderName);
       await importMultipleFilesIntoFolder(files, folderName);
     };
 
@@ -1742,63 +1644,33 @@
       const files = Array.from(event.target.files || []);
       event.target.value = '';
       if (!files.length) return;
-
       const targetFolder = selectedDrawerFolder !== 'ALL' ? selectedDrawerFolder : 'Purani Diary';
-      if (!customFolders.includes(targetFolder)) {
-        customFolders.push(targetFolder);
-      }
+      if (!customFolders.includes(targetFolder)) customFolders.push(targetFolder);
       await importMultipleFilesIntoFolder(files, targetFolder);
     };
 
     async function importMultipleFilesIntoFolder(files, folderName) {
       let importedCount = 0;
-
       for (const file of files) {
         try {
           const baseDate = new Date(file.lastModified || Date.now()).toISOString().split('T')[0];
           const uniqueId = `imp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
           const cleanTitle = file.name.replace(/\.[^/.]+$/, '');
-
           if (file.type.startsWith('image/')) {
             const dataUrl = await compressImageToDataUrl(file, 720, 0.72);
-            const pageObj = {
-              id: uniqueId,
-              date: baseDate,
-              title: cleanTitle,
-              content: `Purani Diary Photo: ${file.name}`,
-              folder: folderName,
-              photos: [dataUrl],
-              files: [],
-              updatedAt: new Date().toISOString()
-            };
+            const pageObj = { id: uniqueId, date: baseDate, title: cleanTitle, content: `Purani Diary Photo: ${file.name}`, folder: folderName, photos: [dataUrl], files: [], updatedAt: new Date().toISOString() };
             pagesMap.set(uniqueId, pageObj);
-            if (db && currentUser) {
-              setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', uniqueId), pageObj, { merge: true });
-            }
+            if (db && currentUser) setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', uniqueId), pageObj, { merge: true });
             importedCount++;
           } else if (/\.(txt|md|json)$/i.test(file.name)) {
             const text = await file.text();
-            const pageObj = {
-              id: uniqueId,
-              date: baseDate,
-              title: cleanTitle,
-              content: text.slice(0, 25000),
-              folder: folderName,
-              photos: [],
-              files: [],
-              updatedAt: new Date().toISOString()
-            };
+            const pageObj = { id: uniqueId, date: baseDate, title: cleanTitle, content: text.slice(0, 25000), folder: folderName, photos: [], files: [], updatedAt: new Date().toISOString() };
             pagesMap.set(uniqueId, pageObj);
-            if (db && currentUser) {
-              setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', uniqueId), pageObj, { merge: true });
-            }
+            if (db && currentUser) setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', uniqueId), pageObj, { merge: true });
             importedCount++;
           }
-        } catch (err) {
-          console.warn('Skipped file during bulk import:', file.name);
-        }
+        } catch (err) {}
       }
-
       persistOfflineData();
       updateFolderSelectOptions();
       updateDrawerCount();
@@ -1808,7 +1680,7 @@
       showToast(`${importedCount} purane pages "${folderName}" folder mein jud gaye!`, 'success');
     }
 
-    // ==================== 8. DAILY REMINDER (ONLINE + OFFLINE) ====================
+    // ==================== 8. REMINDER, BACKUP, AUTH & PIN ====================
     function initDailyReminderScheduler() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_REMINDER_KEY) || 'null');
       if (saved && saved.enabled) {
@@ -1816,7 +1688,6 @@
         document.getElementById('reminderActiveDot')?.classList.remove('hidden');
         document.getElementById('reminderStatusText').textContent = `✓ Daily reminder roz ${saved.time} par set hai.`;
       }
-
       setInterval(() => {
         const cfg = JSON.parse(localStorage.getItem(STORAGE_REMINDER_KEY) || 'null');
         if (!cfg || !cfg.enabled) return;
@@ -1833,99 +1704,40 @@
 
     window.enableBrowserDailyReminder = async () => {
       const timeVal = document.getElementById('reminderTimeInput').value || '21:30';
-      if ('Notification' in window) {
-        const perm = await Notification.requestPermission();
-        if (perm !== 'granted') {
-          showToast('Browser notification permission allow karein ya niche wala Offline Alarm (.ICS) add karein.', 'info');
-        }
-      }
+      if ('Notification' in window) await Notification.requestPermission();
       localStorage.setItem(STORAGE_REMINDER_KEY, JSON.stringify({ enabled: true, time: timeVal, lastFiredDate: '' }));
       document.getElementById('reminderActiveDot')?.classList.remove('hidden');
       document.getElementById('reminderStatusText').textContent = `✓ Daily reminder roz ${timeVal} par set ho gaya!`;
       showToast(`Roz ${timeVal} baje diary likhne ka reminder set ho gaya!`, 'success');
     };
 
-    window.testNotificationNow = () => {
-      fireDiaryNotification();
-      showToast('Test reminder bhej diya gaya!', 'info');
-    };
+    window.testNotificationNow = () => fireDiaryNotification();
 
     function fireDiaryNotification() {
-      const title = '📔 Meri Diary — Likhne Ka Samay!';
       const body = 'Aaj ka din kaisa raha? Apni diary ka naya page kholkar 2 minute likh lein.';
       if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(title, { body });
-        } catch (e) {
-          showToast(body, 'info');
-        }
-      } else {
-        showToast(body, 'info');
-      }
+        try { new Notification('📔 Meri Diary — Likhne Ka Samay!', { body }); } catch (e) { showToast(body, 'info'); }
+      } else showToast(body, 'info');
     }
 
     window.downloadOfflineCalendarReminder = () => {
       const timeVal = document.getElementById('reminderTimeInput').value || '21:30';
       const [hh, mm] = timeVal.split(':');
       const todayCompact = getTodayDateString().replace(/-/g, '');
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Meri Diary//Daily Reminder//EN',
-        'BEGIN:VEVENT',
-        `DTSTART:${todayCompact}T${hh}${mm}00`,
-        'RRULE:FREQ=DAILY',
-        'SUMMARY:📔 Meri Diary Likhne Ka Samay',
-        'DESCRIPTION:Aaj ki khaas baatein apni Meri Diary mein likhein.',
-        'BEGIN:VALARM',
-        'TRIGGER:-PT0M',
-        'ACTION:DISPLAY',
-        'DESCRIPTION:Meri Diary Reminder',
-        'END:VALARM',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', `DTSTART:${todayCompact}T${hh}${mm}00`, 'RRULE:FREQ=DAILY', 'SUMMARY:📔 Meri Diary Likhne Ka Samay', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
       triggerDownload(new Blob([ics], { type: 'text/calendar' }), 'Meri_Diary_Daily_Alarm.ics');
-      showToast('Offline Calendar Alarm download ho gaya! Ise open karke phone calendar mein Save kar lein.', 'success');
     };
 
-    // ==================== 9. USB BACKUP, RESTORE & GOOGLE AUTH ====================
     window.exportFullUSBBackup = () => {
       saveCurrentPageNow(false);
-      const payload = {
-        app: 'Meri Diary — Book Edition',
-        exportedAt: new Date().toISOString(),
-        folders: customFolders,
-        totalPages: pagesMap.size,
-        pages: Array.from(pagesMap.values())
-      };
-      triggerDownload(
-        new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }),
-        `Meri_Diary_USB_Backup_${getTodayDateString()}.json`
-      );
-      showToast('USB Backup (.JSON) download ho gaya! Ise apne USB drive mein save kar lein.', 'success');
+      triggerDownload(new Blob([JSON.stringify({ app: 'Meri Diary', exportedAt: new Date().toISOString(), folders: customFolders, pages: Array.from(pagesMap.values()) }, null, 2)], { type: 'application/json' }), `Meri_Diary_USB_Backup_${getTodayDateString()}.json`);
     };
 
     window.exportBookHTML = () => {
       saveCurrentPageNow(false);
       const all = Array.from(pagesMap.values()).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-      const htmlPages = all
-        .map(
-          (p) => `
-          <div style="background:#fffdf7;border:1px solid #d6c7b2;border-radius:14px;padding:24px;margin-bottom:24px;page-break-inside:avoid;">
-            <div style="color:#92400e;font-size:12px;font-weight:bold;">${escapeHtml(formatLongIndianDate(p.date || ''))} • ${escapeHtml(p.folder || 'Daily Diary')}</div>
-            <h2 style="margin:6px 0 12px 0;color:#1c1917;">${escapeHtml(p.title || '')}</h2>
-            <p style="white-space:pre-wrap;line-height:1.8;color:#292524;">${escapeHtml(p.content || '')}</p>
-            ${(p.photos || []).map((src) => `<img src="${src}" style="max-width:220px;border-radius:10px;margin:8px 8px 0 0;" />`).join('')}
-          </div>
-        `
-        )
-        .join('');
-
-      const fullDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Meri Diary Book</title></head><body style="font-family:Georgia,serif;background:#f3ede2;padding:24px;max-width:800px;margin:auto;"><h1>📔 Meri Diary — Complete Book</h1>${htmlPages}</body></html>`;
-      triggerDownload(new Blob([fullDoc], { type: 'text/html' }), `Meri_Diary_Book_${getTodayDateString()}.html`);
-      showToast('Printable Book (.HTML) download ho gayi!', 'success');
+      const htmlPages = all.map((p) => `<div style="background:#fffdf7;border:1px solid #d6c7b2;border-radius:14px;padding:24px;margin-bottom:24px;"><div>${escapeHtml(formatLongIndianDate(p.date || ''))}</div><h2>${escapeHtml(p.title || '')}</h2><p style="white-space:pre-wrap;">${escapeHtml(p.content || '')}</p></div>`).join('');
+      triggerDownload(new Blob([`<!DOCTYPE html><html><body style="font-family:Georgia,serif;background:#f3ede2;padding:24px;max-width:800px;margin:auto;"><h1>📔 Meri Diary</h1>${htmlPages}</body></html>`], { type: 'text/html' }), `Meri_Diary_Book_${getTodayDateString()}.html`);
     };
 
     window.restoreFromUSBBackup = async (event) => {
@@ -1935,27 +1747,17 @@
       try {
         const parsed = JSON.parse(await file.text());
         const list = Array.isArray(parsed) ? parsed : parsed.pages;
-        if (!Array.isArray(list)) throw new Error('Invalid backup format');
-
         for (const p of list) {
           if (!p.id) continue;
           pagesMap.set(p.id, p);
-          if (p.folder && !customFolders.includes(p.folder)) {
-            customFolders.push(p.folder);
-          }
-          if (db && currentUser) {
-            await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', p.id), p, { merge: true });
-          }
+          if (db && currentUser) await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', p.id), p, { merge: true });
         }
         persistOfflineData();
-        updateFolderSelectOptions();
         updateDrawerCount();
         loadPageIntoEditor(activePageKey);
         closeModal('backupModal');
-        showToast(`${list.length} pages USB backup se restore ho gaye!`, 'success');
-      } catch (err) {
-        showToast('Backup file padhne mein dikkat aayi.', 'error');
-      }
+        showToast(`${list.length} pages restore ho gaye!`, 'success');
+      } catch (err) { showToast('Backup file error.', 'error'); }
     };
 
     window.openAuthModal = () => {
@@ -1964,34 +1766,25 @@
         box.innerHTML = `
           <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
             <div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Google Account Connected</div>
-            <div class="text-xs mt-1">${escapeHtml(currentUser.email || currentUser.displayName || 'Synced User')}</div>
+            <div class="text-xs mt-1">${escapeHtml(currentUser.email || '')}</div>
           </div>
-          <p class="text-xs text-stone-500">Apne doosre device (phone ya laptop) par bhi isi Google Account se sign-in karein—saare pages turant sync ho jayenge.</p>
           <button type="button" onclick="handleGoogleLogout()" class="w-full py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">Sign Out</button>
         `;
       } else {
         box.innerHTML = `
-          <p class="text-xs leading-relaxed">Phone aur Laptop dono mein same diary dekhne ke liye apne <strong>Google Account</strong> se connect karein. App delete hone par bhi aapka data cloud mein surakshit rahega.</p>
-          <button type="button" onclick="handleGoogleLogin()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm">
-            <span>Connect Google Account</span>
-          </button>
+          <button type="button" onclick="handleGoogleLogin()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm">Connect Google Account</button>
         `;
       }
       openModal('authModal');
     };
 
     window.handleGoogleLogin = async () => {
-      if (!auth) {
-        showToast('Cloud sync is environment mein available nahi hai—offline mode chal raha hai.', 'info');
-        return;
-      }
+      if (!auth) return;
       try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
+        await signInWithPopup(auth, new GoogleAuthProvider());
         closeModal('authModal');
-        showToast('Google Account se sync chalu ho gaya!', 'success');
       } catch (err) {
-        showToast('Google sign-in cancel ya block hua: ' + (err.message || ''), 'error');
+        showToast('Google sign-in cancel ya block hua.', 'error');
       }
     };
 
@@ -1999,30 +1792,19 @@
       if (!auth) return;
       await signOut(auth);
       closeModal('authModal');
-      showToast('Signed out.', 'info');
     };
 
     function updateAuthHeaderUI(user) {
-      const tag = document.getElementById('userAccountTag');
       const btnText = document.getElementById('cloudBtnText');
-      if (user && !user.isAnonymous) {
-        if (tag) tag.textContent = user.email || 'Google Synced';
-        if (btnText) btnText.textContent = 'Synced ✓';
-      } else {
-        if (tag) tag.textContent = 'Device Mode';
-        if (btnText) btnText.textContent = 'Connect';
-      }
+      if (btnText) btnText.textContent = user && !user.isAnonymous ? 'Synced ✓' : 'Connect';
     }
 
-    function updateSyncIndicator(state, label) {
+    function updateSyncIndicator(state) {
       const dot = document.getElementById('syncDot');
-      const lbl = document.getElementById('syncLabel');
-      if (lbl) lbl.textContent = label;
       if (!dot) return;
       dot.className = 'w-2 h-2 rounded-full ' + (state === 'synced' ? 'bg-emerald-500' : state === 'syncing' ? 'bg-sky-500 animate-pulse' : 'bg-amber-500');
     }
 
-    // ==================== 10. 4-DIGIT PIN LOCK & THEME ====================
     function checkStartupPin() {
       const savedPin = localStorage.getItem(STORAGE_PIN_KEY);
       if (savedPin && savedPin.length === 4) {
@@ -2038,7 +1820,6 @@
       if (savedPin && savedPin.length === 4) {
         pinEntryBuffer = '';
         updatePinDots();
-        document.getElementById('pinErrorMsg').textContent = '';
         document.getElementById('pinLockScreen')?.classList.remove('hidden');
       }
     };
@@ -2048,51 +1829,31 @@
       pinEntryBuffer += digit;
       updatePinDots();
       if (pinEntryBuffer.length === 4) {
-        const savedPin = localStorage.getItem(STORAGE_PIN_KEY);
-        if (pinEntryBuffer === savedPin) {
+        if (pinEntryBuffer === localStorage.getItem(STORAGE_PIN_KEY)) {
           document.getElementById('pinLockScreen')?.classList.add('hidden');
           pinEntryBuffer = '';
           updatePinDots();
         } else {
           document.getElementById('pinErrorMsg').textContent = 'Galat PIN! Dobara koshish karein.';
-          setTimeout(() => {
-            pinEntryBuffer = '';
-            updatePinDots();
-          }, 450);
+          setTimeout(() => { pinEntryBuffer = ''; updatePinDots(); }, 450);
         }
       }
     };
 
-    window.backspacePin = () => {
-      pinEntryBuffer = pinEntryBuffer.slice(0, -1);
-      updatePinDots();
-    };
-
-    window.clearPinInput = () => {
-      pinEntryBuffer = '';
-      updatePinDots();
-    };
+    window.backspacePin = () => { pinEntryBuffer = pinEntryBuffer.slice(0, -1); updatePinDots(); };
+    window.clearPinInput = () => { pinEntryBuffer = ''; updatePinDots(); };
 
     function updatePinDots() {
-      const dots = document.querySelectorAll('#pinDots span');
-      dots.forEach((dot, i) => {
+      document.querySelectorAll('#pinDots span').forEach((dot, i) => {
         const inner = dot.querySelector('i');
-        if (i < pinEntryBuffer.length) {
-          dot.classList.add('border-white', 'bg-white/25');
-          inner?.classList.remove('opacity-0');
-        } else {
-          dot.classList.remove('border-white', 'bg-white/25');
-          inner?.classList.add('opacity-0');
-        }
+        if (i < pinEntryBuffer.length) { dot.classList.add('border-white', 'bg-white/25'); inner?.classList.remove('opacity-0'); }
+        else { dot.classList.remove('border-white', 'bg-white/25'); inner?.classList.add('opacity-0'); }
       });
     }
 
     window.savePinLock = () => {
       const val = document.getElementById('pinSetupInput').value.trim();
-      if (!/^\d{4}$/.test(val)) {
-        showToast('Kripya 4 ankon (digits) ka PIN daalein.', 'error');
-        return;
-      }
+      if (!/^\d{4}$/.test(val)) return showToast('4 digits ka PIN daalein.', 'error');
       localStorage.setItem(STORAGE_PIN_KEY, val);
       document.getElementById('pinSetupInput').value = '';
       document.getElementById('pinBadge').textContent = 'Active';
@@ -2106,12 +1867,10 @@
       document.getElementById('pinBadge').textContent = 'Off';
       document.getElementById('deletePinBtn')?.classList.add('hidden');
       document.getElementById('lockNowMenuBtn')?.classList.add('hidden');
-      showToast('PIN Lock hata diya gaya hai.', 'info');
     };
 
     function initTheme() {
-      const saved = localStorage.getItem(STORAGE_THEME_KEY);
-      if (saved === 'dark') {
+      if (localStorage.getItem(STORAGE_THEME_KEY) === 'dark') {
         document.documentElement.classList.add('dark');
         const lbl = document.getElementById('themeMenuLabel');
         if (lbl) lbl.textContent = 'Light Paper Mode';
@@ -2125,85 +1884,42 @@
       if (lbl) lbl.textContent = isDark ? 'Light Paper Mode' : 'Dark Paper Mode';
     };
 
-    // ==================== 11. HELPERS, MODALS & SERVICE WORKER ====================
     function formatLongIndianDate(dateStr) {
       if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
       const [y, m, d] = dateStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      return dt.toLocaleDateString('en-IN', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
+      return new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
 
-    window.openModal = (id) => {
-      document.getElementById(id)?.classList.remove('hidden');
-      safeCreateIcons();
-    };
-
-    window.closeModal = (id) => {
-      document.getElementById(id)?.classList.add('hidden');
-    };
-
-    window.openLightbox = (src) => {
-      document.getElementById('lightboxImg').src = src;
-      openModal('lightboxModal');
-    };
+    window.openModal = (id) => { document.getElementById(id)?.classList.remove('hidden'); safeCreateIcons(); };
+    window.closeModal = (id) => document.getElementById(id)?.classList.add('hidden');
+    window.openLightbox = (src) => { document.getElementById('lightboxImg').src = src; openModal('lightboxModal'); };
 
     function triggerDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toastBox');
       if (!box) return;
-      const colors =
-        type === 'success'
-          ? 'bg-emerald-800 text-white border-emerald-600'
-          : type === 'error'
-          ? 'bg-red-800 text-white border-red-600'
-          : 'bg-stone-900 text-amber-100 border-amber-700/60';
+      const colors = type === 'success' ? 'bg-emerald-800 text-white border-emerald-600' : type === 'error' ? 'bg-red-800 text-white border-red-600' : 'bg-stone-900 text-amber-100 border-amber-700/60';
       const el = document.createElement('div');
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold transition-all ${colors}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
     }
 
     function registerOfflineServiceWorker() {
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        const swCode = `
-          const CACHE = 'meri-diary-v2';
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('activate', e => e.waitUntil(clients.claim()));
-          self.addEventListener('fetch', e => {
-            if (e.request.method !== 'GET') return;
-            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        const swCode = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('activate', e => e.waitUntil(clients.claim()));`;
+        navigator.serviceWorker.register(URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }))).catch(() => {});
       }
     }
   </script>
