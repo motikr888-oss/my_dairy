@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <style>
     body {
@@ -154,6 +154,11 @@
         <p class="text-[11px] font-semibold text-amber-800 dark:text-amber-400">By Vishwajeet</p>
       </div>
 
+      <div id="fileProtocolWarning" class="hidden p-3 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-[11px] text-red-800 dark:text-red-200 text-left space-y-1">
+        <div class="font-bold">⚠️ Local File (file://) Par Google Login & Sync Kaam Nahi Karega!</div>
+        <p>Is file ko Firebase Hosting, GitHub Pages, Netlify, ya <code>http://localhost</code> par open karein tabhi Google Login aur Phone-Laptop Sync chalega.</p>
+      </div>
+
       <!-- STEP A: GOOGLE LOGIN REQUIRED FIRST -->
       <div id="gateStepLogin" class="space-y-3 pt-1">
         <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
@@ -176,7 +181,7 @@
           <button type="button" onclick="handleGoogleLogout()" class="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">Change</button>
         </div>
 
-        <!-- PART 1: PAYMENT SECTOR (Visible First) -->
+        <!-- PART 1: PAYMENT SECTOR -->
         <div id="paymentSectorBox" class="p-4 rounded-2xl bg-white dark:bg-stone-800/90 border border-stone-200 dark:border-stone-700 text-center space-y-2.5 shadow-xs">
           <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
             Lifetime Access — Sirf ₹10
@@ -203,7 +208,7 @@
           </button>
         </div>
 
-        <!-- PART 2: WHATSAPP SCREENSHOT SECTION (Appears ONLY AFTER Payment Done is Clicked) -->
+        <!-- PART 2: WHATSAPP SCREENSHOT SECTION -->
         <div id="whatsappSectorBox" class="hidden p-4 rounded-2xl bg-emerald-50/95 dark:bg-emerald-950/35 border border-emerald-300/80 dark:border-emerald-800/70 space-y-2.5 text-center">
           <div class="inline-block px-3 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">
             ✓ Request Admin Ko Bhej Di Gayi Hai!
@@ -292,7 +297,7 @@
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-medium text-stone-600 dark:text-stone-400">
             <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span>By Vishwajeet</span>
+            <span id="syncStatusLabel">By Vishwajeet</span>
           </div>
         </div>
       </div>
@@ -529,7 +534,7 @@
                     </div>
 
                     <div class="flex items-center gap-2">
-                      <span class="text-[11px] font-medium text-emerald-700 dark:text-emerald-400 hidden sm:inline">Auto-Saved ✓</span>
+                      <button type="button" onclick="saveCurrentPageNow(true)" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200 transition">Save & Sync ✓</button>
 
                       <div class="relative" id="pageBottomMenuWrapper">
                         <button type="button" onclick="togglePageBottomMenu(event)" class="w-9 h-9 flex items-center justify-center rounded-xl bg-amber-100/80 dark:bg-stone-800 hover:bg-amber-200 dark:hover:bg-stone-700 border border-amber-800/25 dark:border-stone-700 text-amber-950 dark:text-stone-200 transition active:scale-95" title="Quick Prompts & Font Options">
@@ -717,6 +722,9 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
+      initializeFirestore,
+      persistentLocalCache,
+      persistentMultipleTabManager,
       collection,
       doc,
       setDoc,
@@ -730,24 +738,26 @@
     const ENTRY_FEE_INR = "10";
 
     const appId = 'bishu-meri-diary-book';
-    const STORAGE_PAGES_KEY = 'meri_diary_book_pages_v2';
-    const STORAGE_FOLDERS_KEY = 'meri_diary_folders_v2';
+    const STORAGE_PAGES_PREFIX = 'meri_diary_book_pages_v3_';
+    const STORAGE_FOLDERS_PREFIX = 'meri_diary_folders_v3_';
     const STORAGE_PIN_KEY = 'meri_diary_pin_v2';
     const STORAGE_REMINDER_KEY = 'meri_diary_reminder_v2';
     const STORAGE_THEME_KEY = 'meri_diary_theme_v2';
-    const STORAGE_AUTH_CACHE_KEY = 'meri_diary_auth_session_v2';
+
+    const DEFAULT_FOLDERS = ['Daily Diary', 'Purani Diary', 'College & Study', 'Personal Yaadein'];
 
     let app = null;
     let auth = null;
     let db = null;
     let currentUser = null;
+    let handledAuthUid = null;
     let unsubscribePages = null;
     let unsubscribeAccess = null;
     let unsubscribeAllUsers = null;
     let allUsersList = [];
 
     let pagesMap = new Map();
-    let customFolders = ['Daily Diary', 'Purani Diary', 'College & Study', 'Personal Yaadein'];
+    let customFolders = [...DEFAULT_FOLDERS];
     let activePageKey = getTodayDateString();
     let currentPhotos = [];
     let currentFiles = [];
@@ -756,17 +766,30 @@
     let deferredInstallEvent = null;
     let pinEntryBuffer = '';
     let isHandwritingFont = false;
+    let initialCloudMergeDone = false;
 
     function safeCreateIcons() {
       try { if (window.lucide?.createIcons) window.lucide.createIcons(); } catch (e) {}
+    }
+
+    function getUserPagesStorageKey() {
+      const uid = currentUser?.uid || 'guest';
+      return `${STORAGE_PAGES_PREFIX}${uid}`;
+    }
+
+    function getUserFoldersStorageKey() {
+      const uid = currentUser?.uid || 'guest';
+      return `${STORAGE_FOLDERS_PREFIX}${uid}`;
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       safeCreateIcons();
       initTheme();
       checkStartupPin();
-      loadOfflineData();
       initDailyReminderScheduler();
+      if (window.location.protocol === 'file:') {
+        document.getElementById('fileProtocolWarning')?.classList.remove('hidden');
+      }
       openPageByKey(getTodayDateString(), null);
       initFirebaseSync();
 
@@ -810,18 +833,17 @@
 
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
-        db = getFirestore(app);
+
+        try {
+          db = initializeFirestore(app, {
+            localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
+          });
+        } catch (e) {
+          db = getFirestore(app);
+        }
+
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
-        // Restore cached session immediately so mobile browser never loops back to login
-        try {
-          const cached = JSON.parse(localStorage.getItem(STORAGE_AUTH_CACHE_KEY) || 'null');
-          if (cached && cached.uid && cached.email) {
-            handleAuthenticatedUser(cached);
-          }
-        } catch (e) {}
-
-        // Catch redirect result if mobile browser used redirect flow
         try {
           const redir = await getRedirectResult(auth);
           if (redir?.user) {
@@ -832,15 +854,16 @@
           if (dbg && err?.message) dbg.textContent = err.message;
         }
 
-        window.addEventListener('online', () => updateSyncIndicator('syncing'));
+        window.addEventListener('online', () => {
+          if (currentUser) {
+            updateSyncIndicator('syncing');
+            pushUnsyncedLocalPagesToCloud();
+          }
+        });
         window.addEventListener('offline', () => updateSyncIndicator('offline'));
 
         onAuthStateChanged(auth, (user) => {
-          if (user) {
-            handleAuthenticatedUser(user);
-          } else if (!localStorage.getItem(STORAGE_AUTH_CACHE_KEY)) {
-            handleAuthenticatedUser(null);
-          }
+          handleAuthenticatedUser(user);
         });
       } catch (err) {
         const dbg = document.getElementById('loginStatusDebug');
@@ -849,14 +872,19 @@
     }
 
     async function handleAuthenticatedUser(user) {
-      currentUser = user;
-      updateAuthHeaderUI(user);
-
-      const btnText = document.getElementById('googleLoginBtnText');
-      if (btnText) btnText.textContent = 'Continue with Google';
-
       if (!user || user.isAnonymous) {
-        localStorage.removeItem(STORAGE_AUTH_CACHE_KEY);
+        currentUser = null;
+        handledAuthUid = null;
+        initialCloudMergeDone = false;
+        if (unsubscribePages) { unsubscribePages(); unsubscribePages = null; }
+        if (unsubscribeAccess) { unsubscribeAccess(); unsubscribeAccess = null; }
+        if (unsubscribeAllUsers) { unsubscribeAllUsers(); unsubscribeAllUsers = null; }
+        pagesMap.clear();
+        customFolders = [...DEFAULT_FOLDERS];
+        updateAuthHeaderUI(null);
+        updateFolderSelectOptions();
+        updateDrawerCount();
+        loadPageIntoEditor(activePageKey);
         document.getElementById('accessPaywallGate')?.classList.remove('hidden');
         document.getElementById('gateStepLogin')?.classList.remove('hidden');
         document.getElementById('gateStepPay')?.classList.add('hidden');
@@ -865,12 +893,20 @@
         return;
       }
 
-      // Save valid session locally so mobile browsers never lose login state
-      localStorage.setItem(STORAGE_AUTH_CACHE_KEY, JSON.stringify({
-        uid: user.uid,
-        email: user.email || '',
-        displayName: user.displayName || 'Diary User'
-      }));
+      if (handledAuthUid === user.uid) {
+        currentUser = user;
+        return;
+      }
+
+      currentUser = user;
+      handledAuthUid = user.uid;
+      initialCloudMergeDone = false;
+      updateAuthHeaderUI(user);
+      loadOfflineData();
+      loadPageIntoEditor(activePageKey);
+
+      const btnText = document.getElementById('googleLoginBtnText');
+      if (btnText) btnText.textContent = 'Continue with Google';
 
       const email = (user.email || '').toLowerCase();
       const isAdmin = email === ADMIN_EMAIL.toLowerCase();
@@ -921,9 +957,8 @@
     };
 
     window.handleGoogleLogout = async () => {
-      localStorage.removeItem(STORAGE_AUTH_CACHE_KEY);
       if (auth) await signOut(auth).catch(() => {});
-      handleAuthenticatedUser(null);
+      await handleAuthenticatedUser(null);
       closeModal('authModal');
     };
 
@@ -944,11 +979,10 @@
         waAnchor.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${waText}`;
       }
 
-      if (localStorage.getItem(`meri_diary_paid_submitted_${uid}`) === 'true') {
-        showWhatsAppStepOnly();
-      } else {
-        reopenPaymentSector();
-      }
+      let submitted = false;
+      try { submitted = localStorage.getItem(`meri_diary_paid_submitted_${uid}`) === 'true'; } catch (e) {}
+      if (submitted) showWhatsAppStepOnly();
+      else reopenPaymentSector();
     }
 
     function showWhatsAppStepOnly() {
@@ -970,7 +1004,7 @@
       if (btn) btn.textContent = 'Sending Request...';
       if (fsDbg) fsDbg.textContent = '';
 
-      localStorage.setItem(`meri_diary_paid_submitted_${currentUser.uid}`, 'true');
+      try { localStorage.setItem(`meri_diary_paid_submitted_${currentUser.uid}`, 'true'); } catch (e) {}
 
       try {
         const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', currentUser.uid);
@@ -986,7 +1020,7 @@
         showWhatsAppStepOnly();
         showToast('Request bhej di gayi! Ab WhatsApp par screenshot bhejein.', 'success');
       } catch (err) {
-        if (fsDbg) fsDbg.textContent = `Request Error (${err.code}): Firebase Console me Firestore Rules ko Publish karein.`;
+        if (fsDbg) fsDbg.textContent = `Request Error (${err.code || err.message}): Firebase Console me Firestore Rules ko Publish karein.`;
         showWhatsAppStepOnly();
       } finally {
         if (btn) btn.textContent = '✓ Payment Done — Request Approval';
@@ -1005,18 +1039,32 @@
           document.getElementById('accessPaywallGate')?.classList.remove('hidden');
           document.getElementById('gateStepLogin')?.classList.add('hidden');
           document.getElementById('gateStepPay')?.classList.remove('hidden');
-          if (data.paymentSubmitted || data.requestedAt || localStorage.getItem(`meri_diary_paid_submitted_${uid}`) === 'true') {
+          let submitted = false;
+          try { submitted = localStorage.getItem(`meri_diary_paid_submitted_${uid}`) === 'true'; } catch (e) {}
+          if (data.paymentSubmitted || data.requestedAt || submitted) {
             showWhatsAppStepOnly();
           } else {
             reopenPaymentSector();
           }
           safeCreateIcons();
         }
+      }, (err) => {
+        const fsDbg = document.getElementById('firestoreSyncDebug');
+        if (fsDbg) fsDbg.textContent = `Access Check Error (${err.code || err.message}): Firestore Rules check karein.`;
       });
     }
 
     window.copyUpiId = () => {
-      navigator.clipboard?.writeText(FAMPAY_UPI_ID);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(FAMPAY_UPI_ID).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = FAMPAY_UPI_ID;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
       showToast(`UPI ID "${FAMPAY_UPI_ID}" copy ho gaya!`, 'success');
     };
 
@@ -1099,38 +1147,90 @@
 
     window.toggleUserPaidStatus = async (targetUid, approveBool) => {
       if (!db) return;
-      const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', targetUid);
-      await setDoc(userRef, { isPaid: approveBool }, { merge: true });
-      showToast(approveBool ? 'User ko lifetime access mil gaya!' : 'Access revoke kar diya gaya.', 'success');
-      forceRefreshAdminUsers();
+      try {
+        const userRef = doc(db, 'artifacts', appId, 'public', 'data', 'diary_users', targetUid);
+        await setDoc(userRef, { isPaid: approveBool }, { merge: true });
+        showToast(approveBool ? 'User ko lifetime access mil gaya!' : 'Access revoke kar diya gaya.', 'success');
+        forceRefreshAdminUsers();
+      } catch (err) {
+        showToast(`Approval failed: ${err.code || err.message}`, 'error');
+      }
     };
 
     function subscribeToPagesCollection(uid) {
       if (!db || !uid) return;
       if (unsubscribePages) unsubscribePages();
+      updateSyncIndicator('syncing');
 
       const colRef = collection(db, 'artifacts', appId, 'users', uid, 'book_pages');
-      unsubscribePages = onSnapshot(colRef, (snapshot) => {
-        snapshot.docChanges().forEach((change) => {
-          if (change.type === 'removed') pagesMap.delete(change.doc.id);
-          else pagesMap.set(change.doc.id, { id: change.doc.id, ...change.doc.data() });
+      unsubscribePages = onSnapshot(colRef, async (snapshot) => {
+        const cloudIds = new Set();
+        let hasNewerCloudUpdateForActive = false;
+
+        snapshot.forEach((d) => {
+          const cloudPage = { id: d.id, ...d.data() };
+          cloudIds.add(d.id);
+          const localPage = pagesMap.get(d.id);
+          const cloudTime = Date.parse(cloudPage.updatedAt || 0) || 0;
+          const localTime = Date.parse(localPage?.updatedAt || 0) || 0;
+
+          if (!localPage || cloudTime >= localTime) {
+            pagesMap.set(d.id, cloudPage);
+            if (d.id === activePageKey) hasNewerCloudUpdateForActive = true;
+          }
         });
-        pagesMap.forEach((p) => { if (p.folder && !customFolders.includes(p.folder)) customFolders.push(p.folder); });
+
+        snapshot.docChanges().forEach((change) => {
+          if (change.type === 'removed') {
+            pagesMap.delete(change.doc.id);
+          }
+        });
+
+        pagesMap.forEach((p) => {
+          if (p.folder && !customFolders.includes(p.folder)) customFolders.push(p.folder);
+        });
+
         persistOfflineData();
         updateFolderSelectOptions();
         updateDrawerCount();
-        if (document.activeElement !== document.getElementById('pageBodyInput') && document.activeElement !== document.getElementById('pageTitleInput')) {
+
+        if (!initialCloudMergeDone) {
+          initialCloudMergeDone = true;
+          await pushUnsyncedLocalPagesToCloud(cloudIds);
+        }
+
+        const activeEl = document.activeElement;
+        const isTyping = activeEl === document.getElementById('pageBodyInput') || activeEl === document.getElementById('pageTitleInput');
+        if (hasNewerCloudUpdateForActive && !isTyping) {
           loadPageIntoEditor(activePageKey);
         }
+
         updateSyncIndicator('synced');
-      }, () => updateSyncIndicator('offline'));
+      }, (err) => {
+        updateSyncIndicator('error');
+        showToast(`Cloud Sync Error (${err.code || err.message}): Firestore Rules check karein.`, 'error');
+      });
+    }
+
+    async function pushUnsyncedLocalPagesToCloud(knownCloudIds = null) {
+      if (!db || !currentUser || !auth?.currentUser) return;
+      for (const [id, pObj] of pagesMap.entries()) {
+        if (knownCloudIds && knownCloudIds.has(id)) continue;
+        try {
+          const payloadSize = new Blob([JSON.stringify(pObj)]).size;
+          if (payloadSize > 950000) continue;
+          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', id), pObj, { merge: true });
+        } catch (err) {}
+      }
     }
 
     function loadOfflineData() {
+      pagesMap.clear();
+      customFolders = [...DEFAULT_FOLDERS];
       try {
-        const rawPages = localStorage.getItem(STORAGE_PAGES_KEY);
+        const rawPages = localStorage.getItem(getUserPagesStorageKey());
         if (rawPages) JSON.parse(rawPages).forEach((p) => pagesMap.set(p.id, p));
-        const rawFolders = localStorage.getItem(STORAGE_FOLDERS_KEY);
+        const rawFolders = localStorage.getItem(getUserFoldersStorageKey());
         if (rawFolders) {
           const parsedFolders = JSON.parse(rawFolders);
           if (Array.isArray(parsedFolders) && parsedFolders.length > 0) customFolders = parsedFolders;
@@ -1142,8 +1242,8 @@
 
     function persistOfflineData() {
       try {
-        localStorage.setItem(STORAGE_PAGES_KEY, JSON.stringify(Array.from(pagesMap.values())));
-        localStorage.setItem(STORAGE_FOLDERS_KEY, JSON.stringify(customFolders));
+        localStorage.setItem(getUserPagesStorageKey(), JSON.stringify(Array.from(pagesMap.values())));
+        localStorage.setItem(getUserFoldersStorageKey(), JSON.stringify(customFolders));
       } catch (e) {}
     }
 
@@ -1228,7 +1328,7 @@
       renderPolaroidPhotos();
       renderAttachedFiles();
       updateWordCount();
-      document.getElementById('pageSaveStatus').textContent = existing ? '✓ Auto-Saved' : '● Naya Page Taiyar';
+      document.getElementById('pageSaveStatus').textContent = existing ? '✓ Cloud Synced' : '● Naya Page Taiyar';
     }
 
     window.updateActiveFolderBadge = () => {
@@ -1290,41 +1390,66 @@
         folder,
         photos: currentPhotos,
         files: currentFiles,
+        userEmail: currentUser?.email || '',
         updatedAt: new Date().toISOString()
       };
 
       pagesMap.set(activePageKey, pageObj);
       persistOfflineData();
       updateDrawerCount();
-      document.getElementById('pageSaveStatus').textContent = '✓ Auto-Saved';
 
       if (activePageKey === getTodayDateString() && content.trim()) {
         document.getElementById('todayReminderBanner').classList.add('hidden');
         document.getElementById('pageBadge').textContent = 'Aaj Ka Page';
       }
 
-      if (db && currentUser) {
+      if (db && currentUser && auth?.currentUser) {
+        const payloadSize = new Blob([JSON.stringify(pageObj)]).size;
+        if (payloadSize > 950000) {
+          document.getElementById('pageSaveStatus').textContent = '⚠️ Photo size > 1MB (Local Saved)';
+          showToast('Photos bahut badi hain (1MB limit), isliye cloud sync nahi hua. Photos kam karein.', 'error');
+          return;
+        }
         try {
+          updateSyncIndicator('syncing');
           await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', activePageKey), pageObj, { merge: true });
-        } catch (err) {}
+          document.getElementById('pageSaveStatus').textContent = '✓ Cloud Synced';
+          updateSyncIndicator('synced');
+          if (showAlert) showToast('Page database mein save & sync ho gaya!', 'success');
+        } catch (err) {
+          document.getElementById('pageSaveStatus').textContent = `⚠️ Cloud Error (${err.code || 'failed'})`;
+          updateSyncIndicator('error');
+          if (showAlert) showToast(`Database Save Error (${err.code || err.message})`, 'error');
+        }
+      } else {
+        document.getElementById('pageSaveStatus').textContent = '● Device Only (Login Required)';
+        if (showAlert) showToast('Sirf device mein save hua. Cloud sync ke liye Google Login karein.', 'info');
       }
-      if (showAlert) showToast('Page safe ho gaya hai!', 'success');
     };
 
     window.saveAllPagesSafe = async () => {
       await saveCurrentPageNow(false);
       persistOfflineData();
-      if (db && currentUser) {
-        try {
-          for (const [id, pObj] of pagesMap.entries()) {
+      if (db && currentUser && auth?.currentUser) {
+        let syncedCount = 0;
+        let failedCount = 0;
+        for (const [id, pObj] of pagesMap.entries()) {
+          try {
+            const payloadSize = new Blob([JSON.stringify(pObj)]).size;
+            if (payloadSize > 950000) { failedCount++; continue; }
             await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', id), pObj, { merge: true });
+            syncedCount++;
+          } catch (e) {
+            failedCount++;
           }
-          showToast(`Saare ${pagesMap.size} pages cloud aur device mein safe ho gaye!`, 'success');
-        } catch (e) {
-          showToast('Saare pages offline device mein safe hain!', 'info');
+        }
+        if (failedCount > 0) {
+          showToast(`${syncedCount} pages sync hue, ${failedCount} pages fail hue (Rules ya 1MB limit check karein).`, 'error');
+        } else {
+          showToast(`Saare ${syncedCount} pages cloud aur device mein safe ho gaye!`, 'success');
         }
       } else {
-        showToast(`Saare ${pagesMap.size} pages device mein safe hain!`, 'success');
+        showToast(`Saare ${pagesMap.size} pages device mein safe hain! Cloud ke liye login karein.`, 'info');
       }
     };
 
@@ -1383,7 +1508,7 @@
       const slotsLeft = 4 - currentPhotos.length;
       if (slotsLeft <= 0) return showToast('Ek page par maximum 4 photos hi lag sakti hain.', 'error');
       for (const file of files.slice(0, slotsLeft)) {
-        try { currentPhotos.push(await compressImageToDataUrl(file, 720, 0.72)); } catch (err) {}
+        try { currentPhotos.push(await compressImageToDataUrl(file, 600, 0.65)); } catch (err) {}
       }
       renderPolaroidPhotos();
       updateWordCount();
@@ -1548,16 +1673,16 @@
           const uniqueId = `imp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
           const cleanTitle = file.name.replace(/\.[^/.]+$/, '');
           if (file.type.startsWith('image/')) {
-            const dataUrl = await compressImageToDataUrl(file, 720, 0.72);
+            const dataUrl = await compressImageToDataUrl(file, 600, 0.65);
             const pageObj = { id: uniqueId, date: baseDate, title: cleanTitle, content: `Purani Diary Photo: ${file.name}`, folder: folderName, photos: [dataUrl], files: [], updatedAt: new Date().toISOString() };
             pagesMap.set(uniqueId, pageObj);
-            if (db && currentUser) setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', uniqueId), pageObj, { merge: true });
+            if (db && currentUser && auth?.currentUser) await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', uniqueId), pageObj, { merge: true }).catch(() => {});
             importedCount++;
           } else if (/\.(txt|md|json)$/i.test(file.name)) {
             const text = await file.text();
             const pageObj = { id: uniqueId, date: baseDate, title: cleanTitle, content: text.slice(0, 25000), folder: folderName, photos: [], files: [], updatedAt: new Date().toISOString() };
             pagesMap.set(uniqueId, pageObj);
-            if (db && currentUser) setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', uniqueId), pageObj, { merge: true });
+            if (db && currentUser && auth?.currentUser) await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', uniqueId), pageObj, { merge: true }).catch(() => {});
             importedCount++;
           }
         } catch (err) {}
@@ -1567,18 +1692,20 @@
     }
 
     function initDailyReminderScheduler() {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_REMINDER_KEY) || 'null');
-      if (saved && saved.enabled) {
-        document.getElementById('reminderTimeInput').value = saved.time || '21:30';
-        document.getElementById('reminderActiveDot')?.classList.remove('hidden');
-        document.getElementById('reminderStatusText').textContent = `✓ Daily reminder roz ${saved.time} par set hai.`;
-      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_REMINDER_KEY) || 'null');
+        if (saved && saved.enabled) {
+          document.getElementById('reminderTimeInput').value = saved.time || '21:30';
+          document.getElementById('reminderActiveDot')?.classList.remove('hidden');
+          document.getElementById('reminderStatusText').textContent = `✓ Daily reminder roz ${saved.time} par set hai.`;
+        }
+      } catch (e) {}
     }
 
     window.enableBrowserDailyReminder = async () => {
       const timeVal = document.getElementById('reminderTimeInput').value || '21:30';
-      if ('Notification' in window) await Notification.requestPermission();
-      localStorage.setItem(STORAGE_REMINDER_KEY, JSON.stringify({ enabled: true, time: timeVal, lastFiredDate: '' }));
+      if ('Notification' in window) await Notification.requestPermission().catch(() => {});
+      try { localStorage.setItem(STORAGE_REMINDER_KEY, JSON.stringify({ enabled: true, time: timeVal, lastFiredDate: '' })); } catch (e) {}
       document.getElementById('reminderActiveDot')?.classList.remove('hidden');
       document.getElementById('reminderStatusText').textContent = `✓ Daily reminder roz ${timeVal} par set ho gaya!`;
     };
@@ -1614,7 +1741,7 @@
         for (const p of list) {
           if (!p.id) continue;
           pagesMap.set(p.id, p);
-          if (db && currentUser) await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', p.id), p, { merge: true });
+          if (db && currentUser && auth?.currentUser) await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', p.id), p, { merge: true });
         }
         persistOfflineData(); updateDrawerCount(); loadPageIntoEditor(activePageKey); closeModal('backupModal');
         showToast(`${list.length} pages restore ho gaye!`, 'success');
@@ -1624,7 +1751,7 @@
     window.openAuthModal = () => {
       const box = document.getElementById('authModalContent');
       if (currentUser && !currentUser.isAnonymous) {
-        box.innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800"><div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Google Account Connected</div><div class="text-xs mt-1">${escapeHtml(currentUser.email || '')}</div></div><button type="button" onclick="handleGoogleLogout()" class="w-full py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">Sign Out</button>`;
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800"><div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Google Account Connected</div><div class="text-xs mt-1">${escapeHtml(currentUser.email || '')}</div><div class="text-[11px] text-stone-500 mt-1">Total Synced Pages: ${pagesMap.size}</div></div><button type="button" onclick="saveAllPagesSafe()" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700">Force Sync All Pages Now</button><button type="button" onclick="handleGoogleLogout()" class="w-full py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">Sign Out</button>`;
       } else {
         box.innerHTML = `<button type="button" onclick="handleGoogleLogin()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm">Connect Google Account</button>`;
       }
@@ -1638,23 +1765,39 @@
 
     function updateSyncIndicator(state) {
       const dot = document.getElementById('syncDot');
-      if (!dot) return;
-      dot.className = 'w-2 h-2 rounded-full ' + (state === 'synced' ? 'bg-emerald-500' : state === 'syncing' ? 'bg-sky-500 animate-pulse' : 'bg-amber-500');
-    }
-
-    function checkStartupPin() {
-      const savedPin = localStorage.getItem(STORAGE_PIN_KEY);
-      if (savedPin && savedPin.length === 4) {
-        document.getElementById('pinLockScreen')?.classList.remove('hidden');
-        document.getElementById('pinBadge').textContent = 'Active';
-        document.getElementById('deletePinBtn')?.classList.remove('hidden');
-        document.getElementById('lockNowMenuBtn')?.classList.remove('hidden');
+      const lbl = document.getElementById('syncStatusLabel');
+      if (dot) {
+        dot.className = 'w-2 h-2 rounded-full ' + (
+          state === 'synced' ? 'bg-emerald-500' :
+          state === 'syncing' ? 'bg-sky-500 animate-pulse' :
+          state === 'error' ? 'bg-red-500' : 'bg-amber-500'
+        );
+      }
+      if (lbl) {
+        lbl.textContent =
+          state === 'synced' ? `Cloud Synced (${currentUser?.email || 'By Vishwajeet'})` :
+          state === 'syncing' ? 'Syncing...' :
+          state === 'error' ? 'Cloud Sync Blocked (Check Rules)' : 'By Vishwajeet';
       }
     }
 
+    function checkStartupPin() {
+      try {
+        const savedPin = localStorage.getItem(STORAGE_PIN_KEY);
+        if (savedPin && savedPin.length === 4) {
+          document.getElementById('pinLockScreen')?.classList.remove('hidden');
+          document.getElementById('pinBadge').textContent = 'Active';
+          document.getElementById('deletePinBtn')?.classList.remove('hidden');
+          document.getElementById('lockNowMenuBtn')?.classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
     window.lockDiaryImmediately = () => {
-      const savedPin = localStorage.getItem(STORAGE_PIN_KEY);
-      if (savedPin && savedPin.length === 4) { pinEntryBuffer = ''; updatePinDots(); document.getElementById('pinLockScreen')?.classList.remove('hidden'); }
+      try {
+        const savedPin = localStorage.getItem(STORAGE_PIN_KEY);
+        if (savedPin && savedPin.length === 4) { pinEntryBuffer = ''; updatePinDots(); document.getElementById('pinLockScreen')?.classList.remove('hidden'); }
+      } catch (e) {}
     };
 
     window.handlePinKey = (digit) => {
@@ -1662,7 +1805,9 @@
       pinEntryBuffer += digit;
       updatePinDots();
       if (pinEntryBuffer.length === 4) {
-        if (pinEntryBuffer === localStorage.getItem(STORAGE_PIN_KEY)) { document.getElementById('pinLockScreen')?.classList.add('hidden'); pinEntryBuffer = ''; updatePinDots(); }
+        let saved = '';
+        try { saved = localStorage.getItem(STORAGE_PIN_KEY) || ''; } catch (e) {}
+        if (pinEntryBuffer === saved) { document.getElementById('pinLockScreen')?.classList.add('hidden'); pinEntryBuffer = ''; updatePinDots(); }
         else { document.getElementById('pinErrorMsg').textContent = 'Galat PIN! Dobara koshish karein.'; setTimeout(() => { pinEntryBuffer = ''; updatePinDots(); }, 450); }
       }
     };
@@ -1681,7 +1826,7 @@
     window.savePinLock = () => {
       const val = document.getElementById('pinSetupInput').value.trim();
       if (!/^\d{4}$/.test(val)) return showToast('4 digits ka PIN daalein.', 'error');
-      localStorage.setItem(STORAGE_PIN_KEY, val);
+      try { localStorage.setItem(STORAGE_PIN_KEY, val); } catch (e) {}
       document.getElementById('pinSetupInput').value = '';
       document.getElementById('pinBadge').textContent = 'Active';
       document.getElementById('deletePinBtn')?.classList.remove('hidden');
@@ -1689,23 +1834,25 @@
     };
 
     window.clearPinLock = () => {
-      localStorage.removeItem(STORAGE_PIN_KEY);
+      try { localStorage.removeItem(STORAGE_PIN_KEY); } catch (e) {}
       document.getElementById('pinBadge').textContent = 'Off';
       document.getElementById('deletePinBtn')?.classList.add('hidden');
       document.getElementById('lockNowMenuBtn')?.classList.add('hidden');
     };
 
     function initTheme() {
-      if (localStorage.getItem(STORAGE_THEME_KEY) === 'dark') {
-        document.documentElement.classList.add('dark');
-        const lbl = document.getElementById('themeMenuLabel');
-        if (lbl) lbl.textContent = 'Light Paper Mode';
-      }
+      try {
+        if (localStorage.getItem(STORAGE_THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+          const lbl = document.getElementById('themeMenuLabel');
+          if (lbl) lbl.textContent = 'Light Paper Mode';
+        }
+      } catch (e) {}
     }
 
     window.toggleTheme = () => {
       const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
+      try { localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
       const lbl = document.getElementById('themeMenuLabel');
       if (lbl) lbl.textContent = isDark ? 'Light Paper Mode' : 'Dark Paper Mode';
     };
