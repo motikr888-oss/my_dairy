@@ -130,16 +130,12 @@
       </div>
       <div>
         <h2 class="font-display text-3xl font-bold bg-gradient-to-r from-amber-700 via-rose-600 to-violet-600 bg-clip-text text-transparent">Meri Diary</h2>
-        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wide">Classic Diary & Colorful Infographic • Phone & Laptop Sync</p>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wide mt-1">Laptop & Phone Sync</p>
       </div>
 
       <div id="fileProtocolWarning" class="hidden p-3 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 text-[11px] text-red-800 dark:text-red-200 text-left">
         <strong>⚠️ Local File (file://) Error:</strong> Google Login aur Sync sirf <code>https://</code> (GitHub Pages / Firebase Hosting) ya <code>http://localhost</code> par chalta hai.
       </div>
-
-      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-        Apne <strong>Gmail Account</strong> se login karein. Aapka likha ya delete kiya hua har page seedha cloud mein sync hoga aur phone aur laptop dono par ek saath dikhega.
-      </p>
 
       <button id="googleLoginBtn" type="button" onclick="handleGoogleLogin()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-500 via-amber-500 to-indigo-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
         <i data-lucide="log-in" class="w-4 h-4"></i>
@@ -373,8 +369,10 @@
             </div>
 
             <!-- Classic Ruled Diary Writing Area -->
-            <div class="p-4 sm:p-7">
-              <div class="red-margin pl-4 sm:pl-6 flex flex-col gap-3">
+            <div id="diaryWritingArea" class="p-4 sm:p-7 relative overflow-hidden">
+              <div id="pageBgPhotoLayer" class="hidden absolute inset-0 bg-cover bg-center pointer-events-none transition-all duration-300"></div>
+              <div id="pageBgPhotoOverlay" class="hidden absolute inset-0 bg-[#fffdf7]/72 dark:bg-[#111624]/78 pointer-events-none"></div>
+              <div class="red-margin relative z-10 pl-4 sm:pl-6 flex flex-col gap-3">
                 <div class="flex items-center gap-2">
                   <input type="text" id="pageTitleInput" oninput="scheduleAutoSave()" placeholder="Aaj ka title likhein..." class="flex-1 min-w-0 bg-transparent border-b-2 border-amber-300/80 dark:border-slate-700 pb-2 font-display text-lg sm:text-2xl font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-rose-500" />
 
@@ -536,6 +534,7 @@
     let pagesMap = new Map();
     let activePageKey = getTodayDateString();
     let currentPhotos = [];
+    let currentBgPhotoIdx = 0;
     let currentMood = '🪶';
     let currentInk = '';
     let currentFontId = 'lora';
@@ -1008,6 +1007,7 @@
       document.getElementById('pageBodyInput').value = existing?.content || '';
       document.getElementById('pageFolderSelect').value = existing?.folder || 'Daily Diary';
       currentPhotos = Array.isArray(existing?.photos) ? [...existing.photos] : [];
+      currentBgPhotoIdx = Number(existing?.bgPhotoIdx || 0);
       currentMood = existing?.mood || '🪶';
       document.getElementById('waxSealBadge').textContent = currentMood;
 
@@ -1066,6 +1066,7 @@
         inkColor: currentInk,
         fontId: currentFontId,
         photos: currentPhotos,
+        bgPhotoIdx: currentBgPhotoIdx,
         deleted: false,
         purged: false,
         userEmail: currentUser?.email || '',
@@ -1248,21 +1249,57 @@
       scheduleAutoSave();
     };
 
-    window.removePagePhoto = (idx) => { currentPhotos.splice(idx, 1); renderPolaroidPhotos(); updateWordCount(); scheduleAutoSave(); };
+    function updatePageBackgroundPhoto() {
+      const layer = document.getElementById('pageBgPhotoLayer');
+      const overlay = document.getElementById('pageBgPhotoOverlay');
+      if (!layer || !overlay) return;
+      if (!currentPhotos.length) {
+        layer.style.backgroundImage = '';
+        layer.classList.add('hidden');
+        overlay.classList.add('hidden');
+        return;
+      }
+      if (currentBgPhotoIdx >= currentPhotos.length || currentBgPhotoIdx < 0) currentBgPhotoIdx = 0;
+      const src = currentPhotos[currentBgPhotoIdx];
+      layer.style.backgroundImage = `url("${src}")`;
+      layer.classList.remove('hidden');
+      overlay.classList.remove('hidden');
+    }
+
+    window.setAsPageBgPhoto = (idx) => {
+      currentBgPhotoIdx = idx;
+      updatePageBackgroundPhoto();
+      renderPolaroidPhotos();
+      scheduleAutoSave();
+      showToast('Photo page ke background mein lag gayi!', 'success');
+    };
+
+    window.removePagePhoto = (idx) => {
+      currentPhotos.splice(idx, 1);
+      if (currentBgPhotoIdx >= currentPhotos.length) currentBgPhotoIdx = 0;
+      renderPolaroidPhotos();
+      updateWordCount();
+      scheduleAutoSave();
+    };
 
     function renderPolaroidPhotos() {
+      updatePageBackgroundPhoto();
       const grid = document.getElementById('polaroidGrid');
       const sec = document.getElementById('memoriesPreviewSection');
       if (!grid) return;
       if (currentPhotos.length === 0) sec?.classList.add('hidden');
       else sec?.classList.remove('hidden');
       const tilts = ['-rotate-1', 'rotate-1', 'rotate-1', '-rotate-1'];
-      grid.innerHTML = currentPhotos.map((src, idx) => `
-        <div class="polaroid relative bg-white dark:bg-slate-800 p-2 pb-3 rounded-xl shadow-md border border-amber-200 dark:border-slate-700 ${tilts[idx % tilts.length]}">
+      grid.innerHTML = currentPhotos.map((src, idx) => {
+        const isBg = idx === currentBgPhotoIdx;
+        return `
+        <div class="polaroid relative bg-white dark:bg-slate-800 p-2 pb-2 rounded-xl shadow-md border ${isBg ? 'border-emerald-500 ring-2 ring-emerald-400/50' : 'border-amber-200 dark:border-slate-700'} ${tilts[idx % tilts.length]}">
           <img src="${src}" alt="Memory ${idx + 1}" onclick="openLightbox('${src}')" class="w-full h-24 object-cover rounded-lg cursor-zoom-in" />
           <button type="button" onclick="removePagePhoto(${idx})" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold shadow-md flex items-center justify-center">✕</button>
+          <button type="button" onclick="setAsPageBgPhoto(${idx})" class="mt-1.5 w-full py-0.5 rounded-lg text-[10px] font-bold transition ${isBg ? 'bg-emerald-600 text-white' : 'bg-amber-100 dark:bg-slate-700 text-amber-900 dark:text-amber-200 hover:bg-amber-200'}">${isBg ? '✓ Page BG' : '🖼️ Set BG'}</button>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function compressImageToDataUrl(file, maxWidth, quality) {
@@ -1412,7 +1449,7 @@
             <div class="text-[10px] text-slate-500">Project: meri-dairy-1220a</div>
           </div>
           ${errHtml}
-          <button type="button" onclick="manualCloudSyncNow(false)" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-semibold hover:opacity-95">🔄 Sync Now (Phone ↔ Laptop)</button>
+          <button type="button" onclick="manualCloudSyncNow(false)" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-semibold hover:opacity-95">🔄 Sync Now (Laptop ↔ Phone)</button>
           <button type="button" onclick="handleGoogleLogout()" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">Sign Out</button>`;
       } else {
         box.innerHTML = `<button type="button" onclick="handleGoogleLogin()" class="w-full py-3 rounded-2xl bg-sky-600 text-white font-semibold text-xs">Connect Google Account</button>`;
