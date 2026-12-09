@@ -483,7 +483,7 @@
       collection,
       doc,
       setDoc,
-      getDocs,
+      getDocsFromServer,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -719,7 +719,7 @@
       try {
         await saveCurrentPageNow(false);
         const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages');
-        const snap = await getDocs(colRef);
+        const snap = await getDocsFromServer(colRef);
         clearCloudError();
         cloudPagesCount = snap.size;
         const cloudIds = new Set();
@@ -1075,7 +1075,7 @@
           <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200">
             <div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Google Account Connected</div>
             <div class="text-xs mt-1 font-semibold">${escapeHtml(currentUser.email || '')}</div>
-            <div class="text-[10px] text-stone-500 mt-1 break-all">UID: ${escapeHtml(currentUser.uid)}</div>
+            <div class="text-[10px] text-stone-500 mt-1 break-all">UID: ${escapeHtml(currentUser.uid)}</div><div class="text-[10px] text-stone-500">Project: meri-dairy-1220a</div>
           </div>
           ${errHtml}
           <button type="button" onclick="manualCloudSyncNow(false)" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700">🔄 Sync Now (Phone ↔ Laptop)</button>
