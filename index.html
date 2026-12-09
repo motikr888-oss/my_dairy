@@ -156,7 +156,7 @@
 
       <div id="fileProtocolWarning" class="hidden p-3 rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-300 dark:border-red-800 text-[11px] text-red-800 dark:text-red-200 text-left space-y-1">
         <div class="font-bold">⚠️ Local File (file://) Par Google Login & Sync Kaam Nahi Karega!</div>
-        <p>Is file ko Firebase Hosting, GitHub Pages, Netlify, ya <code>http://localhost</code> par open karein tabhi Google Login aur Phone-Laptop Sync chalega.</p>
+        <p>Is file ko GitHub Pages, Firebase Hosting, ya <code>http://localhost</code> par open karein tabhi Google Login aur Phone-Laptop Sync chalega.</p>
       </div>
 
       <div class="space-y-3 pt-1">
@@ -227,69 +227,92 @@
             <h1 class="font-display font-bold text-lg sm:text-xl tracking-tight text-stone-900 dark:text-amber-100 truncate">Meri Diary</h1>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-medium text-stone-600 dark:text-stone-400">
-            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
             <span id="syncStatusLabel" class="truncate">By Vishwajeet</span>
           </div>
         </div>
       </div>
 
-      <div class="relative shrink-0" id="threeDotWrapper">
-        <button type="button" id="threeDotBtn" onclick="toggleThreeDotMenu(event)" class="relative w-10 h-10 flex items-center justify-center rounded-2xl bg-white dark:bg-stone-800 border-2 border-amber-800/25 dark:border-stone-700 hover:bg-rose-50 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm transition active:scale-95" title="All Diary Options">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="19" r="2.3"/>
-          </svg>
-          <span id="reminderActiveDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="manualCloudSyncNow()" class="px-2.5 py-1.5 rounded-xl bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 text-xs font-bold hover:bg-sky-200 transition flex items-center gap-1" title="Sync Now">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Sync</span>
         </button>
 
-        <div id="threeDotDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xl py-2 z-50 origin-top-right">
-          <div class="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-400">Diary Sections & Tools</div>
-
-          <button type="button" onclick="closeThreeDotMenu(); openFoldersDrawer();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center justify-between transition">
-            <span class="flex items-center gap-2.5">
-              <i data-lucide="folder-kanban" class="w-4 h-4 text-amber-600"></i>
-              <span>Purane Pages / Folders</span>
-            </span>
-            <span id="folderTotalCount" class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[10px] font-bold">0</span>
+        <div class="relative shrink-0" id="threeDotWrapper">
+          <button type="button" id="threeDotBtn" onclick="toggleThreeDotMenu(event)" class="relative w-10 h-10 flex items-center justify-center rounded-2xl bg-white dark:bg-stone-800 border-2 border-amber-800/25 dark:border-stone-700 hover:bg-rose-50 dark:hover:bg-stone-700 text-stone-900 dark:text-stone-100 shadow-sm transition active:scale-95" title="All Diary Options">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="12" cy="19" r="2.3"/>
+            </svg>
+            <span id="reminderActiveDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
           </button>
 
-          <button type="button" onclick="closeThreeDotMenu(); openModal('reminderModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
-            <i data-lucide="bell-ring" class="w-4 h-4 text-rose-600"></i>
-            <span>Daily Reminder Notification</span>
-          </button>
+          <div id="threeDotDropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xl py-2 z-50 origin-top-right">
+            <div class="px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-stone-400">Diary Sections & Tools</div>
 
-          <button type="button" onclick="closeThreeDotMenu(); openAuthModal();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center justify-between transition">
-            <span class="flex items-center gap-2.5">
-              <i data-lucide="cloud" class="w-4 h-4 text-sky-600"></i>
-              <span>Phone & Laptop Sync</span>
-            </span>
-            <span id="cloudBtnText" class="text-[10px] font-bold text-sky-600 dark:text-sky-400">Connect</span>
-          </button>
+            <button type="button" onclick="closeThreeDotMenu(); openFoldersDrawer();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="folder-kanban" class="w-4 h-4 text-amber-600"></i>
+                <span>Purane Pages / Folders</span>
+              </span>
+              <span id="folderTotalCount" class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[10px] font-bold">0</span>
+            </button>
 
-          <button type="button" onclick="closeThreeDotMenu(); openModal('backupModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
-            <i data-lucide="hard-drive-download" class="w-4 h-4 text-emerald-600"></i>
-            <span>USB Backup & Restore</span>
-          </button>
+            <button type="button" onclick="closeThreeDotMenu(); openModal('reminderModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-rose-600"></i>
+              <span>Daily Reminder Notification</span>
+            </button>
 
-          <div class="my-1.5 border-t border-stone-100 dark:border-stone-800"></div>
+            <button type="button" onclick="closeThreeDotMenu(); openAuthModal();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center justify-between transition">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="cloud" class="w-4 h-4 text-sky-600"></i>
+                <span>Phone & Laptop Sync</span>
+              </span>
+              <span id="cloudBtnText" class="text-[10px] font-bold text-sky-600 dark:text-sky-400">Connect</span>
+            </button>
 
-          <button type="button" onclick="closeThreeDotMenu(); openModal('settingsModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
-            <i data-lucide="lock" class="w-4 h-4 text-pink-600"></i>
-            <span>Password / PIN Lock & Install</span>
-          </button>
+            <button type="button" onclick="closeThreeDotMenu(); openModal('backupModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
+              <i data-lucide="hard-drive-download" class="w-4 h-4 text-emerald-600"></i>
+              <span>USB Backup & Restore</span>
+            </button>
 
-          <button id="lockNowMenuBtn" type="button" onclick="closeThreeDotMenu(); lockDiaryImmediately();" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
-            <i data-lucide="shield-alert" class="w-4 h-4"></i>
-            <span>Lock Diary Now</span>
-          </button>
+            <div class="my-1.5 border-t border-stone-100 dark:border-stone-800"></div>
 
-          <button type="button" onclick="closeThreeDotMenu(); toggleTheme();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
-            <i id="themeIcon" data-lucide="moon" class="w-4 h-4 text-stone-600 dark:text-stone-300"></i>
-            <span id="themeMenuLabel">Dark Paper Mode</span>
-          </button>
+            <button type="button" onclick="closeThreeDotMenu(); openModal('settingsModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
+              <i data-lucide="lock" class="w-4 h-4 text-pink-600"></i>
+              <span>Password / PIN Lock & Install</span>
+            </button>
+
+            <button id="lockNowMenuBtn" type="button" onclick="closeThreeDotMenu(); lockDiaryImmediately();" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
+              <i data-lucide="shield-alert" class="w-4 h-4"></i>
+              <span>Lock Diary Now</span>
+            </button>
+
+            <button type="button" onclick="closeThreeDotMenu(); toggleTheme();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2.5 transition">
+              <i id="themeIcon" data-lucide="moon" class="w-4 h-4 text-stone-600 dark:text-stone-300"></i>
+              <span id="themeMenuLabel">Dark Paper Mode</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </header>
+
+  <!-- ==================== CLOUD ERROR BANNER (IF FIRESTORE BLOCKS SYNC) ==================== -->
+  <div id="cloudErrorBanner" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3">
+    <div class="bg-red-50 dark:bg-red-950/70 border border-red-300 dark:border-red-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-red-900 dark:text-red-200 shadow-xs">
+      <div id="cloudErrorText" class="font-semibold">⚠️ Cloud Sync Blocked: Firestore Rules check karein.</div>
+      <button type="button" onclick="openAuthModal()" class="px-3 py-1 rounded-lg bg-red-600 text-white font-bold hover:bg-red-700 transition">Details Dekhein</button>
+    </div>
+  </div>
+
+  <!-- ==================== CLOUD UPDATE BANNER (WHEN OTHER DEVICE WRITES WHILE YOU VIEW) ==================== -->
+  <div id="cloudUpdateBanner" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3">
+    <div class="bg-sky-50 dark:bg-sky-950/70 border border-sky-300 dark:border-sky-800 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-sky-900 dark:text-sky-200 shadow-xs">
+      <span>🔄 <strong>Doosre device se naya update aaya hai!</strong></span>
+      <button type="button" onclick="applyPendingCloudUpdate()" class="px-3 py-1 rounded-lg bg-sky-600 text-white font-bold hover:bg-sky-700 transition">Load Karein</button>
+    </div>
+  </div>
 
   <!-- ==================== GENTLE DAILY REMINDER BANNER ==================== -->
   <div id="todayReminderBanner" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3">
@@ -558,7 +581,7 @@
         <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="cloud" class="w-5 h-5 text-sky-600"></i><span>Phone & Laptop Real-Time Sync</span></h3>
         <button type="button" onclick="closeModal('authModal')" class="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div id="authModalContent" class="space-y-4 text-sm text-stone-600 dark:text-stone-300"></div>
+      <div id="authModalContent" class="space-y-3 text-sm text-stone-600 dark:text-stone-300"></div>
     </div>
   </div>
 
@@ -627,12 +650,10 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
-      initializeFirestore,
-      persistentLocalCache,
-      persistentMultipleTabManager,
       collection,
       doc,
       setDoc,
+      getDocs,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
@@ -663,6 +684,8 @@
     let pinEntryBuffer = '';
     let isHandwritingFont = false;
     let initialCloudMergeDone = false;
+    let lastCloudError = '';
+    let cloudPagesCount = 0;
 
     function safeCreateIcons() {
       try { if (window.lucide?.createIcons) window.lucide.createIcons(); } catch (e) {}
@@ -699,6 +722,7 @@
       window.addEventListener('beforeunload', () => saveCurrentPageNow(false));
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') saveCurrentPageNow(false);
+        else if (document.visibilityState === 'visible' && currentUser) manualCloudSyncNow(true);
       });
     });
 
@@ -729,14 +753,7 @@
 
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
-
-        try {
-          db = initializeFirestore(app, {
-            localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() })
-          });
-        } catch (e) {
-          db = getFirestore(app);
-        }
+        db = getFirestore(app);
 
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
@@ -751,10 +768,7 @@
         }
 
         window.addEventListener('online', () => {
-          if (currentUser) {
-            updateSyncIndicator('syncing');
-            pushUnsyncedLocalPagesToCloud();
-          }
+          if (currentUser) manualCloudSyncNow(true);
         });
         window.addEventListener('offline', () => updateSyncIndicator('offline'));
 
@@ -772,6 +786,8 @@
         currentUser = null;
         handledAuthUid = null;
         initialCloudMergeDone = false;
+        cloudPagesCount = 0;
+        lastCloudError = '';
         if (unsubscribePages) { unsubscribePages(); unsubscribePages = null; }
         pagesMap.clear();
         customFolders = [...DEFAULT_FOLDERS];
@@ -780,6 +796,7 @@
         updateDrawerCount();
         loadPageIntoEditor(activePageKey);
         document.getElementById('loginGate')?.classList.remove('hidden');
+        document.getElementById('cloudErrorBanner')?.classList.add('hidden');
         updateSyncIndicator('offline');
         safeCreateIcons();
         return;
@@ -793,6 +810,7 @@
       currentUser = user;
       handledAuthUid = user.uid;
       initialCloudMergeDone = false;
+      lastCloudError = '';
       updateAuthHeaderUI(user);
       loadOfflineData();
       loadPageIntoEditor(activePageKey);
@@ -839,6 +857,23 @@
       closeModal('authModal');
     };
 
+    function showCloudError(err) {
+      const code = err?.code || err?.message || 'unknown-error';
+      lastCloudError = code;
+      updateSyncIndicator('error');
+      const banner = document.getElementById('cloudErrorBanner');
+      const textEl = document.getElementById('cloudErrorText');
+      if (banner && textEl) {
+        textEl.textContent = `⚠️ Database Error (${code}): Firebase Console -> Firestore Database -> Rules ko publish karein.`;
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function clearCloudError() {
+      lastCloudError = '';
+      document.getElementById('cloudErrorBanner')?.classList.add('hidden');
+    }
+
     function subscribeToPagesCollection(uid) {
       if (!db || !uid) return;
       if (unsubscribePages) unsubscribePages();
@@ -846,6 +881,8 @@
 
       const colRef = collection(db, 'artifacts', appId, 'users', uid, 'book_pages');
       unsubscribePages = onSnapshot(colRef, async (snapshot) => {
+        clearCloudError();
+        cloudPagesCount = snapshot.size;
         const cloudIds = new Set();
         let hasNewerCloudUpdateForActive = false;
 
@@ -856,7 +893,7 @@
           const cloudTime = Date.parse(cloudPage.updatedAt || 0) || 0;
           const localTime = Date.parse(localPage?.updatedAt || 0) || 0;
 
-          if (!localPage || cloudTime >= localTime) {
+          if (!localPage || cloudTime > localTime) {
             pagesMap.set(d.id, cloudPage);
             if (d.id === activePageKey) hasNewerCloudUpdateForActive = true;
           }
@@ -883,16 +920,69 @@
 
         const activeEl = document.activeElement;
         const isTyping = activeEl === document.getElementById('pageBodyInput') || activeEl === document.getElementById('pageTitleInput');
-        if (hasNewerCloudUpdateForActive && !isTyping) {
-          loadPageIntoEditor(activePageKey);
+        if (hasNewerCloudUpdateForActive) {
+          if (!isTyping) {
+            loadPageIntoEditor(activePageKey);
+            document.getElementById('cloudUpdateBanner')?.classList.add('hidden');
+          } else {
+            document.getElementById('cloudUpdateBanner')?.classList.remove('hidden');
+          }
         }
 
         updateSyncIndicator('synced');
       }, (err) => {
-        updateSyncIndicator('error');
-        showToast(`Cloud Sync Error (${err.code || err.message}): Firestore Rules check karein.`, 'error');
+        showCloudError(err);
+        showToast(`Cloud Sync Error (${err.code || err.message})`, 'error');
       });
     }
+
+    window.applyPendingCloudUpdate = () => {
+      document.getElementById('cloudUpdateBanner')?.classList.add('hidden');
+      loadPageIntoEditor(activePageKey);
+      showToast('Latest cloud data load ho gaya!', 'success');
+    };
+
+    window.manualCloudSyncNow = async (silent = false) => {
+      if (!db || !currentUser || !auth?.currentUser) {
+        if (!silent) showToast('Pehle Google Account se login karein.', 'error');
+        return;
+      }
+      updateSyncIndicator('syncing');
+      try {
+        await saveCurrentPageNow(false);
+        const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages');
+        const snap = await getDocs(colRef);
+        clearCloudError();
+        cloudPagesCount = snap.size;
+        const cloudIds = new Set();
+
+        snap.forEach((d) => {
+          const cloudPage = { id: d.id, ...d.data() };
+          cloudIds.add(d.id);
+          const localPage = pagesMap.get(d.id);
+          const cloudTime = Date.parse(cloudPage.updatedAt || 0) || 0;
+          const localTime = Date.parse(localPage?.updatedAt || 0) || 0;
+          if (!localPage || cloudTime > localTime) {
+            pagesMap.set(d.id, cloudPage);
+          }
+        });
+
+        await pushUnsyncedLocalPagesToCloud(cloudIds);
+        persistOfflineData();
+        updateFolderSelectOptions();
+        updateDrawerCount();
+
+        const activeEl = document.activeElement;
+        const isTyping = activeEl === document.getElementById('pageBodyInput') || activeEl === document.getElementById('pageTitleInput');
+        if (!isTyping) loadPageIntoEditor(activePageKey);
+
+        updateSyncIndicator('synced');
+        if (!silent) showToast(`Sync complete! Cloud mein ${cloudPagesCount} pages hain.`, 'success');
+      } catch (err) {
+        showCloudError(err);
+        if (!silent) showToast(`Sync failed: ${err.code || err.message}`, 'error');
+      }
+    };
 
     async function pushUnsyncedLocalPagesToCloud(knownCloudIds = null) {
       if (!db || !currentUser || !auth?.currentUser) return;
@@ -902,7 +992,9 @@
           const payloadSize = new Blob([JSON.stringify(pObj)]).size;
           if (payloadSize > 950000) continue;
           await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', id), pObj, { merge: true });
-        } catch (err) {}
+        } catch (err) {
+          showCloudError(err);
+        }
       }
     }
 
@@ -1049,7 +1141,7 @@
       updateWordCount();
       document.getElementById('pageSaveStatus').textContent = '● Likh rahe hain...';
       if (autoSaveTimer) clearTimeout(autoSaveTimer);
-      autoSaveTimer = setTimeout(() => saveCurrentPageNow(false), 700);
+      autoSaveTimer = setTimeout(() => saveCurrentPageNow(false), 450);
     };
 
     window.saveCurrentPageNow = async (showAlert = true) => {
@@ -1095,12 +1187,13 @@
         try {
           updateSyncIndicator('syncing');
           await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', activePageKey), pageObj, { merge: true });
+          clearCloudError();
           document.getElementById('pageSaveStatus').textContent = '✓ Cloud Synced';
           updateSyncIndicator('synced');
           if (showAlert) showToast('Page database mein save & sync ho gaya!', 'success');
         } catch (err) {
           document.getElementById('pageSaveStatus').textContent = `⚠️ Cloud Error (${err.code || 'failed'})`;
-          updateSyncIndicator('error');
+          showCloudError(err);
           if (showAlert) showToast(`Database Save Error (${err.code || err.message})`, 'error');
         }
       } else {
@@ -1123,11 +1216,13 @@
             syncedCount++;
           } catch (e) {
             failedCount++;
+            showCloudError(e);
           }
         }
         if (failedCount > 0) {
           showToast(`${syncedCount} pages sync hue, ${failedCount} pages fail hue (Rules ya 1MB limit check karein).`, 'error');
         } else {
+          clearCloudError();
           showToast(`Saare ${syncedCount} pages cloud aur device mein safe ho gaye!`, 'success');
         }
       } else {
@@ -1433,7 +1528,19 @@
     window.openAuthModal = () => {
       const box = document.getElementById('authModalContent');
       if (currentUser && !currentUser.isAnonymous) {
-        box.innerHTML = `<div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800"><div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Google Account Connected</div><div class="text-xs mt-1">${escapeHtml(currentUser.email || '')}</div><div class="text-[11px] text-stone-500 mt-1">Total Synced Pages: ${pagesMap.size}</div></div><button type="button" onclick="saveAllPagesSafe()" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700">Force Sync All Pages Now</button><button type="button" onclick="handleGoogleLogout()" class="w-full py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">Sign Out</button>`;
+        const errHtml = lastCloudError
+          ? `<div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 text-xs text-red-800 dark:text-red-200 font-semibold">❌ Cloud Error: ${escapeHtml(lastCloudError)}<br/><span class="font-normal">Firebase Console → Firestore Database → Rules ko publish karein.</span></div>`
+          : `<div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 text-xs text-sky-900 dark:text-sky-200">✓ Server Connected • Cloud Pages: <strong>${cloudPagesCount}</strong> • Local Pages: <strong>${pagesMap.size}</strong></div>`;
+
+        box.innerHTML = `
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+            <div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Google Account Connected</div>
+            <div class="text-xs mt-1 font-semibold">${escapeHtml(currentUser.email || '')}</div>
+            <div class="text-[10px] text-stone-500 mt-1 break-all">UID: ${escapeHtml(currentUser.uid)}</div>
+          </div>
+          ${errHtml}
+          <button type="button" onclick="manualCloudSyncNow(false)" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700">🔄 Sync Now (Phone ↔ Laptop)</button>
+          <button type="button" onclick="handleGoogleLogout()" class="w-full py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">Sign Out</button>`;
       } else {
         box.innerHTML = `<button type="button" onclick="handleGoogleLogin()" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm">Connect Google Account</button>`;
       }
@@ -1449,7 +1556,7 @@
       const dot = document.getElementById('syncDot');
       const lbl = document.getElementById('syncStatusLabel');
       if (dot) {
-        dot.className = 'w-2 h-2 rounded-full ' + (
+        dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (
           state === 'synced' ? 'bg-emerald-500' :
           state === 'syncing' ? 'bg-sky-500 animate-pulse' :
           state === 'error' ? 'bg-red-500' : 'bg-amber-500'
@@ -1459,7 +1566,7 @@
         lbl.textContent =
           state === 'synced' ? `Cloud Synced (${currentUser?.email || 'By Vishwajeet'})` :
           state === 'syncing' ? 'Syncing...' :
-          state === 'error' ? 'Cloud Sync Blocked (Check Rules)' : 'By Vishwajeet';
+          state === 'error' ? `Sync Error (${lastCloudError || 'Check Rules'})` : 'By Vishwajeet';
       }
     }
 
