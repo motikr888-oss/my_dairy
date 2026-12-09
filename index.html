@@ -478,7 +478,8 @@
       setPersistence,
       browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    const FIRESTORE_REST_BASE = "https://firestore.googleapis.com/v1/projects/meri-dairy-1220a/databases/(default)/documents";
+    let activeDbId = "(default)";
+    const getFirestoreRestBase = (dbId = activeDbId) => `https://firestore.googleapis.com/v1/projects/meri-dairy-1220a/databases/${dbId}/documents`;
 
     const appId = 'bishu-meri-diary-book';
     const STORAGE_PAGES_PREFIX = 'meri_diary_royal_pages_';
@@ -681,31 +682,42 @@
 
     async function restSavePage(uid, pageId, pageObj) {
       const token = await auth.currentUser.getIdToken();
-      const url = `${FIRESTORE_REST_BASE}/artifacts/${appId}/users/${uid}/book_pages/${encodeURIComponent(pageId)}`;
-      const res = await fetch(url, {
+      const body = JSON.stringify({ fields: toFirestoreFields(pageObj) });
+      let res = await fetch(`${getFirestoreRestBase(activeDbId)}/artifacts/${appId}/users/${uid}/book_pages/${encodeURIComponent(pageId)}`, {
         method: 'PATCH',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ fields: toFirestoreFields(pageObj) })
+        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body
       });
+      if (res.status === 404 && activeDbId === "(default)") {
+        const res2 = await fetch(`${getFirestoreRestBase("default")}/artifacts/${appId}/users/${uid}/book_pages/${encodeURIComponent(pageId)}`, {
+          method: 'PATCH',
+          headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body
+        });
+        if (res2.ok) { activeDbId = "default"; res = res2; }
+      }
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson?.error?.status || `HTTP_${res.status}`);
+        throw new Error(errJson?.error?.message || errJson?.error?.status || `HTTP_${res.status}`);
       }
     }
 
     async function restFetchAllPages(uid) {
       const token = await auth.currentUser.getIdToken();
-      const url = `${FIRESTORE_REST_BASE}/artifacts/${appId}/users/${uid}/book_pages?pageSize=300`;
-      const res = await fetch(url, {
+      let res = await fetch(`${getFirestoreRestBase(activeDbId)}/artifacts/${appId}/users/${uid}/book_pages?pageSize=300`, {
         method: 'GET',
         headers: { 'Authorization': `Bearer ${token}` }
       });
+      if (res.status === 404 && activeDbId === "(default)") {
+        const res2 = await fetch(`${getFirestoreRestBase("default")}/artifacts/${appId}/users/${uid}/book_pages?pageSize=300`, {
+          method: 'GET',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res2.ok) { activeDbId = "default"; res = res2; }
+      }
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson?.error?.status || `HTTP_${res.status}`);
+        throw new Error(errJson?.error?.message || errJson?.error?.status || `HTTP_${res.status}`);
       }
       const data = await res.json();
       const list = [];
