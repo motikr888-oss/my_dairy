@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#e11d48" />
+  <meta name="theme-color" content="#7c2d12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Meri Diary" />
-  <title>Meri Diary — Colorful Infographic Edition</title>
+  <title>Meri Diary — Classic Book & Colorful Infographic</title>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='24' y='18' width='80' height='92' rx='14' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ctext x='64' y='76' text-anchor='middle' font-size='48' font-weight='bold' fill='%23ffffff' font-family='Georgia,serif'%3ED%3C/text%3E%3C/svg%3E" />
 
@@ -19,7 +19,6 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             serif: ['Lora', 'Georgia', 'serif'],
-            handwriting: ['Kalam', 'cursive'],
             display: ['Playfair Display', 'Georgia', 'serif']
           }
         }
@@ -29,7 +28,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Indie+Flower&family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600&family=Satisfy&family=Shadows+Into+Light&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <style>
@@ -37,44 +36,64 @@
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
-      background:
-        radial-gradient(circle at 10% 10%, rgba(244, 63, 94, 0.16), transparent 40%),
-        radial-gradient(circle at 90% 15%, rgba(59, 130, 246, 0.16), transparent 40%),
-        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.16), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.16), transparent 45%),
-        linear-gradient(135deg, #fdf6f0 0%, #f3f4ff 100%);
+      background-color: #f6efe6;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(244, 63, 94, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.20), transparent 38%),
+        radial-gradient(circle at 84% 86%, rgba(168, 85, 247, 0.20), transparent 40%),
+        radial-gradient(circle at 14% 88%, rgba(245, 158, 11, 0.22), transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23b45309' stroke-opacity='0.08' stroke-width='1'%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='34' stroke-dasharray='4 4'/%3E%3Cpath d='M40 0v80M0 40h80' stroke-opacity='0.05'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
     .dark body {
-      background:
-        radial-gradient(circle at 12% 12%, rgba(225, 29, 72, 0.14), transparent 40%),
-        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.14), transparent 40%),
-        radial-gradient(circle at 80% 85%, rgba(124, 58, 237, 0.14), transparent 45%),
-        linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      background-color: #0f172a;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(225, 29, 72, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.16), transparent 38%),
+        radial-gradient(circle at 84% 86%, rgba(124, 58, 237, 0.16), transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23f59e0b' stroke-opacity='0.08' stroke-width='1'%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3Ccircle cx='40' cy='40' r='34' stroke-dasharray='4 4'/%3E%3Cpath d='M40 0v80M0 40h80' stroke-opacity='0.05'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
     .font-cursive-logo { font-family: 'Great Vibes', cursive; }
 
-    .infographic-frame {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 250, 245, 0.95));
+    /* Classic Leather Diary Cover + Warm Cream Paper */
+    .diary-leather-cover {
+      background: linear-gradient(145deg, #6b3419 0%, #4a210e 55%, #3a1809 100%);
       box-shadow:
-        0 25px 60px -15px rgba(79, 70, 229, 0.22),
-        0 10px 25px -10px rgba(244, 63, 94, 0.15);
+        0 28px 60px -15px rgba(58, 24, 9, 0.55),
+        0 10px 24px -8px rgba(0, 0, 0, 0.35),
+        inset 0 1px 2px rgba(255, 235, 205, 0.25);
     }
-    .dark .infographic-frame {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.92));
-      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+    .diary-stitch-inner {
+      border: 1.5px dashed rgba(251, 191, 36, 0.45);
+    }
+    .diary-paper-sheet {
+      background:
+        radial-gradient(circle at 95% 5%, rgba(251, 191, 36, 0.10), transparent 35%),
+        radial-gradient(circle at 5% 95%, rgba(244, 63, 94, 0.07), transparent 35%),
+        linear-gradient(180deg, #fffdf7 0%, #fcf6e8 100%);
+      box-shadow:
+        inset 12px 0 24px -14px rgba(120, 53, 15, 0.22),
+        0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+    .dark .diary-paper-sheet {
+      background:
+        radial-gradient(circle at 95% 5%, rgba(251, 191, 36, 0.06), transparent 35%),
+        linear-gradient(180deg, #171c2b 0%, #111624 100%);
+      box-shadow:
+        inset 12px 0 24px -14px rgba(0, 0, 0, 0.55),
+        0 8px 24px rgba(0, 0, 0, 0.5);
     }
 
     .ruled-lines {
-      background-image: linear-gradient(to bottom, transparent 31px, rgba(99, 102, 241, 0.18) 32px);
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(148, 163, 184, 0.34) 32px);
       background-size: 100% 32px;
       line-height: 32px;
       padding-top: 3px;
     }
     .dark .ruled-lines {
-      background-image: linear-gradient(to bottom, transparent 31px, rgba(165, 180, 252, 0.14) 32px);
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(148, 163, 184, 0.16) 32px);
     }
 
-    .red-margin { border-left: 3px double rgba(244, 63, 94, 0.45); }
+    .red-margin { border-left: 3px double rgba(225, 29, 72, 0.50); }
     .dark .red-margin { border-left: 3px double rgba(251, 113, 133, 0.35); }
 
     .book-stage { perspective: 2400px; }
@@ -95,20 +114,23 @@
 
     .polaroid { transition: transform 0.22s ease; }
     .polaroid:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 10; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- ==================== 1. GOOGLE LOGIN GATE ==================== -->
   <div id="loginGate" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-slate-900 border-2 border-rose-400/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center relative overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border-2 border-amber-400/60 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center relative overflow-hidden">
       <div class="h-2 w-full bg-gradient-to-r from-rose-500 via-amber-500 to-violet-600 absolute top-0 left-0"></div>
-      <div class="w-14 h-14 mx-auto mt-2 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-500 to-violet-600 flex items-center justify-center text-white shadow-lg">
+      <div class="w-14 h-14 mx-auto mt-2 rounded-2xl bg-gradient-to-br from-amber-700 via-rose-600 to-violet-600 flex items-center justify-center text-white shadow-lg">
         <i data-lucide="book-open" class="w-7 h-7"></i>
       </div>
       <div>
-        <h2 class="font-display text-3xl font-bold bg-gradient-to-r from-rose-600 via-amber-600 to-violet-600 bg-clip-text text-transparent">Meri Diary</h2>
-        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wide">Colorful Infographic Edition • Phone & Laptop Sync</p>
+        <h2 class="font-display text-3xl font-bold bg-gradient-to-r from-amber-700 via-rose-600 to-violet-600 bg-clip-text text-transparent">Meri Diary</h2>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wide">Classic Diary & Colorful Infographic • Phone & Laptop Sync</p>
       </div>
 
       <div id="fileProtocolWarning" class="hidden p-3 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 text-[11px] text-red-800 dark:text-red-200 text-left">
@@ -116,10 +138,10 @@
       </div>
 
       <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-        Apne <strong>Gmail Account</strong> se login karein. Aapka likha hua har page seedha cloud mein save hoga aur kisi bhi doosre phone ya laptop mein wahi Gmail login karne par automatically dikhega.
+        Apne <strong>Gmail Account</strong> se login karein. Aapka likha ya delete kiya hua har page seedha cloud mein sync hoga aur phone aur laptop dono par ek saath dikhega.
       </p>
 
-      <button id="googleLoginBtn" type="button" onclick="handleGoogleLogin()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-500 via-fuchsia-600 to-indigo-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
+      <button id="googleLoginBtn" type="button" onclick="handleGoogleLogin()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-500 via-amber-500 to-indigo-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
         <i data-lucide="log-in" class="w-4 h-4"></i>
         <span id="googleLoginBtnText">Continue with Google</span>
       </button>
@@ -128,10 +150,10 @@
   </div>
 
   <!-- ==================== 2. 4-DIGIT PIN LOCK SCREEN ==================== -->
-  <div id="pinLockScreen" class="fixed inset-0 z-50 hidden bg-gradient-to-br from-rose-600 via-fuchsia-700 to-indigo-900 flex flex-col items-center justify-between py-12 px-6 select-none text-white">
+  <div id="pinLockScreen" class="fixed inset-0 z-50 hidden bg-gradient-to-br from-amber-900 via-rose-900 to-indigo-950 flex flex-col items-center justify-between py-12 px-6 select-none text-white">
     <div class="mt-6 flex flex-col items-center">
       <div class="px-10 py-4 rounded-full bg-white shadow-2xl">
-        <span class="font-cursive-logo text-5xl bg-gradient-to-r from-rose-600 to-violet-600 bg-clip-text text-transparent">Diary</span>
+        <span class="font-cursive-logo text-5xl bg-gradient-to-r from-amber-700 to-rose-600 bg-clip-text text-transparent">Diary</span>
       </div>
       <p id="pinErrorMsg" class="mt-4 text-xs font-semibold text-amber-200 h-4"></p>
     </div>
@@ -161,14 +183,14 @@
   <div id="toastBox" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
 
   <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-indigo-200/60 dark:border-slate-800 shadow-xs">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-3 min-w-0">
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-amber-200/70 dark:border-slate-800 shadow-xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-500 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
-          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <i data-lucide="book-heart" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="font-display font-bold text-lg sm:text-xl bg-gradient-to-r from-rose-600 via-amber-600 to-indigo-600 bg-clip-text text-transparent truncate">Meri Diary</h1>
+          <h1 class="font-display font-bold text-lg sm:text-xl bg-gradient-to-r from-amber-800 via-rose-600 to-indigo-700 dark:from-amber-300 dark:via-rose-300 dark:to-indigo-300 bg-clip-text text-transparent truncate">Meri Diary</h1>
           <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
             <span id="syncStatusLabel" class="truncate">By Vishwajeet</span>
@@ -176,16 +198,22 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="manualCloudSyncNow(false)" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:opacity-95 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="manualCloudSyncNow(false)" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:opacity-95 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>Sync</span>
         </button>
 
-        <button type="button" onclick="openFoldersDrawer()" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 text-xs font-bold text-amber-900 dark:text-amber-300 hover:bg-amber-100 transition flex items-center gap-1.5">
+        <button type="button" onclick="openFoldersDrawer('active')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 text-xs font-bold text-amber-900 dark:text-amber-300 hover:bg-amber-100 transition flex items-center gap-1.5">
           <i data-lucide="folder-open" class="w-3.5 h-3.5 text-amber-600"></i>
           <span class="hidden sm:inline">Pages</span>
           <span id="folderTotalCount" class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">0</span>
+        </button>
+
+        <button type="button" onclick="openFoldersDrawer('trash')" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-slate-800 border border-rose-300 dark:border-slate-700 text-xs font-bold text-rose-800 dark:text-rose-300 hover:bg-rose-100 transition flex items-center gap-1.5" title="Trash Bin">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5 text-rose-600"></i>
+          <span class="hidden sm:inline">Trash</span>
+          <span id="trashTotalCount" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px]">0</span>
         </button>
 
         <div class="relative" id="threeDotWrapper">
@@ -198,17 +226,20 @@
               <span class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-sky-600"></i><span>Cloud Account & Status</span></span>
               <span id="cloudBtnText" class="text-[10px] font-bold text-sky-600">Connect</span>
             </button>
+            <button type="button" onclick="closeThreeDotMenu(); openFoldersDrawer('trash');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-rose-50 dark:hover:bg-slate-800 flex items-center gap-2">
+              <i data-lucide="trash-2" class="w-4 h-4 text-rose-600"></i><span>Trash Bin (Deleted Pages)</span>
+            </button>
             <button type="button" onclick="closeThreeDotMenu(); openModal('backupModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2">
               <i data-lucide="hard-drive-download" class="w-4 h-4 text-emerald-600"></i><span>USB Backup & Restore</span>
             </button>
-            <button type="button" onclick="closeThreeDotMenu(); openModal('settingsModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-rose-50 dark:hover:bg-slate-800 flex items-center gap-2">
-              <i data-lucide="lock" class="w-4 h-4 text-rose-600"></i><span>4-Digit PIN Lock</span>
+            <button type="button" onclick="closeThreeDotMenu(); openModal('settingsModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-amber-50 dark:hover:bg-slate-800 flex items-center gap-2">
+              <i data-lucide="lock" class="w-4 h-4 text-amber-600"></i><span>4-Digit PIN Lock</span>
             </button>
             <button id="lockNowMenuBtn" type="button" onclick="closeThreeDotMenu(); lockDiaryImmediately();" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-800 flex items-center gap-2">
               <i data-lucide="shield-alert" class="w-4 h-4"></i><span>Lock Diary Now</span>
             </button>
-            <button type="button" onclick="closeThreeDotMenu(); toggleTheme();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-amber-50 dark:hover:bg-slate-800 flex items-center gap-2">
-              <i data-lucide="moon" class="w-4 h-4 text-amber-600"></i><span id="themeMenuLabel">Dark Mode</span>
+            <button type="button" onclick="closeThreeDotMenu(); toggleTheme();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-indigo-50 dark:hover:bg-slate-800 flex items-center gap-2">
+              <i data-lucide="moon" class="w-4 h-4 text-indigo-600"></i><span id="themeMenuLabel">Dark Mode</span>
             </button>
           </div>
         </div>
@@ -217,26 +248,27 @@
   </header>
 
   <!-- ==================== CLOUD ERROR / UPDATE BANNERS ==================== -->
-  <div id="cloudErrorBanner" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3">
+  <div id="cloudErrorBanner" class="hidden max-w-5xl mx-auto px-3 sm:px-6 pt-3">
     <div class="bg-red-50 dark:bg-red-950/70 border border-red-300 dark:border-red-800 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-red-900 dark:text-red-200 shadow-xs">
       <div id="cloudErrorText" class="font-semibold">⚠️ Cloud Sync Error</div>
       <button type="button" onclick="openAuthModal()" class="px-3 py-1 rounded-lg bg-red-600 text-white font-bold hover:bg-red-700">Fix Dekhein</button>
     </div>
   </div>
 
-  <div id="cloudUpdateBanner" class="hidden max-w-6xl mx-auto px-3 sm:px-6 pt-3">
+  <div id="cloudUpdateBanner" class="hidden max-w-5xl mx-auto px-3 sm:px-6 pt-3">
     <div class="bg-sky-50 dark:bg-sky-950/70 border border-sky-300 dark:border-sky-800 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs text-sky-900 dark:text-sky-200 shadow-xs">
       <span>🔄 <strong>Doosre device se naya update aaya hai!</strong></span>
       <button type="button" onclick="applyPendingCloudUpdate()" class="px-3 py-1 rounded-lg bg-sky-600 text-white font-bold hover:bg-sky-700">Load Karein</button>
     </div>
   </div>
 
-  <!-- ==================== MAIN COLORFUL INFOGRAPHIC DIARY WORKSPACE ==================== -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16">
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16 space-y-4">
+
     <!-- DATE BAR (STRICTLY LOCKED TO <= TODAY) -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-indigo-200/70 dark:border-slate-800 rounded-2xl p-2.5 sm:px-4 shadow-sm">
-      <button type="button" onclick="flipPage(-1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-slate-100 to-indigo-50 dark:from-slate-800 dark:to-slate-800 hover:from-indigo-100 hover:to-purple-100 text-xs sm:text-sm font-bold text-indigo-900 dark:text-indigo-200 transition active:scale-95">
-        <i data-lucide="chevron-left" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-amber-200/80 dark:border-slate-800 rounded-2xl p-2.5 sm:px-4 shadow-sm">
+      <button type="button" onclick="flipPage(-1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-slate-800 dark:to-slate-800 hover:from-amber-100 hover:to-orange-100 text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200 transition active:scale-95">
+        <i data-lucide="chevron-left" class="w-4 h-4 text-amber-700 dark:text-amber-400"></i>
         <span>Pichhla Page</span>
       </button>
 
@@ -247,102 +279,104 @@
         </button>
       </div>
 
-      <button id="nextPageBtn" type="button" onclick="flipPage(1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-slate-100 to-rose-50 dark:from-slate-800 dark:to-slate-800 hover:from-rose-100 hover:to-amber-100 text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200 transition active:scale-95">
+      <button id="nextPageBtn" type="button" onclick="flipPage(1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-50 to-pink-50 dark:from-slate-800 dark:to-slate-800 hover:from-rose-100 hover:to-pink-100 text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200 transition active:scale-95">
         <span>Agla Page</span>
         <i data-lucide="chevron-right" class="w-4 h-4 text-rose-600 dark:text-rose-400"></i>
       </button>
     </div>
 
-    <!-- INFOGRAPHIC 2-COLUMN CARD -->
-    <div class="book-stage">
-      <div class="p-1.5 sm:p-2 rounded-[32px] bg-gradient-to-br from-rose-500 via-amber-400 to-indigo-600 shadow-2xl">
-        <div id="bookPageCard" class="book-sheet infographic-frame rounded-[26px] overflow-hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
+    <!-- COLORFUL INFOGRAPHIC STATS STRIP -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="p-3 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase opacity-85">Words</div>
+          <div id="infoWordStat" class="text-xl font-extrabold leading-tight">0</div>
+        </div>
+        <i data-lucide="type" class="w-6 h-6 opacity-80"></i>
+      </div>
+      <div class="p-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase opacity-85">Read Time</div>
+          <div id="infoReadStat" class="text-xl font-extrabold leading-tight">0m</div>
+        </div>
+        <i data-lucide="clock" class="w-6 h-6 opacity-80"></i>
+      </div>
+      <div class="p-3 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold uppercase opacity-85">Photos</div>
+          <div id="infoMediaStat" class="text-xl font-extrabold leading-tight">0</div>
+        </div>
+        <i data-lucide="image" class="w-6 h-6 opacity-80"></i>
+      </div>
+      <div class="p-3 rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-md flex flex-col justify-between">
+        <div class="flex items-center justify-between text-[10px] font-bold uppercase opacity-90">
+          <span>Daily Goal</span>
+          <span id="detectedThemeBadge">📖 Classic</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-white/25 overflow-hidden mt-1.5">
+          <div id="infoProgressBar" class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: 6%"></div>
+        </div>
+      </div>
+    </div>
 
-            <!-- LEFT COLUMN: COLORFUL INFOGRAPHIC PANEL -->
-            <div class="lg:col-span-5 p-5 sm:p-6 bg-gradient-to-b from-indigo-50/80 via-rose-50/50 to-amber-50/70 dark:from-slate-900/90 dark:via-indigo-950/50 dark:to-slate-900/90 border-b lg:border-b-0 lg:border-r border-indigo-200/60 dark:border-slate-800 flex flex-col justify-between gap-5">
-              <div class="space-y-4">
-                <!-- Status & Page Type -->
-                <div class="flex items-center justify-between gap-2">
-                  <span id="pageBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-xs">✨ Aaj Ka Page</span>
+    <!-- CLASSIC MERI DIARY BOOK (LEATHER COVER + RIBBON + RULED PAPER PAGE) -->
+    <div class="book-stage">
+      <div class="diary-leather-cover rounded-[28px] p-2 sm:p-3.5 relative">
+        <!-- Red Bookmark Ribbon -->
+        <div class="absolute -top-1 right-7 sm:right-10 w-6 h-12 bg-gradient-to-b from-rose-600 to-red-700 shadow-lg z-20 rounded-b-sm flex items-end justify-center pb-1" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);"></div>
+
+        <div class="diary-stitch-inner rounded-[22px] p-1.5 sm:p-2">
+          <div id="bookPageCard" class="book-sheet diary-paper-sheet rounded-[18px] overflow-hidden">
+
+            <!-- Diary Page Top Metadata Header -->
+            <div class="px-4 sm:px-7 pt-4 pb-3 border-b border-amber-200/80 dark:border-slate-700/80 bg-gradient-to-r from-amber-50/80 via-rose-50/40 to-indigo-50/40 dark:from-slate-800/70 dark:via-slate-800/50 dark:to-slate-900/70">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 pr-7">
+                <div class="flex items-center gap-2">
+                  <span id="pageBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-amber-700 to-rose-600 text-white shadow-xs">✨ Aaj Ka Page</span>
                   <span id="pageSaveStatus" class="text-xs font-bold text-emerald-700 dark:text-emerald-400">● Ready</span>
                 </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 hidden sm:inline">Pen Ink:</span>
+                  <button type="button" onclick="setInkColor('#1e293b')" class="w-5 h-5 rounded-full bg-slate-800 ring-2 ring-slate-300 hover:scale-110 transition" title="Classic Slate"></button>
+                  <button type="button" onclick="setInkColor('#1d4ed8')" class="w-5 h-5 rounded-full bg-blue-700 ring-2 ring-blue-300 hover:scale-110 transition" title="Royal Blue"></button>
+                  <button type="button" onclick="setInkColor('#be123c')" class="w-5 h-5 rounded-full bg-rose-700 ring-2 ring-rose-300 hover:scale-110 transition" title="Crimson Rose"></button>
+                  <button type="button" onclick="setInkColor('#6d28d9')" class="w-5 h-5 rounded-full bg-violet-700 ring-2 ring-violet-300 hover:scale-110 transition" title="Royal Violet"></button>
+                  <button type="button" onclick="setInkColor('#047857')" class="w-5 h-5 rounded-full bg-emerald-700 ring-2 ring-emerald-300 hover:scale-110 transition" title="Emerald Ink"></button>
+                </div>
+              </div>
 
-                <!-- Hero Date Infographic Card -->
-                <div class="p-5 rounded-3xl bg-gradient-to-br from-indigo-600 via-fuchsia-600 to-rose-500 text-white shadow-lg space-y-3 relative overflow-hidden">
-                  <div class="flex items-start justify-between gap-2 relative z-10">
-                    <div>
-                      <div class="text-[10px] font-bold uppercase tracking-widest text-white/80">Tarikh / Date</div>
-                      <h2 id="prettyDateHeading" class="font-display text-2xl font-bold leading-snug mt-0.5">Today</h2>
-                    </div>
-                    <div id="waxSealBadge" class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-2xl shadow-md shrink-0" title="Today's Mood">🪶</div>
-                  </div>
-
-                  <div class="pt-2.5 border-t border-white/20 flex items-center justify-between gap-2 relative z-10">
-                    <span class="text-xs font-semibold text-white/90">Mood Stamp:</span>
-                    <div class="flex gap-1">
-                      <button type="button" onclick="setMoodSeal('🪶')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">🪶</button>
-                      <button type="button" onclick="setMoodSeal('☀️')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">☀️</button>
-                      <button type="button" onclick="setMoodSeal('💖')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">💖</button>
-                      <button type="button" onclick="setMoodSeal('🎓')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">🎓</button>
-                      <button type="button" onclick="setMoodSeal('🌙')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">🌙</button>
-                    </div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-[10px] font-bold uppercase tracking-widest text-amber-800/70 dark:text-amber-400/80">Tarikh / Date</div>
+                  <h2 id="prettyDateHeading" class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white leading-snug">Today</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div id="waxSealBadge" class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-600 to-red-800 text-white flex items-center justify-center text-lg shadow-md border-2 border-amber-300/60" title="Mood Seal">🪶</div>
+                  <div class="flex gap-1 bg-white/80 dark:bg-slate-800/80 p-1 rounded-xl border border-amber-200/70 dark:border-slate-700">
+                    <button type="button" onclick="setMoodSeal('🪶')" class="w-7 h-7 rounded-lg hover:bg-amber-100 dark:hover:bg-slate-700 text-sm transition">🪶</button>
+                    <button type="button" onclick="setMoodSeal('☀️')" class="w-7 h-7 rounded-lg hover:bg-amber-100 dark:hover:bg-slate-700 text-sm transition">☀️</button>
+                    <button type="button" onclick="setMoodSeal('💖')" class="w-7 h-7 rounded-lg hover:bg-amber-100 dark:hover:bg-slate-700 text-sm transition">💖</button>
+                    <button type="button" onclick="setMoodSeal('🎓')" class="w-7 h-7 rounded-lg hover:bg-amber-100 dark:hover:bg-slate-700 text-sm transition">🎓</button>
+                    <button type="button" onclick="setMoodSeal('🌙')" class="w-7 h-7 rounded-lg hover:bg-amber-100 dark:hover:bg-slate-700 text-sm transition">🌙</button>
                   </div>
                 </div>
+              </div>
 
-                <!-- Colorful Infographic KPI Stats -->
-                <div class="grid grid-cols-3 gap-2.5">
-                  <div class="p-3 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md text-center">
-                    <div class="text-[10px] font-bold uppercase opacity-85">Words</div>
-                    <div id="infoWordStat" class="text-xl font-extrabold mt-0.5">0</div>
-                  </div>
-                  <div class="p-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md text-center">
-                    <div class="text-[10px] font-bold uppercase opacity-85">Read Time</div>
-                    <div id="infoReadStat" class="text-xl font-extrabold mt-0.5">0m</div>
-                  </div>
-                  <div class="p-3 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md text-center">
-                    <div class="text-[10px] font-bold uppercase opacity-85">Photos</div>
-                    <div id="infoMediaStat" class="text-xl font-extrabold mt-0.5">0</div>
-                  </div>
+              <!-- 14 FONT TABS BAR -->
+              <div class="mt-3 pt-2.5 border-t border-amber-200/60 dark:border-slate-700/60">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">✒️ Font Style (14 Tabs):</span>
+                  <span id="fontStyleLabel" class="text-[11px] font-bold text-rose-700 dark:text-rose-300">Lora Classic</span>
                 </div>
-
-                <!-- Progress & Theme Infographic Box -->
-                <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-indigo-200/70 dark:border-slate-700 shadow-xs space-y-3">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daily Goal Progress</span>
-                    <span id="detectedThemeBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">📖 Classic</span>
-                  </div>
-                  <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-                    <div id="infoProgressBar" class="h-full bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 6%"></div>
-                  </div>
-                  <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-700">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pen Ink Color</span>
-                    <div class="flex items-center gap-1.5">
-                      <button type="button" onclick="setInkColor('#1e293b')" class="w-5 h-5 rounded-full bg-slate-800 ring-2 ring-slate-300" title="Classic Slate"></button>
-                      <button type="button" onclick="setInkColor('#1d4ed8')" class="w-5 h-5 rounded-full bg-blue-700 ring-2 ring-blue-300" title="Royal Blue"></button>
-                      <button type="button" onclick="setInkColor('#be123c')" class="w-5 h-5 rounded-full bg-rose-700 ring-2 ring-rose-300" title="Crimson Rose"></button>
-                      <button type="button" onclick="setInkColor('#6d28d9')" class="w-5 h-5 rounded-full bg-violet-700 ring-2 ring-violet-300" title="Royal Violet"></button>
-                      <button type="button" onclick="setInkColor('#047857')" class="w-5 h-5 rounded-full bg-emerald-700 ring-2 ring-emerald-300" title="Emerald Ink"></button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Memories & Polaroids -->
-                <div id="memoriesPreviewSection" class="hidden space-y-2.5">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Yaadein & Photos</span>
-                    <span class="text-[11px] text-slate-400">Max 4</span>
-                  </div>
-                  <div id="polaroidGrid" class="grid grid-cols-2 gap-2.5 empty:hidden"></div>
-                </div>
+                <div id="fontTabsBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
               </div>
             </div>
 
-            <!-- RIGHT COLUMN: COLORFUL RULED WRITING SHEET -->
-            <div class="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4 bg-white/95 dark:bg-slate-900/95">
-              <div class="red-margin pl-4 sm:pl-5 flex-1 flex flex-col gap-3">
-                <div class="pt-1 flex items-center gap-2">
-                  <input type="text" id="pageTitleInput" oninput="scheduleAutoSave()" placeholder="Aaj ka title likhein..." class="flex-1 min-w-0 bg-transparent border-b-2 border-indigo-200 dark:border-slate-700 pb-2 font-display text-lg sm:text-2xl font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-rose-500" />
+            <!-- Classic Ruled Diary Writing Area -->
+            <div class="p-4 sm:p-7">
+              <div class="red-margin pl-4 sm:pl-6 flex flex-col gap-3">
+                <div class="flex items-center gap-2">
+                  <input type="text" id="pageTitleInput" oninput="scheduleAutoSave()" placeholder="Aaj ka title likhein..." class="flex-1 min-w-0 bg-transparent border-b-2 border-amber-300/80 dark:border-slate-700 pb-2 font-display text-lg sm:text-2xl font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-rose-500" />
 
                   <label class="w-10 h-10 flex items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white shadow-md cursor-pointer hover:opacity-90 transition shrink-0" title="Photo Lagayein">
                     <i data-lucide="camera" class="w-4 h-4"></i>
@@ -350,23 +384,33 @@
                   </label>
                 </div>
 
-                <textarea id="pageBodyInput" oninput="scheduleAutoSave()" rows="13" placeholder="Priya Diary,&#10;Aaj din bhar kya hua, kaisa mehsoos kiya—yahan likhein..." class="ruled-lines font-serif flex-1 w-full bg-transparent text-base sm:text-[17px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none resize-y min-h-[360px]"></textarea>
+                <textarea id="pageBodyInput" oninput="scheduleAutoSave()" rows="14" placeholder="Priya Diary,&#10;Aaj din bhar kya hua, kaisa mehsoos kiya—yahan likhein..." class="ruled-lines w-full bg-transparent text-base sm:text-[17px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none resize-y min-h-[380px]"></textarea>
 
-                <div class="pt-3 border-t border-indigo-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <!-- Polaroid Photos Strip -->
+                <div id="memoriesPreviewSection" class="hidden pt-2 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">📸 Yaadein & Photos</span>
+                    <span class="text-[11px] text-slate-400">Max 4</span>
+                  </div>
+                  <div id="polaroidGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 empty:hidden"></div>
+                </div>
+
+                <!-- Bottom Action Bar -->
+                <div class="pt-3 border-t border-amber-200/80 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span id="wordCountLabel" class="font-semibold">0 words</span>
-                    <span>•</span>
-                    <button type="button" onclick="togglePaperFont()" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
-                      ✒️ Font: <span id="fontStyleLabel">Classic</span>
-                    </button>
                   </div>
 
-                  <div class="flex items-center gap-2">
-                    <select id="pageFolderSelect" onchange="scheduleAutoSave()" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-xs font-bold text-indigo-900 dark:text-indigo-200">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <select id="pageFolderSelect" onchange="scheduleAutoSave()" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 text-xs font-bold text-amber-900 dark:text-amber-200">
                       <option value="Daily Diary">📔 Daily Diary</option>
                       <option value="College & Study">🎓 College & Study</option>
                       <option value="Personal Yaadein">💖 Personal Yaadein</option>
                     </select>
+                    <button type="button" onclick="moveCurrentPageToTrash()" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/60 dark:hover:bg-rose-900/70 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-800 transition flex items-center gap-1" title="Page ko Trash Bin mein bhejein">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      <span>Trash</span>
+                    </button>
                     <button type="button" onclick="saveCurrentPageNow(true)" class="text-xs font-bold px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white shadow-md transition">Save ✓</button>
                   </div>
                 </div>
@@ -379,15 +423,22 @@
     </div>
   </main>
 
-  <!-- ==================== DRAWER: PURANE PAGES ==================== -->
+  <!-- ==================== DRAWER: PURANE PAGES & TRASH BIN ==================== -->
   <div id="foldersDrawer" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex justify-end">
     <div class="bg-white dark:bg-slate-900 w-full max-w-md h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-rose-500/10 to-indigo-500/10">
-        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="folder-open" class="w-5 h-5 text-amber-600"></i><span>Purane Pages</span></h3>
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-amber-500/10 to-rose-500/10">
+        <div class="flex items-center gap-2">
+          <button id="tabActiveBtn" type="button" onclick="switchDrawerTab('active')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white">📔 Pages</button>
+          <button id="tabTrashBtn" type="button" onclick="switchDrawerTab('trash')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">🗑️ Trash Bin</button>
+        </div>
         <button type="button" onclick="closeFoldersDrawer()" class="p-2 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800">
-        <input type="text" id="drawerSearchInput" oninput="renderFoldersDrawerList()" placeholder="Search purane pages..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none" />
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 space-y-2">
+        <input type="text" id="drawerSearchInput" oninput="renderFoldersDrawerList()" placeholder="Search pages..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none" />
+        <div id="trashActionsBar" class="hidden flex items-center justify-between text-[11px] text-rose-700 dark:text-rose-300">
+          <span>Trash ke pages restore ya forever delete kar sakte hain</span>
+          <button type="button" onclick="emptyTrashBin()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold hover:bg-rose-700">Empty Trash</button>
+        </div>
       </div>
       <div id="drawerPagesList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
     </div>
@@ -463,6 +514,23 @@
     const STORAGE_PIN_KEY = 'meri_diary_pin_v2';
     const STORAGE_THEME_KEY = 'meri_diary_theme_v2';
 
+    const FONT_OPTIONS = [
+      { id: 'lora', label: 'Lora Classic', css: "'Lora', Georgia, serif" },
+      { id: 'kalam', label: 'Kalam Hand', css: "'Kalam', cursive" },
+      { id: 'caveat', label: 'Caveat Pen', css: "'Caveat', cursive" },
+      { id: 'dancing', label: 'Dancing Script', css: "'Dancing Script', cursive" },
+      { id: 'pacifico', label: 'Pacifico Brush', css: "'Pacifico', cursive" },
+      { id: 'playfair', label: 'Playfair Royal', css: "'Playfair Display', Georgia, serif" },
+      { id: 'merriweather', label: 'Merriweather', css: "'Merriweather', Georgia, serif" },
+      { id: 'courier', label: 'Typewriter', css: "'Courier Prime', monospace" },
+      { id: 'indie', label: 'Indie Flower', css: "'Indie Flower', cursive" },
+      { id: 'shadows', label: 'Neat Note', css: "'Shadows Into Light', cursive" },
+      { id: 'patrick', label: 'Patrick Hand', css: "'Patrick Hand', cursive" },
+      { id: 'satisfy', label: 'Signature', css: "'Satisfy', cursive" },
+      { id: 'poppins', label: 'Clean Modern', css: "'Poppins', sans-serif" },
+      { id: 'noto', label: 'Noto Serif', css: "'Noto Serif', serif" }
+    ];
+
     let app = null, auth = null;
     let currentUser = null, handledAuthUid = null, unsubscribePages = null;
     let pagesMap = new Map();
@@ -470,12 +538,13 @@
     let currentPhotos = [];
     let currentMood = '🪶';
     let currentInk = '';
+    let currentFontId = 'lora';
     let autoSaveTimer = null;
     let pinEntryBuffer = '';
-    let isHandwritingFont = false;
     let initialCloudMergeDone = false;
     let lastCloudError = '';
     let cloudPagesCount = 0;
+    let currentDrawerTab = 'active';
 
     function safeCreateIcons() {
       try { if (window.lucide?.createIcons) window.lucide.createIcons(); } catch (e) {}
@@ -501,6 +570,7 @@
       safeCreateIcons();
       initTheme();
       checkStartupPin();
+      renderFontTabs();
       if (window.location.protocol === 'file:') {
         document.getElementById('fileProtocolWarning')?.classList.remove('hidden');
       }
@@ -519,6 +589,26 @@
         else if (document.visibilityState === 'visible' && currentUser) manualCloudSyncNow(true);
       });
     });
+
+    function renderFontTabs() {
+      const bar = document.getElementById('fontTabsBar');
+      if (!bar) return;
+      bar.innerHTML = FONT_OPTIONS.map((f) => {
+        const active = f.id === currentFontId;
+        return `<button type="button" onclick="selectPaperFont('${f.id}')" style="font-family:${f.css}" class="shrink-0 px-2.5 py-1 rounded-xl text-xs font-semibold border transition ${active ? 'bg-gradient-to-r from-indigo-600 to-rose-600 text-white border-transparent shadow-xs' : 'bg-white/90 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-amber-300/70 dark:border-slate-700 hover:border-rose-400'}">${escapeHtml(f.label)}</button>`;
+      }).join('');
+    }
+
+    window.selectPaperFont = (fontId, save = true) => {
+      const found = FONT_OPTIONS.find((f) => f.id === fontId) || FONT_OPTIONS[0];
+      currentFontId = found.id;
+      const box = document.getElementById('pageBodyInput');
+      const label = document.getElementById('fontStyleLabel');
+      if (box) box.style.fontFamily = found.css;
+      if (label) label.textContent = found.label;
+      renderFontTabs();
+      if (save) scheduleAutoSave();
+    };
 
     async function initFirebaseSync() {
       try {
@@ -719,18 +809,18 @@
       manualCloudSyncNow(true);
       const timer = setInterval(() => {
         if (currentUser && document.visibilityState === 'visible') {
-          pullCloudUpdatesOnly(true);
+          pullCloudUpdatesOnly();
         }
       }, 5000);
       unsubscribePages = () => clearInterval(timer);
     }
 
     async function pullCloudUpdatesOnly() {
-      if (!currentUser || !auth?.currentUser) return;
+      if (!currentUser || !auth?.currentUser || autoSaveTimer !== null) return;
       try {
         const docs = await restFetchAllPages(currentUser.uid);
         clearCloudError();
-        cloudPagesCount = docs.length;
+        cloudPagesCount = docs.filter((d) => !d.deleted && !d.purged).length;
         let hasNewerCloudUpdate = false;
 
         for (const cloudPage of docs) {
@@ -778,7 +868,7 @@
         await saveCurrentPageNow(false);
         const docs = await restFetchAllPages(currentUser.uid);
         clearCloudError();
-        cloudPagesCount = docs.length;
+        cloudPagesCount = docs.filter((d) => !d.deleted && !d.purged).length;
         const cloudIds = new Set();
 
         for (const cloudPage of docs) {
@@ -798,7 +888,7 @@
           loadPageIntoEditor(activePageKey);
         }
         updateSyncIndicator('synced');
-        if (!silent) showToast(`Sync complete! Cloud mein ${cloudPagesCount} pages hain.`, 'success');
+        if (!silent) showToast(`Sync complete! Cloud mein ${cloudPagesCount} active pages hain.`, 'success');
       } catch (err) {
         showCloudError(err);
         if (!silent) showToast(`Sync error: ${err.message}`, 'error');
@@ -882,8 +972,9 @@
 
     function loadPageIntoEditor(pageKey) {
       const todayStr = getTodayDateString();
-      const existing = pagesMap.get(pageKey);
-      const displayDate = /^\d{4}-\d{2}-\d{2}$/.test(pageKey) ? pageKey : (existing?.date || todayStr);
+      const rawExisting = pagesMap.get(pageKey);
+      const existing = (rawExisting && !rawExisting.deleted && !rawExisting.purged) ? rawExisting : null;
+      const displayDate = /^\d{4}-\d{2}-\d{2}$/.test(pageKey) ? pageKey : (rawExisting?.date || todayStr);
       const formattedDate = formatLongIndianDate(displayDate);
 
       const picker = document.getElementById('activeDatePicker');
@@ -920,11 +1011,12 @@
       currentMood = existing?.mood || '🪶';
       document.getElementById('waxSealBadge').textContent = currentMood;
 
-      if (existing?.inkColor) setInkColor(existing.inkColor, false);
+      setInkColor(existing?.inkColor || '', false);
+      selectPaperFont(existing?.fontId || 'lora', false);
 
       renderPolaroidPhotos();
       updateWordCount();
-      document.getElementById('pageSaveStatus').textContent = existing ? '✓ Cloud Synced' : '● Naya Page';
+      document.getElementById('pageSaveStatus').textContent = existing ? '✓ Cloud Synced' : (rawExisting?.deleted ? '🗑️ In Trash' : '● Naya Page');
     }
 
     window.setMoodSeal = (emoji) => {
@@ -936,7 +1028,7 @@
     window.setInkColor = (hex, save = true) => {
       currentInk = hex;
       const body = document.getElementById('pageBodyInput');
-      if (body) body.style.color = hex;
+      if (body) body.style.color = hex || '';
       if (save) scheduleAutoSave();
     };
 
@@ -944,17 +1036,25 @@
       updateWordCount();
       document.getElementById('pageSaveStatus').textContent = '● Likh rahe hain...';
       if (autoSaveTimer) clearTimeout(autoSaveTimer);
-      autoSaveTimer = setTimeout(() => saveCurrentPageNow(false), 450);
+      autoSaveTimer = setTimeout(() => {
+        autoSaveTimer = null;
+        saveCurrentPageNow(false);
+      }, 450);
     };
 
     window.saveCurrentPageNow = async (showAlert = true) => {
+      if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
       const title = document.getElementById('pageTitleInput').value.trim();
       const content = document.getElementById('pageBodyInput').value;
       const folder = document.getElementById('pageFolderSelect').value || 'Daily Diary';
       const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(activePageKey) ? activePageKey : (pagesMap.get(activePageKey)?.date || getTodayDateString());
       const defaultHeading = formatLongIndianDate(dateStr);
 
-      if ((!title || title === defaultHeading) && !content.trim() && currentPhotos.length === 0) return;
+      const alreadyExists = pagesMap.has(activePageKey) && !pagesMap.get(activePageKey)?.deleted && !pagesMap.get(activePageKey)?.purged;
+      const hasAnyContent = (title && title !== defaultHeading) || content.trim().length > 0 || currentPhotos.length > 0;
+
+      // IMPORTANT: If the page already existed and user cut/cleared the text, we MUST still save the empty content with a fresh updatedAt so the deletion syncs across Phone & Laptop!
+      if (!alreadyExists && !hasAnyContent) return;
 
       const pageObj = {
         id: activePageKey,
@@ -964,7 +1064,10 @@
         folder,
         mood: currentMood,
         inkColor: currentInk,
+        fontId: currentFontId,
         photos: currentPhotos,
+        deleted: false,
+        purged: false,
         userEmail: currentUser?.email || '',
         updatedAt: new Date().toISOString()
       };
@@ -996,19 +1099,117 @@
       }
     };
 
-    window.togglePaperFont = () => {
-      const box = document.getElementById('pageBodyInput');
-      const label = document.getElementById('fontStyleLabel');
-      isHandwritingFont = !isHandwritingFont;
-      if (isHandwritingFont) {
-        box.classList.remove('font-serif');
-        box.classList.add('font-handwriting', 'text-lg', 'sm:text-xl');
-        label.textContent = 'Handwriting';
-      } else {
-        box.classList.remove('font-handwriting', 'text-lg', 'sm:text-xl');
-        box.classList.add('font-serif');
-        label.textContent = 'Classic';
+    window.moveCurrentPageToTrash = async () => {
+      if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+      const existing = pagesMap.get(activePageKey);
+      const dateStr = /^\d{4}-\d{2}-\d{2}$/.test(activePageKey) ? activePageKey : (existing?.date || getTodayDateString());
+      const defaultHeading = formatLongIndianDate(dateStr);
+      const title = document.getElementById('pageTitleInput').value.trim() || defaultHeading;
+      const content = document.getElementById('pageBodyInput').value;
+
+      if (!existing && !content.trim() && currentPhotos.length === 0) {
+        return showToast('Yeh page pehle se khali hai.', 'info');
       }
+
+      const nowIso = new Date().toISOString();
+      const trashedObj = {
+        id: activePageKey,
+        date: dateStr,
+        title,
+        content,
+        folder: document.getElementById('pageFolderSelect').value || 'Daily Diary',
+        mood: currentMood,
+        inkColor: currentInk,
+        fontId: currentFontId,
+        photos: currentPhotos,
+        deleted: true,
+        purged: false,
+        deletedAt: nowIso,
+        userEmail: currentUser?.email || '',
+        updatedAt: nowIso
+      };
+
+      pagesMap.set(activePageKey, trashedObj);
+      persistOfflineData();
+      updateDrawerCount();
+      loadPageIntoEditor(activePageKey);
+
+      if (currentUser && auth?.currentUser) {
+        try {
+          updateSyncIndicator('syncing');
+          await restSavePage(currentUser.uid, activePageKey, trashedObj);
+          clearCloudError();
+          updateSyncIndicator('synced');
+          showToast('Page Trash Bin mein bhej diya gaya (dono devices par sync ho gaya).', 'success');
+        } catch (err) {
+          showCloudError(err);
+          showToast(`Trash sync error: ${err.message}`, 'error');
+        }
+      } else {
+        showToast('Page Trash Bin mein chala gaya.', 'success');
+      }
+    };
+
+    window.restoreFromTrash = async (pageId) => {
+      const p = pagesMap.get(pageId);
+      if (!p) return;
+      const restored = { ...p, deleted: false, purged: false, updatedAt: new Date().toISOString() };
+      pagesMap.set(pageId, restored);
+      persistOfflineData();
+      updateDrawerCount();
+      renderFoldersDrawerList();
+      if (pageId === activePageKey) loadPageIntoEditor(activePageKey);
+
+      if (currentUser && auth?.currentUser) {
+        try {
+          await restSavePage(currentUser.uid, pageId, restored);
+          clearCloudError();
+          updateSyncIndicator('synced');
+        } catch (err) { showCloudError(err); }
+      }
+      showToast('Page wapas restore ho gaya!', 'success');
+    };
+
+    window.deleteForeverFromTrash = async (pageId) => {
+      const p = pagesMap.get(pageId);
+      const purgedObj = {
+        id: pageId,
+        date: p?.date || pageId,
+        title: '',
+        content: '',
+        folder: 'Daily Diary',
+        mood: '🪶',
+        inkColor: '',
+        fontId: 'lora',
+        photos: [],
+        deleted: true,
+        purged: true,
+        userEmail: currentUser?.email || '',
+        updatedAt: new Date().toISOString()
+      };
+      pagesMap.set(pageId, purgedObj);
+      persistOfflineData();
+      updateDrawerCount();
+      renderFoldersDrawerList();
+      if (pageId === activePageKey) loadPageIntoEditor(activePageKey);
+
+      if (currentUser && auth?.currentUser) {
+        try {
+          await restSavePage(currentUser.uid, pageId, purgedObj);
+          clearCloudError();
+          updateSyncIndicator('synced');
+        } catch (err) { showCloudError(err); }
+      }
+      showToast('Page hamesha ke liye delete ho gaya!', 'info');
+    };
+
+    window.emptyTrashBin = async () => {
+      const trashItems = Array.from(pagesMap.values()).filter((p) => p.deleted && !p.purged);
+      if (!trashItems.length) return;
+      for (const p of trashItems) {
+        await deleteForeverFromTrash(p.id);
+      }
+      showToast('Trash Bin poori tarah khali ho gaya!', 'success');
     };
 
     function updateWordCount() {
@@ -1057,7 +1258,7 @@
       else sec?.classList.remove('hidden');
       const tilts = ['-rotate-1', 'rotate-1', 'rotate-1', '-rotate-1'];
       grid.innerHTML = currentPhotos.map((src, idx) => `
-        <div class="polaroid relative bg-white dark:bg-slate-800 p-2 pb-3 rounded-xl shadow-md border border-indigo-200 dark:border-slate-700 ${tilts[idx % tilts.length]}">
+        <div class="polaroid relative bg-white dark:bg-slate-800 p-2 pb-3 rounded-xl shadow-md border border-amber-200 dark:border-slate-700 ${tilts[idx % tilts.length]}">
           <img src="${src}" alt="Memory ${idx + 1}" onclick="openLightbox('${src}')" class="w-full h-24 object-cover rounded-lg cursor-zoom-in" />
           <button type="button" onclick="removePagePhoto(${idx})" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold shadow-md flex items-center justify-center">✕</button>
         </div>
@@ -1085,21 +1286,79 @@
       });
     }
 
-    window.openFoldersDrawer = () => { saveCurrentPageNow(false); document.getElementById('foldersDrawer').classList.remove('hidden'); renderFoldersDrawerList(); safeCreateIcons(); };
+    window.openFoldersDrawer = (tab = 'active') => {
+      saveCurrentPageNow(false);
+      document.getElementById('foldersDrawer').classList.remove('hidden');
+      switchDrawerTab(tab);
+      safeCreateIcons();
+    };
     window.closeFoldersDrawer = () => document.getElementById('foldersDrawer').classList.add('hidden');
-    function updateDrawerCount() { const el = document.getElementById('folderTotalCount'); if (el) el.textContent = pagesMap.size; }
+
+    window.switchDrawerTab = (tab) => {
+      currentDrawerTab = tab;
+      const activeBtn = document.getElementById('tabActiveBtn');
+      const trashBtn = document.getElementById('tabTrashBtn');
+      const trashBar = document.getElementById('trashActionsBar');
+      if (tab === 'trash') {
+        activeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        trashBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white';
+        trashBar?.classList.remove('hidden');
+      } else {
+        activeBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white';
+        trashBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        trashBar?.classList.add('hidden');
+      }
+      renderFoldersDrawerList();
+    };
+
+    function updateDrawerCount() {
+      const vals = Array.from(pagesMap.values());
+      const activeCount = vals.filter((p) => !p.deleted && !p.purged).length;
+      const trashCount = vals.filter((p) => p.deleted && !p.purged).length;
+      const el1 = document.getElementById('folderTotalCount');
+      const el2 = document.getElementById('trashTotalCount');
+      if (el1) el1.textContent = activeCount;
+      if (el2) el2.textContent = trashCount;
+    }
 
     window.renderFoldersDrawerList = () => {
       const listEl = document.getElementById('drawerPagesList');
       const query = (document.getElementById('drawerSearchInput')?.value || '').toLowerCase().trim();
       const todayStr = getTodayDateString();
-      let items = Array.from(pagesMap.values()).filter((p) => !p.date || p.date <= todayStr);
+      let items = Array.from(pagesMap.values()).filter((p) => {
+        if (p.purged) return false;
+        if (currentDrawerTab === 'trash') return Boolean(p.deleted);
+        return !p.deleted && (!p.date || p.date <= todayStr);
+      });
       if (query) items = items.filter((p) => (p.title || '').toLowerCase().includes(query) || (p.content || '').toLowerCase().includes(query) || (p.date || '').includes(query));
       items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      if (items.length === 0) { listEl.innerHTML = `<div class="text-center py-12 text-xs text-slate-500">Koi saved page nahi mila.</div>`; return; }
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-12 text-xs text-slate-500">${currentDrawerTab === 'trash' ? 'Trash Bin khali hai.' : 'Koi saved page nahi mila.'}</div>`;
+        return;
+      }
+
+      if (currentDrawerTab === 'trash') {
+        listEl.innerHTML = items.map((p) => `
+          <div class="p-3.5 rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold text-rose-700 dark:text-rose-300">
+              <span>${formatLongIndianDate(p.date || todayStr)}</span>
+              <span>${escapeHtml(p.mood || '🪶')}</span>
+            </div>
+            <div class="font-bold text-sm truncate">${escapeHtml(p.title || 'Diary Page')}</div>
+            <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(p.content || '(Khali page)')}</p>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="restoreFromTrash('${escapeHtml(p.id)}')" class="flex-1 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">↩️ Restore</button>
+              <button type="button" onclick="deleteForeverFromTrash('${escapeHtml(p.id)}')" class="flex-1 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">❌ Delete Forever</button>
+            </div>
+          </div>
+        `).join('');
+        return;
+      }
+
       listEl.innerHTML = items.map((p) => `
-        <div onclick="openPageFromDrawer('${escapeHtml(p.id)}')" class="p-3.5 rounded-2xl border cursor-pointer transition ${p.id === activePageKey ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-rose-400'}">
-          <div class="flex items-center justify-between text-[11px] font-bold text-indigo-700 dark:text-indigo-300 mb-1">
+        <div onclick="openPageFromDrawer('${escapeHtml(p.id)}')" class="p-3.5 rounded-2xl border cursor-pointer transition ${p.id === activePageKey ? 'bg-amber-50 dark:bg-indigo-950/50 border-amber-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-rose-400'}">
+          <div class="flex items-center justify-between text-[11px] font-bold text-amber-700 dark:text-amber-300 mb-1">
             <span>${formatLongIndianDate(p.date || todayStr)}</span>
             <span>${escapeHtml(p.mood || '🪶')}</span>
           </div>
@@ -1113,7 +1372,8 @@
 
     window.exportFullUSBBackup = () => {
       saveCurrentPageNow(false);
-      const blob = new Blob([JSON.stringify({ app: 'Meri Diary', exportedAt: new Date().toISOString(), pages: Array.from(pagesMap.values()) }, null, 2)], { type: 'application/json' });
+      const activePages = Array.from(pagesMap.values()).filter((p) => !p.purged);
+      const blob = new Blob([JSON.stringify({ app: 'Meri Diary', exportedAt: new Date().toISOString(), pages: activePages }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url; a.download = `Meri_Diary_Backup_${getTodayDateString()}.json`; document.body.appendChild(a); a.click(); a.remove();
@@ -1140,9 +1400,10 @@
     window.openAuthModal = () => {
       const box = document.getElementById('authModalContent');
       if (currentUser && !currentUser.isAnonymous) {
+        const activeCount = Array.from(pagesMap.values()).filter((p) => !p.deleted && !p.purged).length;
         const errHtml = lastCloudError
           ? `<div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 text-xs text-red-800 dark:text-red-200 font-semibold">❌ Cloud Error: ${escapeHtml(lastCloudError)}</div>`
-          : `<div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 text-xs text-sky-900 dark:text-sky-200">✓ Server Connected • Cloud Pages: <strong>${cloudPagesCount}</strong> • Local Pages: <strong>${pagesMap.size}</strong></div>`;
+          : `<div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 text-xs text-sky-900 dark:text-sky-200">✓ Server Connected • Cloud Pages: <strong>${cloudPagesCount}</strong> • Local Active: <strong>${activeCount}</strong></div>`;
         box.innerHTML = `
           <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200">
             <div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Google Account Connected</div>
