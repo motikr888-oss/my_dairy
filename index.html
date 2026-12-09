@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#7c2d12" />
+  <meta name="theme-color" content="#e11d48" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Meri Diary" />
-  <title>Meri Diary — Royal Edition (Phone & Laptop Sync)</title>
+  <title>Meri Diary — Colorful Infographic Edition</title>
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%239a3412'/%3E%3Cstop offset='100%25' stop-color='%23451a03'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='24' y='18' width='80' height='92' rx='10' fill='none' stroke='%23fbbf24' stroke-width='4'/%3E%3Ctext x='64' y='74' text-anchor='middle' font-size='44' fill='%23fde68a' font-family='Georgia,serif'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='50%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Crect x='24' y='18' width='80' height='92' rx='14' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ctext x='64' y='76' text-anchor='middle' font-size='48' font-weight='bold' fill='%23ffffff' font-family='Georgia,serif'%3ED%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -29,7 +29,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 
   <style>
@@ -38,120 +38,88 @@
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 12% 18%, rgba(217, 119, 6, 0.16), transparent 45%),
-        radial-gradient(circle at 88% 82%, rgba(153, 27, 27, 0.14), transparent 45%),
-        linear-gradient(135deg, #efe6d5 0%, #e2d4bc 100%);
+        radial-gradient(circle at 10% 10%, rgba(244, 63, 94, 0.16), transparent 40%),
+        radial-gradient(circle at 90% 15%, rgba(59, 130, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.16), transparent 45%),
+        linear-gradient(135deg, #fdf6f0 0%, #f3f4ff 100%);
     }
     .dark body {
       background:
-        radial-gradient(circle at 15% 15%, rgba(217, 119, 6, 0.12), transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(127, 29, 29, 0.14), transparent 45%),
-        linear-gradient(135deg, #120f0c 0%, #090705 100%);
+        radial-gradient(circle at 12% 12%, rgba(225, 29, 72, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(124, 58, 237, 0.14), transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
     }
     .font-cursive-logo { font-family: 'Great Vibes', cursive; }
 
-    .royal-leather {
-      background: linear-gradient(145deg, #6b2f14 0%, #431a09 50%, #2a0f04 100%);
+    .infographic-frame {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 250, 245, 0.95));
       box-shadow:
-        0 32px 70px -15px rgba(24, 10, 3, 0.6),
-        0 12px 28px -10px rgba(24, 10, 3, 0.4),
-        inset 0 1px 2px rgba(253, 224, 71, 0.3),
-        inset 0 -3px 8px rgba(0, 0, 0, 0.55);
-      border: 2px solid #92400e;
+        0 25px 60px -15px rgba(79, 70, 229, 0.22),
+        0 10px 25px -10px rgba(244, 63, 94, 0.15);
     }
-    .dark .royal-leather {
-      background: linear-gradient(145deg, #2b150a 0%, #190c05 55%, #0f0703 100%);
-      border-color: #5c280e;
-    }
-
-    .gold-stitch {
-      border: 1.5px dashed rgba(251, 191, 36, 0.42);
-    }
-
-    .luxury-paper {
-      background-color: #fffdf6;
-      background-image:
-        radial-gradient(circle at 50% 25%, rgba(255, 253, 246, 1) 55%, rgba(243, 231, 206, 0.88) 100%);
-      box-shadow:
-        0 4px 16px rgba(45, 25, 10, 0.1),
-        inset 0 0 36px rgba(202, 169, 112, 0.22);
-    }
-    .dark .luxury-paper {
-      background-color: #1b1713;
-      background-image: radial-gradient(circle at 50% 25%, #221d18 55%, #16120f 100%);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(0, 0, 0, 0.35);
+    .dark .infographic-frame {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 27, 75, 0.92));
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
     }
 
     .ruled-lines {
-      background-image: linear-gradient(to bottom, transparent 31px, rgba(180, 134, 72, 0.26) 32px);
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(99, 102, 241, 0.18) 32px);
       background-size: 100% 32px;
       line-height: 32px;
       padding-top: 3px;
     }
     .dark .ruled-lines {
-      background-image: linear-gradient(to bottom, transparent 31px, rgba(217, 175, 110, 0.14) 32px);
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(165, 180, 252, 0.14) 32px);
     }
 
-    .red-margin { border-left: 3px double rgba(190, 45, 45, 0.45); }
-    .dark .red-margin { border-left: 3px double rgba(239, 95, 95, 0.28); }
-
-    .book-gutter {
-      background: linear-gradient(90deg, rgba(120, 85, 45, 0) 0%, rgba(90, 58, 24, 0.16) 45%, rgba(45, 25, 8, 0.34) 50%, rgba(90, 58, 24, 0.16) 55%, rgba(120, 85, 45, 0) 100%);
-    }
-
-    .silk-bookmark {
-      background: linear-gradient(180deg, #dc2626 0%, #991b1b 75%, #7f1d1d 100%);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
-      box-shadow: 2px 6px 12px rgba(0, 0, 0, 0.4);
-    }
-
-    .wax-seal {
-      background: radial-gradient(circle at 35% 30%, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%);
-      box-shadow: 0 4px 10px rgba(127, 29, 29, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.35);
-    }
+    .red-margin { border-left: 3px double rgba(244, 63, 94, 0.45); }
+    .dark .red-margin { border-left: 3px double rgba(251, 113, 133, 0.35); }
 
     .book-stage { perspective: 2400px; }
     .book-sheet { transform-style: preserve-3d; }
 
     @keyframes flipNext {
       0% { transform: rotateY(0deg) scale(1); opacity: 1; }
-      45% { transform: rotateY(-22deg) translateX(-14px) scale(0.985); opacity: 0.45; }
+      45% { transform: rotateY(-18deg) translateX(-10px) scale(0.985); opacity: 0.55; }
       100% { transform: rotateY(0deg) scale(1); opacity: 1; }
     }
     @keyframes flipPrev {
       0% { transform: rotateY(0deg) scale(1); opacity: 1; }
-      45% { transform: rotateY(22deg) translateX(14px) scale(0.985); opacity: 0.45; }
+      45% { transform: rotateY(18deg) translateX(10px) scale(0.985); opacity: 0.55; }
       100% { transform: rotateY(0deg) scale(1); opacity: 1; }
     }
-    .anim-next { animation: flipNext 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-    .anim-prev { animation: flipPrev 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-next { animation: flipNext 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-prev { animation: flipPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .polaroid { transition: transform 0.22s ease; }
     .polaroid:hover { transform: scale(1.04) rotate(0deg) !important; z-index: 10; }
   </style>
 </head>
-<body class="text-stone-800 dark:text-stone-100 min-h-screen transition-colors duration-200">
+<body class="text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- ==================== 1. GOOGLE LOGIN GATE ==================== -->
-  <div id="loginGate" class="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-[#fffdf6] dark:bg-stone-900 border-2 border-amber-600/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-600 to-rose-700 flex items-center justify-center text-amber-100 shadow-lg border border-amber-300/40">
+  <div id="loginGate" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border-2 border-rose-400/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 text-center relative overflow-hidden">
+      <div class="h-2 w-full bg-gradient-to-r from-rose-500 via-amber-500 to-violet-600 absolute top-0 left-0"></div>
+      <div class="w-14 h-14 mx-auto mt-2 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-500 to-violet-600 flex items-center justify-center text-white shadow-lg">
         <i data-lucide="book-open" class="w-7 h-7"></i>
       </div>
       <div>
-        <h2 class="font-display text-3xl font-bold text-stone-900 dark:text-amber-100">Meri Diary</h2>
-        <p class="text-xs font-semibold text-amber-800 dark:text-amber-400 tracking-wide">Royal Edition • Phone & Laptop Sync</p>
+        <h2 class="font-display text-3xl font-bold bg-gradient-to-r from-rose-600 via-amber-600 to-violet-600 bg-clip-text text-transparent">Meri Diary</h2>
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 tracking-wide">Colorful Infographic Edition • Phone & Laptop Sync</p>
       </div>
 
       <div id="fileProtocolWarning" class="hidden p-3 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 text-[11px] text-red-800 dark:text-red-200 text-left">
         <strong>⚠️ Local File (file://) Error:</strong> Google Login aur Sync sirf <code>https://</code> (GitHub Pages / Firebase Hosting) ya <code>http://localhost</code> par chalta hai.
       </div>
 
-      <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
         Apne <strong>Gmail Account</strong> se login karein. Aapka likha hua har page seedha cloud mein save hoga aur kisi bhi doosre phone ya laptop mein wahi Gmail login karne par automatically dikhega.
       </p>
 
-      <button id="googleLoginBtn" type="button" onclick="handleGoogleLogin()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-700 via-rose-700 to-amber-800 hover:from-amber-800 hover:to-rose-800 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
+      <button id="googleLoginBtn" type="button" onclick="handleGoogleLogin()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-500 via-fuchsia-600 to-indigo-600 hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
         <i data-lucide="log-in" class="w-4 h-4"></i>
         <span id="googleLoginBtnText">Continue with Google</span>
       </button>
@@ -160,18 +128,18 @@
   </div>
 
   <!-- ==================== 2. 4-DIGIT PIN LOCK SCREEN ==================== -->
-  <div id="pinLockScreen" class="fixed inset-0 z-50 hidden bg-gradient-to-b from-[#7c1d1d] via-[#5c1212] to-[#380a0a] flex flex-col items-center justify-between py-12 px-6 select-none text-white">
+  <div id="pinLockScreen" class="fixed inset-0 z-50 hidden bg-gradient-to-br from-rose-600 via-fuchsia-700 to-indigo-900 flex flex-col items-center justify-between py-12 px-6 select-none text-white">
     <div class="mt-6 flex flex-col items-center">
-      <div class="px-10 py-4 rounded-full bg-white/95 shadow-2xl">
-        <span class="font-cursive-logo text-5xl text-[#7c1d1d]">Diary</span>
+      <div class="px-10 py-4 rounded-full bg-white shadow-2xl">
+        <span class="font-cursive-logo text-5xl bg-gradient-to-r from-rose-600 to-violet-600 bg-clip-text text-transparent">Diary</span>
       </div>
       <p id="pinErrorMsg" class="mt-4 text-xs font-semibold text-amber-200 h-4"></p>
     </div>
     <div id="pinDots" class="flex justify-center gap-4">
-      <span class="w-5 h-5 rounded-full border-2 border-white/40 bg-black/20 flex items-center justify-center"><i class="w-2.5 h-2.5 rounded-full bg-amber-300 opacity-0"></i></span>
-      <span class="w-5 h-5 rounded-full border-2 border-white/40 bg-black/20 flex items-center justify-center"><i class="w-2.5 h-2.5 rounded-full bg-amber-300 opacity-0"></i></span>
-      <span class="w-5 h-5 rounded-full border-2 border-white/40 bg-black/20 flex items-center justify-center"><i class="w-2.5 h-2.5 rounded-full bg-amber-300 opacity-0"></i></span>
-      <span class="w-5 h-5 rounded-full border-2 border-white/40 bg-black/20 flex items-center justify-center"><i class="w-2.5 h-2.5 rounded-full bg-amber-300 opacity-0"></i></span>
+      <span class="w-5 h-5 rounded-full border-2 border-white/50 bg-black/20 flex items-center justify-center"><i class="w-2.5 h-2.5 rounded-full bg-amber-300 opacity-0"></i></span>
+      <span class="w-5 h-5 rounded-full border-2 border-white/50 bg-black/20 flex items-center justify-center"><i class="w-2.5 h-2.5 rounded-full bg-amber-300 opacity-0"></i></span>
+      <span class="w-5 h-5 rounded-full border-2 border-white/50 bg-black/20 flex items-center justify-center"><i class="w-2.5 h-2.5 rounded-full bg-amber-300 opacity-0"></i></span>
+      <span class="w-5 h-5 rounded-full border-2 border-white/50 bg-black/20 flex items-center justify-center"><i class="w-2.5 h-2.5 rounded-full bg-amber-300 opacity-0"></i></span>
     </div>
     <div class="w-full max-w-xs grid grid-cols-3 gap-4 text-center">
       <button type="button" onclick="handlePinKey('7')" class="h-14 rounded-full text-2xl font-medium hover:bg-white/15 active:scale-90">7</button>
@@ -193,15 +161,15 @@
   <div id="toastBox" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
 
   <!-- ==================== HEADER ==================== -->
-  <header class="sticky top-0 z-30 bg-[#f7efe0]/90 dark:bg-[#14100c]/90 backdrop-blur-md border-b border-amber-900/20 dark:border-stone-800 shadow-xs">
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-indigo-200/60 dark:border-slate-800 shadow-xs">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-600 to-rose-700 flex items-center justify-center text-amber-100 shadow-md border border-amber-300/40 shrink-0">
-          <i data-lucide="feather" class="w-5 h-5"></i>
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-500 to-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="font-display font-bold text-lg sm:text-xl text-stone-900 dark:text-amber-100 truncate">Meri Diary</h1>
-          <div class="flex items-center gap-1.5 text-[11px] font-medium text-stone-600 dark:text-stone-400">
+          <h1 class="font-display font-bold text-lg sm:text-xl bg-gradient-to-r from-rose-600 via-amber-600 to-indigo-600 bg-clip-text text-transparent truncate">Meri Diary</h1>
+          <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 dark:text-slate-400">
             <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
             <span id="syncStatusLabel" class="truncate">By Vishwajeet</span>
           </div>
@@ -209,38 +177,38 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="manualCloudSyncNow(false)" class="px-3 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
+        <button type="button" onclick="manualCloudSyncNow(false)" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:opacity-95 text-white text-xs font-bold shadow-xs transition flex items-center gap-1.5">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>Sync</span>
         </button>
 
-        <button type="button" onclick="openFoldersDrawer()" class="px-3 py-1.5 rounded-xl bg-white dark:bg-stone-800 border border-amber-800/25 dark:border-stone-700 text-xs font-bold text-stone-800 dark:text-amber-200 hover:bg-amber-50 transition flex items-center gap-1.5">
-          <i data-lucide="folder-open" class="w-3.5 h-3.5 text-amber-700"></i>
+        <button type="button" onclick="openFoldersDrawer()" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 text-xs font-bold text-amber-900 dark:text-amber-300 hover:bg-amber-100 transition flex items-center gap-1.5">
+          <i data-lucide="folder-open" class="w-3.5 h-3.5 text-amber-600"></i>
           <span class="hidden sm:inline">Pages</span>
-          <span id="folderTotalCount" class="px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 text-[10px]">0</span>
+          <span id="folderTotalCount" class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">0</span>
         </button>
 
         <div class="relative" id="threeDotWrapper">
-          <button type="button" onclick="toggleThreeDotMenu(event)" class="w-9 h-9 flex items-center justify-center rounded-xl bg-white dark:bg-stone-800 border border-amber-800/25 dark:border-stone-700 text-stone-800 dark:text-stone-100 hover:bg-amber-50 transition">
+          <button type="button" onclick="toggleThreeDotMenu(event)" class="w-9 h-9 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:bg-slate-200 transition">
             <i data-lucide="more-vertical" class="w-4 h-4"></i>
           </button>
 
-          <div id="threeDotDropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xl py-2 z-50">
-            <button type="button" onclick="closeThreeDotMenu(); openAuthModal();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-amber-50 dark:hover:bg-stone-800 flex items-center justify-between">
+          <div id="threeDotDropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl py-2 z-50">
+            <button type="button" onclick="closeThreeDotMenu(); openAuthModal();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-indigo-50 dark:hover:bg-slate-800 flex items-center justify-between">
               <span class="flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4 text-sky-600"></i><span>Cloud Account & Status</span></span>
               <span id="cloudBtnText" class="text-[10px] font-bold text-sky-600">Connect</span>
             </button>
-            <button type="button" onclick="closeThreeDotMenu(); openModal('backupModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-amber-50 dark:hover:bg-stone-800 flex items-center gap-2">
+            <button type="button" onclick="closeThreeDotMenu(); openModal('backupModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-emerald-50 dark:hover:bg-slate-800 flex items-center gap-2">
               <i data-lucide="hard-drive-download" class="w-4 h-4 text-emerald-600"></i><span>USB Backup & Restore</span>
             </button>
-            <button type="button" onclick="closeThreeDotMenu(); openModal('settingsModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-amber-50 dark:hover:bg-stone-800 flex items-center gap-2">
+            <button type="button" onclick="closeThreeDotMenu(); openModal('settingsModal');" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-rose-50 dark:hover:bg-slate-800 flex items-center gap-2">
               <i data-lucide="lock" class="w-4 h-4 text-rose-600"></i><span>4-Digit PIN Lock</span>
             </button>
-            <button id="lockNowMenuBtn" type="button" onclick="closeThreeDotMenu(); lockDiaryImmediately();" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-stone-800 flex items-center gap-2">
+            <button id="lockNowMenuBtn" type="button" onclick="closeThreeDotMenu(); lockDiaryImmediately();" class="hidden w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-slate-800 flex items-center gap-2">
               <i data-lucide="shield-alert" class="w-4 h-4"></i><span>Lock Diary Now</span>
             </button>
-            <button type="button" onclick="closeThreeDotMenu(); toggleTheme();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-amber-50 dark:hover:bg-stone-800 flex items-center gap-2">
-              <i data-lucide="moon" class="w-4 h-4 text-amber-700"></i><span id="themeMenuLabel">Dark Paper Mode</span>
+            <button type="button" onclick="closeThreeDotMenu(); toggleTheme();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-amber-50 dark:hover:bg-slate-800 flex items-center gap-2">
+              <i data-lucide="moon" class="w-4 h-4 text-amber-600"></i><span id="themeMenuLabel">Dark Mode</span>
             </button>
           </div>
         </div>
@@ -263,140 +231,148 @@
     </div>
   </div>
 
-  <!-- ==================== MAIN LUXURY DIARY WORKSPACE ==================== -->
+  <!-- ==================== MAIN COLORFUL INFOGRAPHIC DIARY WORKSPACE ==================== -->
   <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-16">
     <!-- DATE BAR (STRICTLY LOCKED TO <= TODAY) -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white/85 dark:bg-stone-900/85 backdrop-blur-md border border-amber-900/20 dark:border-stone-800 rounded-2xl p-2.5 sm:px-4 shadow-sm">
-      <button type="button" onclick="flipPage(-1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-amber-100 dark:hover:bg-stone-700 text-xs sm:text-sm font-semibold transition active:scale-95">
-        <i data-lucide="chevron-left" class="w-4 h-4 text-amber-800 dark:text-amber-400"></i>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-indigo-200/70 dark:border-slate-800 rounded-2xl p-2.5 sm:px-4 shadow-sm">
+      <button type="button" onclick="flipPage(-1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-slate-100 to-indigo-50 dark:from-slate-800 dark:to-slate-800 hover:from-indigo-100 hover:to-purple-100 text-xs sm:text-sm font-bold text-indigo-900 dark:text-indigo-200 transition active:scale-95">
+        <i data-lucide="chevron-left" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
         <span>Pichhla Page</span>
       </button>
 
       <div class="flex items-center gap-2">
-        <input type="date" id="activeDatePicker" onchange="jumpToDate(this.value)" class="px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-stone-800 border border-amber-800/25 dark:border-stone-700 text-xs sm:text-sm font-bold text-amber-950 dark:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer" />
-        <button id="jumpTodayBtn" type="button" onclick="jumpToToday()" class="hidden px-3 py-1.5 rounded-xl bg-amber-700 text-white text-xs font-semibold hover:bg-amber-800 transition">
+        <input type="date" id="activeDatePicker" onchange="jumpToDate(this.value)" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-50 to-amber-50 dark:from-slate-800 dark:to-slate-800 border border-rose-300/70 dark:border-slate-700 text-xs sm:text-sm font-bold text-rose-900 dark:text-amber-200 focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer" />
+        <button id="jumpTodayBtn" type="button" onclick="jumpToToday()" class="hidden px-3 py-1.5 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white text-xs font-bold shadow-xs hover:opacity-95 transition">
           Aaj Ka Page
         </button>
       </div>
 
-      <button id="nextPageBtn" type="button" onclick="flipPage(1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-amber-100 dark:hover:bg-stone-700 text-xs sm:text-sm font-semibold transition active:scale-95">
+      <button id="nextPageBtn" type="button" onclick="flipPage(1)" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-slate-100 to-rose-50 dark:from-slate-800 dark:to-slate-800 hover:from-rose-100 hover:to-amber-100 text-xs sm:text-sm font-bold text-rose-900 dark:text-rose-200 transition active:scale-95">
         <span>Agla Page</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-amber-800 dark:text-amber-400"></i>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-rose-600 dark:text-rose-400"></i>
       </button>
     </div>
 
-    <!-- 3D ROYAL LEATHER BOOK -->
+    <!-- INFOGRAPHIC 2-COLUMN CARD -->
     <div class="book-stage">
-      <div class="royal-leather p-2.5 sm:p-4 rounded-[28px] sm:rounded-[34px] relative">
-        <div class="gold-stitch rounded-[22px] sm:rounded-[26px] p-1 sm:p-1.5">
-          <!-- Silk Ribbon -->
-          <div class="silk-bookmark w-7 h-12 sm:h-14 absolute -top-1 right-10 sm:right-16 z-30 pointer-events-none flex items-start justify-center pt-1.5">
-            <span class="text-[10px] text-amber-200">✦</span>
-          </div>
+      <div class="p-1.5 sm:p-2 rounded-[32px] bg-gradient-to-br from-rose-500 via-amber-400 to-indigo-600 shadow-2xl">
+        <div id="bookPageCard" class="book-sheet infographic-frame rounded-[26px] overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
 
-          <div id="bookPageCard" class="book-sheet luxury-paper rounded-[18px] sm:rounded-[22px] border border-amber-900/25 dark:border-stone-700 relative overflow-hidden">
-            <div class="hidden lg:block book-gutter w-10 absolute top-0 bottom-0 left-[38%] -translate-x-1/2 z-10 pointer-events-none"></div>
+            <!-- LEFT COLUMN: COLORFUL INFOGRAPHIC PANEL -->
+            <div class="lg:col-span-5 p-5 sm:p-6 bg-gradient-to-b from-indigo-50/80 via-rose-50/50 to-amber-50/70 dark:from-slate-900/90 dark:via-indigo-950/50 dark:to-slate-900/90 border-b lg:border-b-0 lg:border-r border-indigo-200/60 dark:border-slate-800 flex flex-col justify-between gap-5">
+              <div class="space-y-4">
+                <!-- Status & Page Type -->
+                <div class="flex items-center justify-between gap-2">
+                  <span id="pageBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-xs">✨ Aaj Ka Page</span>
+                  <span id="pageSaveStatus" class="text-xs font-bold text-emerald-700 dark:text-emerald-400">● Ready</span>
+                </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
-              <!-- LEFT PAGE: DATE, WAX SEAL MOOD, POLAROIDS & STATS -->
-              <div class="lg:col-span-5 p-5 sm:p-7 lg:pr-8 border-b lg:border-b-0 lg:border-r border-amber-900/15 dark:border-stone-800 flex flex-col justify-between gap-5 bg-amber-50/35 dark:bg-stone-900/30">
-                <div class="space-y-5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span id="pageBadge" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-800 text-amber-100 shadow-2xs">✨ Aaj Ka Page</span>
-                    <span id="pageSaveStatus" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400">● Ready</span>
+                <!-- Hero Date Infographic Card -->
+                <div class="p-5 rounded-3xl bg-gradient-to-br from-indigo-600 via-fuchsia-600 to-rose-500 text-white shadow-lg space-y-3 relative overflow-hidden">
+                  <div class="flex items-start justify-between gap-2 relative z-10">
+                    <div>
+                      <div class="text-[10px] font-bold uppercase tracking-widest text-white/80">Tarikh / Date</div>
+                      <h2 id="prettyDateHeading" class="font-display text-2xl font-bold leading-snug mt-0.5">Today</h2>
+                    </div>
+                    <div id="waxSealBadge" class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-2xl shadow-md shrink-0" title="Today's Mood">🪶</div>
                   </div>
 
-                  <!-- Date & Wax Seal Card -->
-                  <div class="p-4 rounded-2xl bg-white/85 dark:bg-stone-900/85 border border-amber-900/15 dark:border-stone-800 shadow-xs space-y-3 relative">
-                    <div class="flex items-start justify-between gap-2">
-                      <div>
-                        <div class="text-[10px] font-bold uppercase tracking-widest text-amber-800/80 dark:text-amber-400">Tarikh / Date</div>
-                        <h2 id="prettyDateHeading" class="font-display text-2xl font-bold text-stone-900 dark:text-amber-50 leading-snug mt-0.5">Today</h2>
-                      </div>
-                      <div id="waxSealBadge" class="wax-seal w-11 h-11 rounded-full flex items-center justify-center text-lg text-amber-100 shrink-0" title="Today's Mood Seal">🪶</div>
-                    </div>
-
-                    <div class="pt-2 border-t border-amber-900/10 dark:border-stone-800 flex items-center justify-between gap-2">
-                      <span class="text-xs text-stone-500 font-medium">Mood Seal:</span>
-                      <div class="flex gap-1">
-                        <button type="button" onclick="setMoodSeal('🪶')" class="w-7 h-7 rounded-full hover:bg-amber-100 dark:hover:bg-stone-800 text-sm">🪶</button>
-                        <button type="button" onclick="setMoodSeal('☀️')" class="w-7 h-7 rounded-full hover:bg-amber-100 dark:hover:bg-stone-800 text-sm">☀️</button>
-                        <button type="button" onclick="setMoodSeal('💖')" class="w-7 h-7 rounded-full hover:bg-amber-100 dark:hover:bg-stone-800 text-sm">💖</button>
-                        <button type="button" onclick="setMoodSeal('🎓')" class="w-7 h-7 rounded-full hover:bg-amber-100 dark:hover:bg-stone-800 text-sm">🎓</button>
-                        <button type="button" onclick="setMoodSeal('🌙')" class="w-7 h-7 rounded-full hover:bg-amber-100 dark:hover:bg-stone-800 text-sm">🌙</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Memories & Photos -->
-                  <div id="memoriesPreviewSection" class="hidden space-y-2.5">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Yaadein & Photos</span>
-                      <span class="text-[11px] text-stone-400">Max 4</span>
-                    </div>
-                    <div id="polaroidGrid" class="grid grid-cols-2 gap-2.5 empty:hidden"></div>
-                  </div>
-
-                  <!-- Fountain Pen Ink & Font Controls -->
-                  <div class="p-3.5 rounded-2xl bg-white/85 dark:bg-stone-900/85 border border-amber-900/15 dark:border-stone-800 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Fountain Pen Ink</span>
-                      <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="setInkColor('#1c1917')" class="w-5 h-5 rounded-full bg-stone-900 border border-stone-300" title="Classic Black"></button>
-                        <button type="button" onclick="setInkColor('#1e3a8a')" class="w-5 h-5 rounded-full bg-blue-900 border border-blue-300" title="Royal Blue"></button>
-                        <button type="button" onclick="setInkColor('#7c2d12')" class="w-5 h-5 rounded-full bg-amber-900 border border-amber-300" title="Sepia Brown"></button>
-                        <button type="button" onclick="setInkColor('#881337')" class="w-5 h-5 rounded-full bg-rose-900 border border-rose-300" title="Crimson Ink"></button>
-                      </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 text-center pt-1">
-                      <div class="p-2 rounded-xl bg-stone-50 dark:bg-stone-800/70">
-                        <div id="infoWordStat" class="text-sm font-bold">0</div>
-                        <div class="text-[10px] text-stone-500">Words</div>
-                      </div>
-                      <div class="p-2 rounded-xl bg-stone-50 dark:bg-stone-800/70">
-                        <div id="infoMediaStat" class="text-sm font-bold">0</div>
-                        <div class="text-[10px] text-stone-500">Photos</div>
-                      </div>
+                  <div class="pt-2.5 border-t border-white/20 flex items-center justify-between gap-2 relative z-10">
+                    <span class="text-xs font-semibold text-white/90">Mood Stamp:</span>
+                    <div class="flex gap-1">
+                      <button type="button" onclick="setMoodSeal('🪶')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">🪶</button>
+                      <button type="button" onclick="setMoodSeal('☀️')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">☀️</button>
+                      <button type="button" onclick="setMoodSeal('💖')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">💖</button>
+                      <button type="button" onclick="setMoodSeal('🎓')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">🎓</button>
+                      <button type="button" onclick="setMoodSeal('🌙')" class="w-7 h-7 rounded-xl bg-white/15 hover:bg-white/30 text-sm transition">🌙</button>
                     </div>
                   </div>
                 </div>
+
+                <!-- Colorful Infographic KPI Stats -->
+                <div class="grid grid-cols-3 gap-2.5">
+                  <div class="p-3 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md text-center">
+                    <div class="text-[10px] font-bold uppercase opacity-85">Words</div>
+                    <div id="infoWordStat" class="text-xl font-extrabold mt-0.5">0</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md text-center">
+                    <div class="text-[10px] font-bold uppercase opacity-85">Read Time</div>
+                    <div id="infoReadStat" class="text-xl font-extrabold mt-0.5">0m</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md text-center">
+                    <div class="text-[10px] font-bold uppercase opacity-85">Photos</div>
+                    <div id="infoMediaStat" class="text-xl font-extrabold mt-0.5">0</div>
+                  </div>
+                </div>
+
+                <!-- Progress & Theme Infographic Box -->
+                <div class="p-4 rounded-2xl bg-white/90 dark:bg-slate-800/90 border border-indigo-200/70 dark:border-slate-700 shadow-xs space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daily Goal Progress</span>
+                    <span id="detectedThemeBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">📖 Classic</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                    <div id="infoProgressBar" class="h-full bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 6%"></div>
+                  </div>
+                  <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-700">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pen Ink Color</span>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" onclick="setInkColor('#1e293b')" class="w-5 h-5 rounded-full bg-slate-800 ring-2 ring-slate-300" title="Classic Slate"></button>
+                      <button type="button" onclick="setInkColor('#1d4ed8')" class="w-5 h-5 rounded-full bg-blue-700 ring-2 ring-blue-300" title="Royal Blue"></button>
+                      <button type="button" onclick="setInkColor('#be123c')" class="w-5 h-5 rounded-full bg-rose-700 ring-2 ring-rose-300" title="Crimson Rose"></button>
+                      <button type="button" onclick="setInkColor('#6d28d9')" class="w-5 h-5 rounded-full bg-violet-700 ring-2 ring-violet-300" title="Royal Violet"></button>
+                      <button type="button" onclick="setInkColor('#047857')" class="w-5 h-5 rounded-full bg-emerald-700 ring-2 ring-emerald-300" title="Emerald Ink"></button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Memories & Polaroids -->
+                <div id="memoriesPreviewSection" class="hidden space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Yaadein & Photos</span>
+                    <span class="text-[11px] text-slate-400">Max 4</span>
+                  </div>
+                  <div id="polaroidGrid" class="grid grid-cols-2 gap-2.5 empty:hidden"></div>
+                </div>
               </div>
+            </div>
 
-              <!-- RIGHT PAGE: RULED WRITING SHEET -->
-              <div class="lg:col-span-7 p-5 sm:p-7 lg:pl-10 flex flex-col justify-between gap-4 relative">
-                <div class="red-margin pl-4 sm:pl-5 flex-1 flex flex-col gap-3">
-                  <div class="pt-1 flex items-center gap-2">
-                    <input type="text" id="pageTitleInput" oninput="scheduleAutoSave()" placeholder="Aaj ka title likhein..." class="flex-1 min-w-0 bg-transparent border-b-2 border-amber-900/15 dark:border-stone-700 pb-2 font-display text-lg sm:text-2xl font-bold text-stone-900 dark:text-amber-50 placeholder:text-stone-400/80 focus:outline-none focus:border-amber-700" />
+            <!-- RIGHT COLUMN: COLORFUL RULED WRITING SHEET -->
+            <div class="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-4 bg-white/95 dark:bg-slate-900/95">
+              <div class="red-margin pl-4 sm:pl-5 flex-1 flex flex-col gap-3">
+                <div class="pt-1 flex items-center gap-2">
+                  <input type="text" id="pageTitleInput" oninput="scheduleAutoSave()" placeholder="Aaj ka title likhein..." class="flex-1 min-w-0 bg-transparent border-b-2 border-indigo-200 dark:border-slate-700 pb-2 font-display text-lg sm:text-2xl font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-rose-500" />
 
-                    <label class="w-9 h-9 flex items-center justify-center rounded-xl bg-amber-100 dark:bg-stone-800 hover:bg-amber-200 border border-amber-800/25 text-amber-900 dark:text-amber-200 cursor-pointer transition shrink-0" title="Photo Lagayein">
-                      <i data-lucide="camera" class="w-4 h-4"></i>
-                      <input type="file" accept="image/*" multiple class="hidden" onchange="handlePagePhotos(event)" />
-                    </label>
+                  <label class="w-10 h-10 flex items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 text-white shadow-md cursor-pointer hover:opacity-90 transition shrink-0" title="Photo Lagayein">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                    <input type="file" accept="image/*" multiple class="hidden" onchange="handlePagePhotos(event)" />
+                  </label>
+                </div>
+
+                <textarea id="pageBodyInput" oninput="scheduleAutoSave()" rows="13" placeholder="Priya Diary,&#10;Aaj din bhar kya hua, kaisa mehsoos kiya—yahan likhein..." class="ruled-lines font-serif flex-1 w-full bg-transparent text-base sm:text-[17px] text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none resize-y min-h-[360px]"></textarea>
+
+                <div class="pt-3 border-t border-indigo-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <span id="wordCountLabel" class="font-semibold">0 words</span>
+                    <span>•</span>
+                    <button type="button" onclick="togglePaperFont()" class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">
+                      ✒️ Font: <span id="fontStyleLabel">Classic</span>
+                    </button>
                   </div>
 
-                  <textarea id="pageBodyInput" oninput="scheduleAutoSave()" rows="13" placeholder="Priya Diary,&#10;Aaj din bhar kya hua, kaisa mehsoos kiya—yahan likhein..." class="ruled-lines font-serif flex-1 w-full bg-transparent text-base sm:text-[17px] text-stone-800 dark:text-stone-100 placeholder:text-stone-400/70 focus:outline-none resize-y min-h-[360px]"></textarea>
-
-                  <div class="pt-3 border-t border-amber-900/15 dark:border-stone-800 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 text-xs text-stone-500">
-                      <span id="wordCountLabel" class="font-medium">0 words</span>
-                      <span>•</span>
-                      <button type="button" onclick="togglePaperFont()" class="text-amber-800 dark:text-amber-300 font-semibold hover:underline">
-                        ✒️ Font: <span id="fontStyleLabel">Classic</span>
-                      </button>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                      <select id="pageFolderSelect" onchange="scheduleAutoSave()" class="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-stone-800 border border-amber-800/20 dark:border-stone-700 text-xs font-semibold">
-                        <option value="Daily Diary">📔 Daily Diary</option>
-                        <option value="College & Study">🎓 College & Study</option>
-                        <option value="Personal Yaadein">💖 Personal Yaadein</option>
-                      </select>
-                      <button type="button" onclick="saveCurrentPageNow(true)" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition">Save ✓</button>
-                    </div>
+                  <div class="flex items-center gap-2">
+                    <select id="pageFolderSelect" onchange="scheduleAutoSave()" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-xs font-bold text-indigo-900 dark:text-indigo-200">
+                      <option value="Daily Diary">📔 Daily Diary</option>
+                      <option value="College & Study">🎓 College & Study</option>
+                      <option value="Personal Yaadein">💖 Personal Yaadein</option>
+                    </select>
+                    <button type="button" onclick="saveCurrentPageNow(true)" class="text-xs font-bold px-4 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white shadow-md transition">Save ✓</button>
                   </div>
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -405,13 +381,13 @@
 
   <!-- ==================== DRAWER: PURANE PAGES ==================== -->
   <div id="foldersDrawer" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex justify-end">
-    <div class="bg-[#fffdf6] dark:bg-stone-900 w-full max-w-md h-full shadow-2xl border-l border-stone-300 dark:border-stone-800 flex flex-col">
-      <div class="p-4 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
-        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="folder-open" class="w-5 h-5 text-amber-700"></i><span>Purane Pages</span></h3>
-        <button type="button" onclick="closeFoldersDrawer()" class="p-2 rounded-xl hover:bg-stone-200/70 dark:hover:bg-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-gradient-to-r from-rose-500/10 to-indigo-500/10">
+        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="folder-open" class="w-5 h-5 text-amber-600"></i><span>Purane Pages</span></h3>
+        <button type="button" onclick="closeFoldersDrawer()" class="p-2 rounded-xl hover:bg-slate-200/70 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="p-4 border-b border-stone-200 dark:border-stone-800">
-        <input type="text" id="drawerSearchInput" oninput="renderFoldersDrawerList()" placeholder="Search purane pages..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-700 text-xs focus:outline-none" />
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800">
+        <input type="text" id="drawerSearchInput" oninput="renderFoldersDrawerList()" placeholder="Search purane pages..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs focus:outline-none" />
       </div>
       <div id="drawerPagesList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
     </div>
@@ -419,23 +395,23 @@
 
   <!-- ==================== AUTH, BACKUP, SETTINGS, LIGHTBOX MODALS ==================== -->
   <div id="authModal" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="cloud" class="w-5 h-5 text-sky-600"></i><span>Cloud Account & Sync</span></h3>
-        <button type="button" onclick="closeModal('authModal')" class="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('authModal')" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="authModalContent" class="space-y-3 text-sm"></div>
     </div>
   </div>
 
   <div id="backupModal" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="hard-drive" class="w-5 h-5 text-emerald-600"></i><span>USB Backup & Restore</span></h3>
-        <button type="button" onclick="closeModal('backupModal')" class="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('backupModal')" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-2.5">
-        <button type="button" onclick="exportFullUSBBackup()" class="w-full p-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-between"><span>Download Full Backup (.JSON)</span><span>→</span></button>
+        <button type="button" onclick="exportFullUSBBackup()" class="w-full p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-semibold text-xs flex items-center justify-between"><span>Download Full Backup (.JSON)</span><span>→</span></button>
         <label class="w-full p-3.5 rounded-2xl border-2 border-dashed border-amber-500 text-amber-800 dark:text-amber-300 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer">
           <i data-lucide="upload" class="w-4 h-4"></i><span>Restore Backup (.JSON)</span>
           <input type="file" accept=".json,application/json" class="hidden" onchange="restoreFromUSBBackup(event)" />
@@ -445,16 +421,16 @@
   </div>
 
   <div id="settingsModal" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="lock" class="w-5 h-5 text-amber-600"></i><span>4-Digit Diary PIN</span></h3>
-        <button type="button" onclick="closeModal('settingsModal')" class="p-1.5 rounded-xl hover:bg-stone-100 dark:hover:bg-stone-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="lock" class="w-5 h-5 text-rose-600"></i><span>4-Digit Diary PIN</span></h3>
+        <button type="button" onclick="closeModal('settingsModal')" class="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800 space-y-2.5">
-        <div class="flex items-center justify-between"><span class="text-xs font-bold">PIN Lock Status</span><span id="pinBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200 dark:bg-stone-700">Off</span></div>
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between"><span class="text-xs font-bold">PIN Lock Status</span><span id="pinBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700">Off</span></div>
         <div class="flex gap-2">
-          <input type="password" id="pinSetupInput" maxlength="4" inputmode="numeric" placeholder="4-digit PIN" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm tracking-widest" />
-          <button type="button" onclick="savePinLock()" class="px-4 py-2 rounded-xl bg-amber-700 text-white text-xs font-semibold">Set PIN</button>
+          <input type="password" id="pinSetupInput" maxlength="4" inputmode="numeric" placeholder="4-digit PIN" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm tracking-widest" />
+          <button type="button" onclick="savePinLock()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Set PIN</button>
         </div>
         <button id="deletePinBtn" type="button" onclick="clearPinLock()" class="hidden text-xs text-red-500 hover:underline">Remove PIN</button>
       </div>
@@ -478,15 +454,16 @@
       setPersistence,
       browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const appId = 'bishu-meri-diary-book';
     let activeDbId = "(default)";
     const getFirestoreRestBase = (dbId = activeDbId) => `https://firestore.googleapis.com/v1/projects/meri-dairy-1220a/databases/${dbId}/documents`;
 
-    const appId = 'bishu-meri-diary-book';
     const STORAGE_PAGES_PREFIX = 'meri_diary_royal_pages_';
     const STORAGE_PIN_KEY = 'meri_diary_pin_v2';
     const STORAGE_THEME_KEY = 'meri_diary_theme_v2';
 
-    let app = null, auth = null, db = null;
+    let app = null, auth = null;
     let currentUser = null, handledAuthUid = null, unsubscribePages = null;
     let pagesMap = new Map();
     let activePageKey = getTodayDateString();
@@ -556,7 +533,6 @@
         };
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
-        db = true;
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
         try {
@@ -640,7 +616,7 @@
       const banner = document.getElementById('cloudErrorBanner');
       const textEl = document.getElementById('cloudErrorText');
       if (banner && textEl) {
-        textEl.textContent = `⚠️ Database Error (${lastCloudError}): Firebase Console → Firestore Database → Rules publish karein.`;
+        textEl.textContent = `⚠️ Database Error (${lastCloudError})`;
         banner.classList.remove('hidden');
       }
     }
@@ -704,14 +680,21 @@
 
     async function restFetchAllPages(uid) {
       const token = await auth.currentUser.getIdToken();
-      let res = await fetch(`${getFirestoreRestBase(activeDbId)}/artifacts/${appId}/users/${uid}/book_pages?pageSize=300`, {
-        method: 'GET',
-        headers: { 'Authorization': `Bearer ${token}` }
+      const queryBody = JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: "book_pages" }]
+        }
+      });
+      let res = await fetch(`${getFirestoreRestBase(activeDbId)}/artifacts/${appId}/users/${uid}:runQuery`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: queryBody
       });
       if (res.status === 404 && activeDbId === "(default)") {
-        const res2 = await fetch(`${getFirestoreRestBase("default")}/artifacts/${appId}/users/${uid}/book_pages?pageSize=300`, {
-          method: 'GET',
-          headers: { 'Authorization': `Bearer ${token}` }
+        const res2 = await fetch(`${getFirestoreRestBase("default")}/artifacts/${appId}/users/${uid}:runQuery`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: queryBody
         });
         if (res2.ok) { activeDbId = "default"; res = res2; }
       }
@@ -721,16 +704,18 @@
       }
       const data = await res.json();
       const list = [];
-      for (const docItem of (data.documents || [])) {
-        const docId = docItem.name.split('/').pop();
-        list.push({ id: docId, ...fromFirestoreFields(docItem.fields) });
+      for (const row of (Array.isArray(data) ? data : [])) {
+        if (row.document && row.document.fields) {
+          const docId = row.document.name.split('/').pop();
+          list.push({ id: docId, ...fromFirestoreFields(row.document.fields) });
+        }
       }
       return list;
     }
 
     function subscribeToPagesCollection(uid) {
       if (!uid) return;
-      if (unsubscribePages) { clearInterval(unsubscribePages); unsubscribePages = null; }
+      if (unsubscribePages) { unsubscribePages(); unsubscribePages = null; }
       manualCloudSyncNow(true);
       const timer = setInterval(() => {
         if (currentUser && document.visibilityState === 'visible') {
@@ -740,7 +725,7 @@
       unsubscribePages = () => clearInterval(timer);
     }
 
-    async function pullCloudUpdatesOnly(silent = true) {
+    async function pullCloudUpdatesOnly() {
       if (!currentUser || !auth?.currentUser) return;
       try {
         const docs = await restFetchAllPages(currentUser.uid);
@@ -848,7 +833,6 @@
       } catch (e) {}
     }
 
-    // ==================== STRICT DATE LOCK: NEVER OPEN FUTURE DATES ====================
     window.flipPage = (direction) => {
       saveCurrentPageNow(false);
       const todayStr = getTodayDateString();
@@ -989,7 +973,7 @@
       persistOfflineData();
       updateDrawerCount();
 
-      if (db && currentUser && auth?.currentUser) {
+      if (currentUser && auth?.currentUser) {
         if (new Blob([JSON.stringify(pageObj)]).size > 950000) {
           document.getElementById('pageSaveStatus').textContent = '⚠️ Photo > 1MB';
           showToast('Photos badi hain (1MB limit), kam karein.', 'error');
@@ -1003,9 +987,9 @@
           updateSyncIndicator('synced');
           if (showAlert) showToast('Page database mein save ho gaya!', 'success');
         } catch (err) {
-          document.getElementById('pageSaveStatus').textContent = `⚠️ Error (${err.code || 'failed'})`;
+          document.getElementById('pageSaveStatus').textContent = `⚠️ Error`;
           showCloudError(err);
-          if (showAlert) showToast(`Save Error: ${err.code || err.message}`, 'error');
+          if (showAlert) showToast(`Save Error: ${err.message}`, 'error');
         }
       } else {
         document.getElementById('pageSaveStatus').textContent = '● Device Only';
@@ -1029,10 +1013,24 @@
 
     function updateWordCount() {
       const text = document.getElementById('pageBodyInput').value.trim();
+      const title = document.getElementById('pageTitleInput').value.trim();
+      const combined = `${title} ${text}`.toLowerCase();
       const count = text ? text.split(/\s+/).length : 0;
+      const readMins = Math.max(count > 0 ? 1 : 0, Math.ceil(count / 180));
+
       document.getElementById('wordCountLabel').textContent = `${count} word${count === 1 ? '' : 's'}`;
       document.getElementById('infoWordStat').textContent = count;
+      document.getElementById('infoReadStat').textContent = `${readMins}m`;
       document.getElementById('infoMediaStat').textContent = currentPhotos.length;
+      document.getElementById('infoProgressBar').style.width = `${Math.min(100, Math.max(6, Math.round((count / 150) * 100)))}%`;
+
+      const themeBadge = document.getElementById('detectedThemeBadge');
+      if (/(study|college|exam|class|padhai|book|code|laptop|project|note)/.test(combined)) themeBadge.textContent = '🎓 Study & Focus';
+      else if (/(happy|khush|badminton|match|win|jeeta|maza|party|celebrate|smile|best)/.test(combined)) themeBadge.textContent = '☀️ Happy & Energy';
+      else if (/(barish|rain|safar|travel|nature|park|ganga|trip|morning|subah|phool)/.test(combined)) themeBadge.textContent = '🌿 Nature & Safar';
+      else if (/(love|pyaar|dil|family|maa|papa|dost|friend|yaad|miss|heart)/.test(combined)) themeBadge.textContent = '💖 Yaadein & Dil';
+      else if (/(raat|night|sapna|dream|neend|chand|stars|soch|shanti)/.test(combined)) themeBadge.textContent = '🌙 Raat & Khayal';
+      else themeBadge.textContent = '📖 Classic';
     }
 
     window.handlePagePhotos = async (event) => {
@@ -1059,9 +1057,9 @@
       else sec?.classList.remove('hidden');
       const tilts = ['-rotate-1', 'rotate-1', 'rotate-1', '-rotate-1'];
       grid.innerHTML = currentPhotos.map((src, idx) => `
-        <div class="polaroid relative bg-white dark:bg-stone-800 p-2 pb-3 rounded-xl shadow-md border border-stone-200 dark:border-stone-700 ${tilts[idx % tilts.length]}">
+        <div class="polaroid relative bg-white dark:bg-slate-800 p-2 pb-3 rounded-xl shadow-md border border-indigo-200 dark:border-slate-700 ${tilts[idx % tilts.length]}">
           <img src="${src}" alt="Memory ${idx + 1}" onclick="openLightbox('${src}')" class="w-full h-24 object-cover rounded-lg cursor-zoom-in" />
-          <button type="button" onclick="removePagePhoto(${idx})" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold shadow-md flex items-center justify-center">✕</button>
+          <button type="button" onclick="removePagePhoto(${idx})" class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold shadow-md flex items-center justify-center">✕</button>
         </div>
       `).join('');
     }
@@ -1098,15 +1096,15 @@
       let items = Array.from(pagesMap.values()).filter((p) => !p.date || p.date <= todayStr);
       if (query) items = items.filter((p) => (p.title || '').toLowerCase().includes(query) || (p.content || '').toLowerCase().includes(query) || (p.date || '').includes(query));
       items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      if (items.length === 0) { listEl.innerHTML = `<div class="text-center py-12 text-xs text-stone-500">Koi saved page nahi mila.</div>`; return; }
+      if (items.length === 0) { listEl.innerHTML = `<div class="text-center py-12 text-xs text-slate-500">Koi saved page nahi mila.</div>`; return; }
       listEl.innerHTML = items.map((p) => `
-        <div onclick="openPageFromDrawer('${escapeHtml(p.id)}')" class="p-3.5 rounded-2xl border cursor-pointer transition ${p.id === activePageKey ? 'bg-amber-100/80 dark:bg-amber-950/50 border-amber-500' : 'bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-800 hover:border-amber-400'}">
-          <div class="flex items-center justify-between text-[11px] font-bold text-amber-800 dark:text-amber-300 mb-1">
+        <div onclick="openPageFromDrawer('${escapeHtml(p.id)}')" class="p-3.5 rounded-2xl border cursor-pointer transition ${p.id === activePageKey ? 'bg-indigo-50 dark:bg-indigo-950/50 border-indigo-500' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-rose-400'}">
+          <div class="flex items-center justify-between text-[11px] font-bold text-indigo-700 dark:text-indigo-300 mb-1">
             <span>${formatLongIndianDate(p.date || todayStr)}</span>
             <span>${escapeHtml(p.mood || '🪶')}</span>
           </div>
           <div class="font-bold text-sm truncate">${escapeHtml(p.title || 'Diary Page')}</div>
-          <p class="text-xs text-stone-500 line-clamp-2 mt-0.5">${escapeHtml(p.content || '')}</p>
+          <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${escapeHtml(p.content || '')}</p>
         </div>
       `).join('');
     };
@@ -1143,17 +1141,18 @@
       const box = document.getElementById('authModalContent');
       if (currentUser && !currentUser.isAnonymous) {
         const errHtml = lastCloudError
-          ? `<div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 text-xs text-red-800 dark:text-red-200 font-semibold">❌ Cloud Error: ${escapeHtml(lastCloudError)}<br/><span class="font-normal">Firebase Console → Firestore Database → Rules publish karein.</span></div>`
+          ? `<div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-300 text-xs text-red-800 dark:text-red-200 font-semibold">❌ Cloud Error: ${escapeHtml(lastCloudError)}</div>`
           : `<div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 text-xs text-sky-900 dark:text-sky-200">✓ Server Connected • Cloud Pages: <strong>${cloudPagesCount}</strong> • Local Pages: <strong>${pagesMap.size}</strong></div>`;
         box.innerHTML = `
           <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200">
             <div class="font-bold text-emerald-800 dark:text-emerald-300">✓ Google Account Connected</div>
             <div class="text-xs mt-1 font-semibold">${escapeHtml(currentUser.email || '')}</div>
-            <div class="text-[10px] text-stone-500 mt-1 break-all">UID: ${escapeHtml(currentUser.uid)}</div><div class="text-[10px] text-stone-500">Project: meri-dairy-1220a</div>
+            <div class="text-[10px] text-slate-500 mt-1 break-all">UID: ${escapeHtml(currentUser.uid)}</div>
+            <div class="text-[10px] text-slate-500">Project: meri-dairy-1220a</div>
           </div>
           ${errHtml}
-          <button type="button" onclick="manualCloudSyncNow(false)" class="w-full py-2.5 rounded-xl bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700">🔄 Sync Now (Phone ↔ Laptop)</button>
-          <button type="button" onclick="handleGoogleLogout()" class="w-full py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">Sign Out</button>`;
+          <button type="button" onclick="manualCloudSyncNow(false)" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-semibold hover:opacity-95">🔄 Sync Now (Phone ↔ Laptop)</button>
+          <button type="button" onclick="handleGoogleLogout()" class="w-full py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">Sign Out</button>`;
       } else {
         box.innerHTML = `<button type="button" onclick="handleGoogleLogin()" class="w-full py-3 rounded-2xl bg-sky-600 text-white font-semibold text-xs">Connect Google Account</button>`;
       }
@@ -1169,7 +1168,7 @@
       const dot = document.getElementById('syncDot');
       const lbl = document.getElementById('syncStatusLabel');
       if (dot) dot.className = 'w-2 h-2 rounded-full shrink-0 ' + (state === 'synced' ? 'bg-emerald-500' : state === 'syncing' ? 'bg-sky-500 animate-pulse' : state === 'error' ? 'bg-red-500' : 'bg-amber-500');
-      if (lbl) lbl.textContent = state === 'synced' ? `Cloud Synced (${currentUser?.email || ''})` : state === 'syncing' ? 'Syncing...' : state === 'error' ? `Sync Error (${lastCloudError})` : 'By Vishwajeet';
+      if (lbl) lbl.textContent = state === 'synced' ? `Cloud Synced (${currentUser?.email || ''})` : state === 'syncing' ? 'Syncing...' : state === 'error' ? `Sync Error` : 'By Vishwajeet';
     }
 
     window.toggleThreeDotMenu = (e) => { if (e) e.stopPropagation(); document.getElementById('threeDotDropdown')?.classList.toggle('hidden'); };
@@ -1226,7 +1225,7 @@
         if (localStorage.getItem(STORAGE_THEME_KEY) === 'dark') {
           document.documentElement.classList.add('dark');
           const lbl = document.getElementById('themeMenuLabel');
-          if (lbl) lbl.textContent = 'Light Paper Mode';
+          if (lbl) lbl.textContent = 'Light Mode';
         }
       } catch (e) {}
     }
@@ -1234,7 +1233,7 @@
       const isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
       const lbl = document.getElementById('themeMenuLabel');
-      if (lbl) lbl.textContent = isDark ? 'Light Paper Mode' : 'Dark Paper Mode';
+      if (lbl) lbl.textContent = isDark ? 'Light Mode' : 'Dark Mode';
     };
 
     function formatLongIndianDate(dateStr) {
@@ -1252,7 +1251,7 @@
     function showToast(msg, type = 'info') {
       const box = document.getElementById('toastBox');
       if (!box) return;
-      const colors = type === 'success' ? 'bg-emerald-800 text-white border-emerald-600' : type === 'error' ? 'bg-red-800 text-white border-red-600' : 'bg-stone-900 text-amber-100 border-amber-700/60';
+      const colors = type === 'success' ? 'bg-emerald-700 text-white border-emerald-500' : type === 'error' ? 'bg-rose-700 text-white border-rose-500' : 'bg-slate-900 text-white border-indigo-500';
       const el = document.createElement('div');
       el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold transition-all ${colors}`;
       el.textContent = msg;
