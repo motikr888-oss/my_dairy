@@ -478,15 +478,7 @@
       setPersistence,
       browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      initializeFirestore,
-      collection,
-      doc,
-      setDoc,
-      getDocsFromServer,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    const FIRESTORE_REST_BASE = "https://firestore.googleapis.com/v1/projects/meri-dairy-1220a/databases/(default)/documents";
 
     const appId = 'bishu-meri-diary-book';
     const STORAGE_PAGES_PREFIX = 'meri_diary_royal_pages_';
@@ -563,11 +555,7 @@
         };
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
-        try {
-          db = initializeFirestore(app, { experimentalForceLongPolling: true });
-        } catch (e) {
-          db = getFirestore(app);
-        }
+        db = true;
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
         try {
@@ -661,41 +649,105 @@
       document.getElementById('cloudErrorBanner')?.classList.add('hidden');
     }
 
-    function subscribeToPagesCollection(uid) {
-      if (!db || !uid) return;
-      if (unsubscribePages) unsubscribePages();
-      updateSyncIndicator('syncing');
-
-      const colRef = collection(db, 'artifacts', appId, 'users', uid, 'book_pages');
-      unsubscribePages = onSnapshot(colRef, async (snapshot) => {
-        clearCloudError();
-        if (snapshot.metadata.hasPendingWrites) {
-          updateSyncIndicator('syncing');
-          return;
+    function toFirestoreFields(obj) {
+      const fields = {};
+      for (const [k, v] of Object.entries(obj)) {
+        if (Array.isArray(v)) {
+          fields[k] = { arrayValue: { values: v.map((item) => ({ stringValue: String(item) })) } };
+        } else if (typeof v === 'boolean') {
+          fields[k] = { booleanValue: v };
+        } else if (typeof v === 'number') {
+          fields[k] = { doubleValue: v };
+        } else if (v !== undefined && v !== null) {
+          fields[k] = { stringValue: String(v) };
         }
-        cloudPagesCount = snapshot.size;
-        const cloudIds = new Set();
+      }
+      return fields;
+    }
+
+    function fromFirestoreFields(fields = {}) {
+      const obj = {};
+      for (const [k, val] of Object.entries(fields)) {
+        if ('stringValue' in val) obj[k] = val.stringValue;
+        else if ('booleanValue' in val) obj[k] = val.booleanValue;
+        else if ('doubleValue' in val) obj[k] = val.doubleValue;
+        else if ('integerValue' in val) obj[k] = Number(val.integerValue);
+        else if ('arrayValue' in val) {
+          obj[k] = (val.arrayValue?.values || []).map((x) => x.stringValue ?? '');
+        }
+      }
+      return obj;
+    }
+
+    async function restSavePage(uid, pageId, pageObj) {
+      const token = await auth.currentUser.getIdToken();
+      const url = `${FIRESTORE_REST_BASE}/artifacts/${appId}/users/${uid}/book_pages/${encodeURIComponent(pageId)}`;
+      const res = await fetch(url, {
+        method: 'PATCH',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ fields: toFirestoreFields(pageObj) })
+      });
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson?.error?.status || `HTTP_${res.status}`);
+      }
+    }
+
+    async function restFetchAllPages(uid) {
+      const token = await auth.currentUser.getIdToken();
+      const url = `${FIRESTORE_REST_BASE}/artifacts/${appId}/users/${uid}/book_pages?pageSize=300`;
+      const res = await fetch(url, {
+        method: 'GET',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson?.error?.status || `HTTP_${res.status}`);
+      }
+      const data = await res.json();
+      const list = [];
+      for (const docItem of (data.documents || [])) {
+        const docId = docItem.name.split('/').pop();
+        list.push({ id: docId, ...fromFirestoreFields(docItem.fields) });
+      }
+      return list;
+    }
+
+    function subscribeToPagesCollection(uid) {
+      if (!uid) return;
+      if (unsubscribePages) { clearInterval(unsubscribePages); unsubscribePages = null; }
+      manualCloudSyncNow(true);
+      const timer = setInterval(() => {
+        if (currentUser && document.visibilityState === 'visible') {
+          pullCloudUpdatesOnly(true);
+        }
+      }, 5000);
+      unsubscribePages = () => clearInterval(timer);
+    }
+
+    async function pullCloudUpdatesOnly(silent = true) {
+      if (!currentUser || !auth?.currentUser) return;
+      try {
+        const docs = await restFetchAllPages(currentUser.uid);
+        clearCloudError();
+        cloudPagesCount = docs.length;
         let hasNewerCloudUpdate = false;
 
-        snapshot.forEach((d) => {
-          const cloudPage = { id: d.id, ...d.data() };
-          cloudIds.add(d.id);
-          const localPage = pagesMap.get(d.id);
+        for (const cloudPage of docs) {
+          const localPage = pagesMap.get(cloudPage.id);
           const cloudTime = Date.parse(cloudPage.updatedAt || 0) || 0;
           const localTime = Date.parse(localPage?.updatedAt || 0) || 0;
           if (!localPage || cloudTime > localTime) {
-            pagesMap.set(d.id, cloudPage);
-            if (d.id === activePageKey) hasNewerCloudUpdate = true;
+            pagesMap.set(cloudPage.id, cloudPage);
+            if (cloudPage.id === activePageKey) hasNewerCloudUpdate = true;
           }
-        });
+        }
 
         persistOfflineData();
         updateDrawerCount();
-
-        if (!initialCloudMergeDone) {
-          initialCloudMergeDone = true;
-          await pushUnsyncedLocalPagesToCloud(cloudIds);
-        }
 
         const activeEl = document.activeElement;
         const isTyping = activeEl === document.getElementById('pageBodyInput') || activeEl === document.getElementById('pageTitleInput');
@@ -708,9 +760,9 @@
           }
         }
         updateSyncIndicator('synced');
-      }, (err) => {
+      } catch (err) {
         showCloudError(err);
-      });
+      }
     }
 
     window.applyPendingCloudUpdate = () => {
@@ -720,27 +772,28 @@
     };
 
     window.manualCloudSyncNow = async (silent = false) => {
-      if (!db || !currentUser || !auth?.currentUser) {
+      if (!currentUser || !auth?.currentUser) {
         if (!silent) showToast('Pehle Google Login karein.', 'error');
         return;
       }
       updateSyncIndicator('syncing');
       try {
         await saveCurrentPageNow(false);
-        const colRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages');
-        const snap = await getDocsFromServer(colRef);
+        const docs = await restFetchAllPages(currentUser.uid);
         clearCloudError();
-        cloudPagesCount = snap.size;
+        cloudPagesCount = docs.length;
         const cloudIds = new Set();
-        snap.forEach((d) => {
-          const cloudPage = { id: d.id, ...d.data() };
-          cloudIds.add(d.id);
-          const localPage = pagesMap.get(d.id);
+
+        for (const cloudPage of docs) {
+          cloudIds.add(cloudPage.id);
+          const localPage = pagesMap.get(cloudPage.id);
           if (!localPage || (Date.parse(cloudPage.updatedAt || 0) || 0) > (Date.parse(localPage.updatedAt || 0) || 0)) {
-            pagesMap.set(d.id, cloudPage);
+            pagesMap.set(cloudPage.id, cloudPage);
           }
-        });
+        }
+
         await pushUnsyncedLocalPagesToCloud(cloudIds);
+        if (!initialCloudMergeDone) initialCloudMergeDone = true;
         persistOfflineData();
         updateDrawerCount();
         const activeEl = document.activeElement;
@@ -751,17 +804,17 @@
         if (!silent) showToast(`Sync complete! Cloud mein ${cloudPagesCount} pages hain.`, 'success');
       } catch (err) {
         showCloudError(err);
-        if (!silent) showToast(`Sync error: ${err.code || err.message}`, 'error');
+        if (!silent) showToast(`Sync error: ${err.message}`, 'error');
       }
     };
 
     async function pushUnsyncedLocalPagesToCloud(knownCloudIds = null) {
-      if (!db || !currentUser || !auth?.currentUser) return;
+      if (!currentUser || !auth?.currentUser) return;
       for (const [id, pObj] of pagesMap.entries()) {
         if (knownCloudIds && knownCloudIds.has(id)) continue;
         try {
           if (new Blob([JSON.stringify(pObj)]).size > 950000) continue;
-          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', id), pObj, { merge: true });
+          await restSavePage(currentUser.uid, id, pObj);
         } catch (err) {
           showCloudError(err);
         }
@@ -932,10 +985,7 @@
         }
         try {
           updateSyncIndicator('syncing');
-          await Promise.race([
-            setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', activePageKey), pageObj, { merge: true }),
-            new Promise((_, rej) => setTimeout(() => rej(new Error('server-timeout')), 10000))
-          ]);
+          await restSavePage(currentUser.uid, activePageKey, pageObj);
           clearCloudError();
           document.getElementById('pageSaveStatus').textContent = '✓ Cloud Synced';
           updateSyncIndicator('synced');
@@ -1070,7 +1120,7 @@
         for (const p of list) {
           if (!p.id) continue;
           pagesMap.set(p.id, p);
-          if (db && currentUser && auth?.currentUser) await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', p.id), p, { merge: true });
+          if (currentUser && auth?.currentUser) await restSavePage(currentUser.uid, p.id, p);
         }
         persistOfflineData(); updateDrawerCount(); loadPageIntoEditor(activePageKey); closeModal('backupModal');
         showToast(`${list.length} pages restore ho gaye!`, 'success');
