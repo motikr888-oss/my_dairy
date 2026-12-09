@@ -480,6 +480,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
+      initializeFirestore,
       collection,
       doc,
       setDoc,
@@ -562,7 +563,11 @@
         };
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
-        db = getFirestore(app);
+        try {
+          db = initializeFirestore(app, { experimentalForceLongPolling: true });
+        } catch (e) {
+          db = getFirestore(app);
+        }
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
         try {
@@ -664,6 +669,10 @@
       const colRef = collection(db, 'artifacts', appId, 'users', uid, 'book_pages');
       unsubscribePages = onSnapshot(colRef, async (snapshot) => {
         clearCloudError();
+        if (snapshot.metadata.hasPendingWrites) {
+          updateSyncIndicator('syncing');
+          return;
+        }
         cloudPagesCount = snapshot.size;
         const cloudIds = new Set();
         let hasNewerCloudUpdate = false;
@@ -923,7 +932,10 @@
         }
         try {
           updateSyncIndicator('syncing');
-          await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', activePageKey), pageObj, { merge: true });
+          await Promise.race([
+            setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'book_pages', activePageKey), pageObj, { merge: true }),
+            new Promise((_, rej) => setTimeout(() => rej(new Error('server-timeout')), 10000))
+          ]);
           clearCloudError();
           document.getElementById('pageSaveStatus').textContent = '✓ Cloud Synced';
           updateSyncIndicator('synced');
