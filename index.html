@@ -346,13 +346,20 @@
                   <span id="pageBadge" class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-amber-700 to-rose-600 text-white shadow-xs">✨ Aaj Ka Page</span>
                   <span id="pageSaveStatus" class="text-xs font-bold text-emerald-700 dark:text-emerald-400">● Ready</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 hidden sm:inline">Pen Ink:</span>
-                  <button type="button" onclick="setInkColor('#1e293b')" class="w-5 h-5 rounded-full bg-slate-800 ring-2 ring-slate-300 hover:scale-110 transition" title="Classic Slate"></button>
-                  <button type="button" onclick="setInkColor('#1d4ed8')" class="w-5 h-5 rounded-full bg-blue-700 ring-2 ring-blue-300 hover:scale-110 transition" title="Royal Blue"></button>
-                  <button type="button" onclick="setInkColor('#be123c')" class="w-5 h-5 rounded-full bg-rose-700 ring-2 ring-rose-300 hover:scale-110 transition" title="Crimson Rose"></button>
-                  <button type="button" onclick="setInkColor('#6d28d9')" class="w-5 h-5 rounded-full bg-violet-700 ring-2 ring-violet-300 hover:scale-110 transition" title="Royal Violet"></button>
-                  <button type="button" onclick="setInkColor('#047857')" class="w-5 h-5 rounded-full bg-emerald-700 ring-2 ring-emerald-300 hover:scale-110 transition" title="Emerald Ink"></button>
+                <div class="flex flex-wrap items-center gap-2">
+                  <div class="flex items-center gap-1 bg-white/85 dark:bg-slate-800/85 px-1.5 py-0.5 rounded-xl border border-amber-200/80 dark:border-slate-700" title="Font Size (Select text ya aage likhne par)">
+                    <button type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(-2)" class="w-6 h-6 rounded-lg bg-amber-100 hover:bg-amber-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-amber-900 dark:text-amber-200 text-xs font-extrabold transition active:scale-90" title="Font Chhota Karein">A-</button>
+                    <span id="fontSizeLabel" class="text-[11px] font-bold text-slate-700 dark:text-slate-200 min-w-[30px] text-center">17px</span>
+                    <button type="button" onmousedown="event.preventDefault()" onclick="changeFontSize(2)" class="w-6 h-6 rounded-lg bg-rose-100 hover:bg-rose-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-rose-900 dark:text-rose-200 text-xs font-extrabold transition active:scale-90" title="Font Bada Karein">A+</button>
+                  </div>
+                  <div id="inkColorBar" class="flex items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 hidden sm:inline">Pen Ink:</span>
+                    <button type="button" data-ink="#1e293b" onmousedown="event.preventDefault()" onclick="setInkColor('#1e293b')" class="w-5 h-5 rounded-full bg-slate-800 ring-2 ring-slate-300 hover:scale-110 transition" title="Classic Slate"></button>
+                    <button type="button" data-ink="#1d4ed8" onmousedown="event.preventDefault()" onclick="setInkColor('#1d4ed8')" class="w-5 h-5 rounded-full bg-blue-700 ring-2 ring-blue-300 hover:scale-110 transition" title="Royal Blue"></button>
+                    <button type="button" data-ink="#be123c" onmousedown="event.preventDefault()" onclick="setInkColor('#be123c')" class="w-5 h-5 rounded-full bg-rose-700 ring-2 ring-rose-300 hover:scale-110 transition" title="Crimson Rose"></button>
+                    <button type="button" data-ink="#6d28d9" onmousedown="event.preventDefault()" onclick="setInkColor('#6d28d9')" class="w-5 h-5 rounded-full bg-violet-700 ring-2 ring-violet-300 hover:scale-110 transition" title="Royal Violet"></button>
+                    <button type="button" data-ink="#047857" onmousedown="event.preventDefault()" onclick="setInkColor('#047857')" class="w-5 h-5 rounded-full bg-emerald-700 ring-2 ring-emerald-300 hover:scale-110 transition" title="Emerald Ink"></button>
+                  </div>
                 </div>
               </div>
 
@@ -567,6 +574,7 @@
     let currentMood = '🪶';
     let currentInk = '';
     let currentFontId = 'lora';
+    let currentFontSize = 17;
     let autoSaveTimer = null;
     let pinEntryBuffer = '';
     let initialCloudMergeDone = false;
@@ -664,8 +672,8 @@
       event.preventDefault();
       const text = (event.clipboardData || window.clipboardData)?.getData('text/plain') || '';
       if (!text) return;
-      const found = FONT_OPTIONS.find((f) => f.id === currentFontId) || FONT_OPTIONS[0];
-      const html = `<span style="font-family: ${found.css}">${escapeHtml(text).replace(/\r?\n/g, '<br>')}</span>`;
+      const styleAttr = buildActiveInlineStyle();
+      const html = `<span style="${styleAttr}">${escapeHtml(text).replace(/\r?\n/g, '<br>')}</span>`;
       const range = restoreEditorSelection();
       if (range) {
         range.deleteContents();
@@ -739,34 +747,29 @@
       }).join('');
     }
 
-    window.selectPaperFont = (fontId, save = true) => {
-      const found = FONT_OPTIONS.find((f) => f.id === fontId) || FONT_OPTIONS[0];
-      currentFontId = found.id;
+    function buildActiveInlineStyle() {
+      const found = FONT_OPTIONS.find((f) => f.id === currentFontId) || FONT_OPTIONS[0];
+      const parts = [`font-family: ${found.css}`, `font-size: ${currentFontSize}px`];
+      if (currentInk) parts.push(`color: ${currentInk}`);
+      return parts.join('; ');
+    }
+
+    function applyStyleToSelectionOrCaret(styleProp, cssValue) {
       const box = getEditorEl();
-      const label = document.getElementById('fontStyleLabel');
-      if (label) label.textContent = found.label;
-      renderFontTabs();
-
-      if (!save) {
-        // Loading a page: only set base/default font for unstyled text, do NOT overwrite existing per-line spans
-        if (box) box.style.fontFamily = found.css;
-        return;
-      }
-
       if (!box) return;
       const range = restoreEditorSelection();
       if (!range) return;
 
       const sel = window.getSelection();
       if (!range.collapsed) {
-        // User selected specific text -> change font ONLY for the selected text
+        // Selected text only -> preserve other inline styles, override only styleProp
         const extracted = range.extractContents();
-        // Remove nested font-family styles inside the extracted selection so the chosen font applies cleanly
-        extracted.querySelectorAll?.('[style*="font-family"]').forEach((node) => {
-          node.style.fontFamily = '';
+        const kebab = styleProp.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase());
+        extracted.querySelectorAll?.(`[style*="${kebab}"]`).forEach((node) => {
+          node.style[styleProp] = '';
         });
         const span = document.createElement('span');
-        span.style.fontFamily = found.css;
+        span.style[styleProp] = cssValue;
         span.appendChild(extracted);
         range.insertNode(span);
 
@@ -777,9 +780,12 @@
         savedSelectionRange = newRange.cloneRange();
         scheduleAutoSave();
       } else {
-        // No text selected -> do NOT change existing lines; continue typing in the chosen font from cursor
+        // Caret only -> do NOT change existing lines; continue typing with active font, color & size
         const span = document.createElement('span');
+        const found = FONT_OPTIONS.find((f) => f.id === currentFontId) || FONT_OPTIONS[0];
         span.style.fontFamily = found.css;
+        span.style.fontSize = `${currentFontSize}px`;
+        if (currentInk) span.style.color = currentInk;
         const zwsp = document.createTextNode('\u200B');
         span.appendChild(zwsp);
         range.insertNode(span);
@@ -791,6 +797,48 @@
         sel.addRange(newRange);
         savedSelectionRange = newRange.cloneRange();
       }
+    }
+
+    function updateInkButtonsUI() {
+      document.querySelectorAll('#inkColorBar button[data-ink]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-ink') === currentInk;
+        btn.classList.toggle('ring-offset-2', isActive);
+        btn.classList.toggle('scale-110', isActive);
+      });
+    }
+
+    function updateFontSizeUI() {
+      const lbl = document.getElementById('fontSizeLabel');
+      if (lbl) lbl.textContent = `${currentFontSize}px`;
+    }
+
+    window.changeFontSize = (delta) => {
+      const next = Math.min(40, Math.max(12, currentFontSize + delta));
+      window.setFontSize(next, true);
+    };
+
+    window.setFontSize = (px, save = true) => {
+      const num = Math.min(40, Math.max(12, Number(px) || 17));
+      currentFontSize = num;
+      updateFontSizeUI();
+      if (!save) return;
+      applyStyleToSelectionOrCaret('fontSize', `${currentFontSize}px`);
+    };
+
+    window.selectPaperFont = (fontId, save = true) => {
+      const found = FONT_OPTIONS.find((f) => f.id === fontId) || FONT_OPTIONS[0];
+      currentFontId = found.id;
+      const box = getEditorEl();
+      const label = document.getElementById('fontStyleLabel');
+      if (label) label.textContent = found.label;
+      renderFontTabs();
+
+      if (!save) {
+        if (box) box.style.fontFamily = found.css;
+        return;
+      }
+
+      applyStyleToSelectionOrCaret('fontFamily', found.css);
     };
 
     async function initFirebaseSync() {
@@ -1196,6 +1244,7 @@
       document.getElementById('waxSealBadge').textContent = currentMood;
 
       setInkColor(existing?.inkColor || '', false);
+      setFontSize(existing?.fontSize || 17, false);
       selectPaperFont(existing?.fontId || 'lora', false);
 
       renderPolaroidPhotos();
@@ -1211,9 +1260,13 @@
 
     window.setInkColor = (hex, save = true) => {
       currentInk = hex;
-      const body = getEditorEl();
-      if (body) body.style.color = hex || '';
-      if (save) scheduleAutoSave();
+      updateInkButtonsUI();
+      if (!save) return;
+      if (hex) {
+        applyStyleToSelectionOrCaret('color', hex);
+      } else {
+        applyStyleToSelectionOrCaret('color', '');
+      }
     };
 
     window.scheduleAutoSave = () => {
@@ -1251,6 +1304,7 @@
         mood: currentMood,
         inkColor: currentInk,
         fontId: currentFontId,
+        fontSize: currentFontSize,
         photos: currentPhotos,
         bgPhotoIdx: currentBgPhotoIdx,
         deleted: false,
@@ -1310,6 +1364,7 @@
         mood: currentMood,
         inkColor: currentInk,
         fontId: currentFontId,
+        fontSize: currentFontSize,
         photos: currentPhotos,
         deleted: true,
         purged: false,
@@ -1371,6 +1426,7 @@
         mood: '🪶',
         inkColor: '',
         fontId: 'lora',
+        fontSize: 17,
         photos: [],
         deleted: true,
         purged: true,
